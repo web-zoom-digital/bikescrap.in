@@ -8,6 +8,10 @@ import { cn } from '@/lib/utils'
 
 const navigation = [
   {
+    label: 'Home',
+    href: '/',
+  },
+  {
     label: 'Bike Scrapping',
     href: '/bike-scrap',
     dropdown: [
@@ -178,7 +182,8 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <a
               href="tel:+91XXXXXXXXXX"
-              className="flex items-center gap-1.5 text-sm text-gray-600 hover:text-gray-900 transition-colors px-2 py-1.5"
+              className="btn btn-sm text-white border-transparent"
+              style={{ backgroundColor: '#0f172a' }}
               aria-label="Call BikeScrap"
             >
               <Phone className="w-4 h-4" />
@@ -289,7 +294,8 @@ export default function Navbar() {
               <a
                 href="tel:+91XXXXXXXXXX"
                 id="mobile-menu-call"
-                className="btn btn-secondary text-sm"
+                className="btn text-sm text-white"
+                style={{ backgroundColor: '#0f172a', borderColor: '#0f172a' }}
               >
                 <Phone className="w-4 h-4" />
                 Call Us
@@ -297,7 +303,8 @@ export default function Navbar() {
               <a
                 href="https://wa.me/91XXXXXXXXXX"
                 id="mobile-menu-whatsapp"
-                className="btn btn-secondary text-sm"
+                className="btn text-sm text-white"
+                style={{ backgroundColor: '#25D366', borderColor: '#25D366' }}
                 target="_blank"
                 rel="noopener noreferrer"
               >

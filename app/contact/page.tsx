@@ -107,8 +107,8 @@ export default function ContactPage() {
                     </a>
                     <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener noreferrer"
                        className="flex items-center gap-3 p-3.5 bg-white border border-gray-200 rounded-xl hover:border-green-700/30 transition-colors group">
-                      <div className="w-9 h-9 rounded-lg bg-green-600/10 flex items-center justify-center flex-shrink-0">
-                        <MessageCircle className="w-4 h-4 text-green-400" />
+                      <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(37, 211, 102, 0.1)' }}>
+                        <MessageCircle className="w-4 h-4" style={{ color: '#25D366' }} />
                       </div>
                       <div>
                         <p className="text-xs text-gray-500">WhatsApp</p>

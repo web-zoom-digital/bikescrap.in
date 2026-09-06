@@ -25,7 +25,7 @@ export default function MobileStickyBar() {
       <a
         href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20want%20to%20scrap%20my%20bike.%20Please%20help%20me%20with%20the%20estimated%20scrap%20value."
         id="sticky-bar-whatsapp"
-        className="flex flex-col items-center justify-center flex-1 gap-1 text-gray-600 hover:text-green-400 active:text-green-400 transition-colors py-2"
+        className="flex flex-col items-center justify-center flex-1 gap-1 text-gray-600 hover:text-[#25D366] active:text-[#25D366] transition-colors py-2"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp BikeScrap"

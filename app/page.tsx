@@ -5,6 +5,8 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import MobileStickyBar from '@/components/MobileStickyBar'
 import BikeCalculator from '@/components/BikeCalculator'
+import HowItWorksSection from '@/components/HowItWorksSection'
+import { FaWhatsapp } from 'react-icons/fa'
 import {
   CheckCircle2, ArrowRight, Bike, Shield, Clock, MapPin,
   Star, ChevronDown, Phone, MessageCircle, Recycle,
@@ -263,19 +265,19 @@ export default function HomePage() {
         </section>
 
         {/* ================================================================
-            TRUST SECTION
+            TRUST SECTION (Glassmorphism Float)
             ================================================================ */}
-        <section id="trust-section" className="bg-white border-b border-gray-200">
-          <div className="container-wide py-10">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 divide-x divide-gray-100">
+        <section id="trust-section" className="relative z-20 container-wide max-w-6xl mx-auto -mt-10 sm:-mt-16 mb-12 sm:mb-20">
+          <div className="bg-white/70 backdrop-blur-xl border border-white/50 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] rounded-3xl py-12 lg:py-16 px-6 lg:px-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-8 lg:divide-x divide-gray-200/60">
               {TRUST_POINTS.map((point, index) => (
-                <div key={point.label} className={`flex items-center gap-4 ${index > 0 ? 'pl-8' : ''}`}>
-                  <div className="w-14 h-14 rounded-2xl bg-green-50 flex items-center justify-center flex-shrink-0">
-                    <point.icon className="w-7 h-7 text-green-600" />
+                <div key={point.label} className={`flex items-center gap-4 ${index > 0 ? 'lg:pl-8' : ''}`}>
+                  <div className="w-14 h-14 rounded-2xl bg-[#25D366]/10 flex items-center justify-center flex-shrink-0">
+                    <point.icon className="w-6 h-6 text-[#25D366]" />
                   </div>
                   <div>
-                    <h3 className="font-display font-800 text-3xl text-gray-900">{point.label}</h3>
-                    <p className="text-sm font-medium text-gray-600 mt-1">{point.desc}</p>
+                    <h3 className="font-display font-800 text-lg sm:text-xl text-gray-900">{point.label}</h3>
+                    <p className="text-xs sm:text-sm font-medium text-gray-500 mt-1">{point.desc}</p>
                   </div>
                 </div>
               ))}
@@ -286,53 +288,7 @@ export default function HomePage() {
         {/* ================================================================
             HOW IT WORKS
             ================================================================ */}
-        <section className="py-12 md:py-16 bg-[#0f172a] border-y border-white/5" aria-labelledby="how-it-works-heading">
-          <div className="container-wide">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-              <div>
-                <div className="section-label mb-4 text-green-400">A Simple Process</div>
-                <h2 id="how-it-works-heading" className="font-display font-800 text-3xl md:text-5xl text-white mb-2">
-                  How It Works
-                </h2>
-                <p className="text-gray-400 max-w-xl text-lg">
-                  Scrapping your old bike is easy. Just follow these simple steps.
-                </p>
-              </div>
-              <Link href="/how-it-works" className="btn border border-white/20 hover:bg-white/10 text-white shrink-0">
-                Learn More
-                <ArrowRight className="w-4 h-4 ml-1" />
-              </Link>
-            </div>
-
-            <div className="flex flex-col lg:flex-row gap-4 relative">
-              {HOW_IT_WORKS.map((item, i) => (
-                <div key={item.step} className="flex-1 relative group">
-                  {/* Desktop connector arrow */}
-                  {i < HOW_IT_WORKS.length - 1 && (
-                    <div className="hidden lg:block absolute top-6 right-0 translate-x-1/2 text-gray-700 w-8 h-8 z-10">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-full h-full" strokeWidth="1.5">
-                        <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                  )}
-                  
-                  <div className="flex flex-col items-center text-center px-4">
-                    <div className="relative mb-6">
-                      <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-green-500/50 transition-colors">
-                        <item.icon className="w-7 h-7 text-green-400" />
-                      </div>
-                      <div className="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-green-500 text-white text-xs font-bold flex items-center justify-center shadow-lg shadow-green-500/20">
-                        {item.step}
-                      </div>
-                    </div>
-                    <h3 className="font-display font-700 text-lg text-white mb-2">{item.title}</h3>
-                    <p className="text-sm text-gray-400">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <HowItWorksSection />
 
         {/* ================================================================
             BIKE TYPES WE SCRAP
@@ -768,11 +724,12 @@ export default function HomePage() {
                   <a
                     href="https://wa.me/91XXXXXXXXXX"
                     id="final-cta-whatsapp"
-                    className="btn border border-white/20 text-white hover:bg-white/10 btn-lg"
+                    className="btn btn-lg text-white border-transparent"
+                    style={{ backgroundColor: '#25D366' }}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <MessageCircle className="w-5 h-5" />
+                    <FaWhatsapp className="w-5 h-5" />
                     WhatsApp Us
                   </a>
                 </div>
