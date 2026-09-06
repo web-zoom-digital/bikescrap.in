@@ -1,0 +1,176 @@
+'use client'
+
+import Link from 'next/link'
+import { Bike, Phone, Mail, MapPin, MessageCircle, ArrowRight } from 'lucide-react'
+
+const footerLinks = {
+  services: [
+    { label: 'Bike Scrap Service', href: '/bike-scrap' },
+    { label: 'Bike Scrap Value', href: '/bike-scrap-value' },
+    { label: 'Bike Scrap Process', href: '/bike-scrap-process' },
+    { label: 'How It Works', href: '/how-it-works' },
+    { label: 'Documents Required', href: '/documents-required' },
+  ],
+  resources: [
+    { label: 'FAQ', href: '/faq' },
+    { label: 'Blog & Guides', href: '/blog' },
+    { label: 'Locations', href: '/locations' },
+    { label: 'About BikeScrap', href: '/about' },
+    { label: 'Contact Us', href: '/contact' },
+  ],
+  legal: [
+    { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Terms of Service', href: '/terms' },
+    { label: 'Disclaimer', href: '/disclaimer' },
+  ],
+}
+
+const topCities = [
+  { label: 'Delhi NCR', href: '/locations/delhi' },
+  { label: 'Mumbai', href: '/locations/mumbai' },
+  { label: 'Bangalore', href: '/locations/bangalore' },
+  { label: 'Pune', href: '/locations/pune' },
+  { label: 'Hyderabad', href: '/locations/hyderabad' },
+  { label: 'Chennai', href: '/locations/chennai' },
+]
+
+export default function Footer() {
+  const year = new Date().getFullYear()
+
+  return (
+    <footer className="bg-[#07070a] text-gray-300 border-t border-white/10" role="contentinfo">
+      {/* Main Footer */}
+      <div className="container-wide py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          {/* Brand Column */}
+          <div className="lg:col-span-4">
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-5" aria-label="BikeScrap">
+              <div className="w-9 h-9 rounded-xl bg-green-500 flex items-center justify-center">
+                <Bike className="w-5 h-5 text-gray-900" />
+              </div>
+              <span className="font-display font-800 text-xl text-white">
+                Bike<span className="text-green-500">Scrap</span>.in
+              </span>
+            </Link>
+
+            <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
+              A focused digital platform for people who want to scrap their old, damaged or non-running motorcycles and scooters. Transparent process. Clear communication.
+            </p>
+
+            {/* Contact Info */}
+            <div className="space-y-3">
+              <a
+                href="tel:+91XXXXXXXXXX"
+                className="flex items-center gap-3 text-sm text-gray-400 hover:text-green-400 transition-colors group"
+              >
+                <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
+                  <Phone className="w-3.5 h-3.5 text-gray-400 group-hover:text-green-400" />
+                </div>
+                <span>+91-XXXXXXXXXX</span>
+              </a>
+              <a
+                href="mailto:contact@bikescrap.in"
+                className="flex items-center gap-3 text-sm text-gray-400 hover:text-green-400 transition-colors group"
+              >
+                <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
+                  <Mail className="w-3.5 h-3.5 text-gray-400 group-hover:text-green-400" />
+                </div>
+                <span>contact@bikescrap.in</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Links Columns */}
+          <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-3 gap-8 pt-2">
+            {/* Services */}
+            <div>
+              <h3 className="text-sm font-display font-700 text-white uppercase tracking-wider mb-6">
+                Services
+              </h3>
+              <ul className="space-y-3.5">
+                {footerLinks.services.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-gray-400 hover:text-green-400 transition-colors flex items-center gap-2 group"
+                    >
+                      <span className="w-1 h-1 rounded-full bg-gray-600 group-hover:bg-green-400 transition-colors"></span>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Resources */}
+            <div>
+              <h3 className="text-sm font-display font-700 text-white uppercase tracking-wider mb-6">
+                Resources
+              </h3>
+              <ul className="space-y-3.5">
+                {footerLinks.resources.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-gray-400 hover:text-green-400 transition-colors flex items-center gap-2 group"
+                    >
+                      <span className="w-1 h-1 rounded-full bg-gray-600 group-hover:bg-green-400 transition-colors"></span>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Locations */}
+            <div>
+              <h3 className="text-sm font-display font-700 text-white uppercase tracking-wider mb-6">
+                Top Cities
+              </h3>
+              <ul className="space-y-3.5">
+                {topCities.map((city) => (
+                  <li key={city.href}>
+                    <Link
+                      href={city.href}
+                      className="text-sm text-gray-400 hover:text-green-400 transition-colors flex items-center gap-2 group"
+                    >
+                      <span className="w-1 h-1 rounded-full bg-gray-600 group-hover:bg-green-400 transition-colors"></span>
+                      {city.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Disclaimer */}
+        <div className="mt-12 p-4 bg-white/5 border border-white/10 rounded-xl">
+          <p className="text-xs text-gray-400 leading-relaxed">
+            <strong className="text-gray-300">Disclaimer:</strong> Estimated scrap values shown on this website are indicative only. Final value is determined after physical inspection and verification of the two-wheeler.
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="border-t border-white/10 bg-black/20">
+        <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-gray-500">
+            © {year} BikeScrap.in — All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            {footerLinks.legal.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm text-gray-500 hover:text-gray-300 transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}

@@ -1,0 +1,374 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ============================================================
+// USERS & AUTHENTICATION
+// ============================================================
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("ADMIN")
+  isActive  Boolean  @default(true)
+  lastLogin DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  leads     Lead[]
+  auditLogs AuditLog[]
+
+  @@index([email])
+}
+
+// ============================================================
+// LEADS
+// ============================================================
+
+model Lead {
+  id                  String   @id @default(cuid())
+  name                String
+  phone               String
+  email               String?
+  vehicleType         String
+  brand               String
+  model               String
+  manufacturingYear   Int
+  registrationNumber  String?
+  condition           String
+  fuelType            String   @default("petrol")
+  city                String
+  address             String?
+  pincode             String?
+  preferredPickupDate String?
+  estimatedValueMin   Int?
+  estimatedValueMax   Int?
+  source              String   @default("website")
+  status              String   @default("NEW")
+  notes               String?
+  assignedAgentId     String?
+  assignedAgent       AdminUser? @relation(fields: [assignedAgentId], references: [id])
+  utmSource           String?
+  utmMedium           String?
+  utmCampaign         String?
+  ipAddress           String?
+  userAgent           String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([status])
+  @@index([city])
+  @@index([brand])
+  @@index([phone])
+  @@index([createdAt])
+}
+
+// ============================================================
+// BIKES
+// ============================================================
+
+model BikeBrand {
+  id          String      @id @default(cuid())
+  name        String      @unique
+  slug        String      @unique
+  logoUrl     String?
+  isActive    Boolean     @default(true)
+  sortOrder   Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  models      BikeModel[]
+  pricingRules PricingRule[]
+
+  @@index([slug])
+  @@index([isActive])
+}
+
+model BikeModel {
+  id            String    @id @default(cuid())
+  name          String
+  slug          String
+  brandId       String
+  brand         BikeBrand @relation(fields: [brandId], references: [id])
+  vehicleType   String
+  fuelType      String    @default("petrol")
+  yearStart     Int?
+  yearEnd       Int?
+  estimatedWeight Int?
+  isActive      Boolean   @default(true)
+  sortOrder     Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  pricingRules  PricingRule[]
+
+  @@unique([brandId, slug])
+  @@index([brandId])
+  @@index([vehicleType])
+}
+
+// ============================================================
+// PRICING ENGINE
+// ============================================================
+
+model PricingRule {
+  id                   String     @id @default(cuid())
+  brandId              String?
+  brand                BikeBrand? @relation(fields: [brandId], references: [id])
+  modelId              String?
+  model                BikeModel? @relation(fields: [modelId], references: [id])
+  vehicleType          String?
+  yearFrom             Int?
+  yearTo               Int?
+  condition            String?
+  baseRatePerKg        Float      @default(25)
+  estimatedWeightKg    Float?
+  conditionAdjustment  Float      @default(0)
+  locationAdjustmentCity String?
+  locationAdjustment   Float      @default(0)
+  additionalAdjustment Float      @default(0)
+  minimumValue         Int        @default(1000)
+  maximumValue         Int        @default(50000)
+  isActive             Boolean    @default(true)
+  priority             Int        @default(0)
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+
+  @@index([brandId])
+  @@index([vehicleType])
+  @@index([isActive])
+}
+
+model PricingConfig {
+  id                      String   @id @default(cuid())
+  baseRatePerKgRunning    Float    @default(28)
+  baseRatePerKgNonRunning Float    @default(22)
+  baseRatePerKgDamaged    Float    @default(18)
+  baseRatePerKgAccident   Float    @default(14)
+  baseRatePerKgSevere     Float    @default(10)
+  defaultMotorcycleWeight Float    @default(130)
+  defaultScooterWeight    Float    @default(95)
+  scrapMetalRateBase      Float    @default(24)
+  updatedAt               DateTime @updatedAt
+}
+
+// ============================================================
+// LOCATIONS
+// ============================================================
+
+model Location {
+  id              String   @id @default(cuid())
+  city            String   @unique
+  state           String
+  country         String   @default("India")
+  slug            String   @unique
+  address         String?
+  pincode         String?
+  latitude        Float?
+  longitude       Float?
+  phone           String?
+  email           String?
+  serviceRadius   Int?
+  pickupAvailable Boolean  @default(true)
+  pickupFee       Int      @default(0)
+  operatingHours  String?
+  description     String?
+  seoTitle        String?
+  seoDescription  String?
+  isActive        Boolean  @default(true)
+  isIndexable     Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([slug])
+  @@index([isActive])
+}
+
+// ============================================================
+// FAQ
+// ============================================================
+
+model FAQ {
+  id          String   @id @default(cuid())
+  question    String
+  answer      String
+  category    String   @default("general")
+  page        String   @default("home")
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([page])
+  @@index([isPublished])
+}
+
+// ============================================================
+// TESTIMONIALS
+// ============================================================
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  name        String
+  city        String
+  bikeType    String?
+  content     String
+  rating      Int      @default(5)
+  imageUrl    String?
+  isDemo      Boolean  @default(true)
+  isPublished Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ============================================================
+// BLOG
+// ============================================================
+
+model BlogCategory {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  slug      String     @unique
+  posts     BlogPost[]
+  createdAt DateTime   @default(now())
+}
+
+model BlogPost {
+  id             String        @id @default(cuid())
+  title          String
+  slug           String        @unique
+  excerpt        String?
+  content        String
+  featuredImage  String?
+  author         String        @default("BikeScrap Team")
+  categoryId     String?
+  category       BlogCategory? @relation(fields: [categoryId], references: [id])
+  tags           String?
+  publishDate    DateTime?
+  seoTitle       String?
+  seoDescription String?
+  canonical      String?
+  isIndexable    Boolean       @default(true)
+  isPublished    Boolean       @default(false)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([slug])
+  @@index([isPublished])
+  @@index([publishDate])
+}
+
+// ============================================================
+// MEDIA
+// ============================================================
+
+model Media {
+  id           String   @id @default(cuid())
+  filename     String
+  originalName String
+  url          String
+  size         Int
+  mimeType     String
+  alt          String?
+  uploadedBy   String?
+  createdAt    DateTime @default(now())
+}
+
+// ============================================================
+// SITE SETTINGS
+// ============================================================
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  label     String?
+  group     String   @default("general")
+  updatedAt DateTime @updatedAt
+}
+
+// ============================================================
+// BUSINESS CREDENTIALS
+// ============================================================
+
+model BusinessCredential {
+  id                  String    @id @default(cuid())
+  credentialName      String
+  credentialType      String
+  issuingOrganization String
+  credentialNumber    String?
+  validFrom           DateTime?
+  validUntil          DateTime?
+  verificationUrl     String?
+  documentUrl         String?
+  isVerified          Boolean   @default(false)
+  isPublic            Boolean   @default(false)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+// ============================================================
+// SEO SETTINGS (per-page)
+// ============================================================
+
+model SeoSetting {
+  id            String   @id @default(cuid())
+  pageKey       String   @unique
+  title         String?
+  description   String?
+  canonical     String?
+  robots        String?  @default("index, follow")
+  ogTitle       String?
+  ogDescription String?
+  ogImage       String?
+  isIndexable   Boolean  @default(true)
+  updatedAt     DateTime @updatedAt
+}
+
+// ============================================================
+// CONTACT MESSAGES
+// ============================================================
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  email     String?
+  city      String?
+  bikeType  String?
+  message   String
+  isRead    Boolean  @default(false)
+  ipAddress String?
+  createdAt DateTime @default(now())
+}
+
+// ============================================================
+// AUDIT LOG
+// ============================================================
+
+model AuditLog {
+  id        String     @id @default(cuid())
+  adminId   String?
+  admin     AdminUser? @relation(fields: [adminId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  details   String?
+  ipAddress String?
+  createdAt DateTime   @default(now())
+
+  @@index([adminId])
+  @@index([entity])
+  @@index([createdAt])
+}

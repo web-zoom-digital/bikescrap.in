@@ -1,0 +1,125 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+import MobileStickyBar from '@/components/MobileStickyBar'
+import { ArrowRight, Search, CreditCard, Truck, Wrench, CheckSquare, Recycle } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'How Bike Scrapping Works — Simple 6-Step Guide | BikeScrap',
+  description:
+    'Understand how bike scrapping works in simple steps. Submit details, get an estimate, request pickup, inspection, and responsible recycling. Fast and transparent.',
+  alternates: { canonical: 'https://bikescrap.in/how-it-works' },
+}
+
+const STEPS = [
+  {
+    icon: Search,
+    num: '1',
+    title: 'Tell Us About Your Bike',
+    short: 'Brand, model, year, condition',
+    desc: 'Use our online calculator to enter your bike\'s details. Takes about 2 minutes.',
+  },
+  {
+    icon: CreditCard,
+    num: '2',
+    title: 'Get an Estimate Instantly',
+    short: 'Scrap value range, no commitment',
+    desc: 'We calculate an estimated scrap value range based on your bike details and current market rates.',
+  },
+  {
+    icon: Truck,
+    num: '3',
+    title: 'Request a Pickup',
+    short: 'Choose your date and address',
+    desc: 'Ready to proceed? Request a pickup from your location at a time that works for you.',
+  },
+  {
+    icon: Wrench,
+    num: '4',
+    title: 'We Inspect the Bike',
+    short: 'On-site verification',
+    desc: 'Our team visits, inspects the bike\'s actual condition, and makes a final offer based on what they find.',
+  },
+  {
+    icon: CheckSquare,
+    num: '5',
+    title: 'Accept or Decline',
+    short: 'No pressure. Your decision.',
+    desc: 'If you\'re happy with the final offer, we proceed. If not, that\'s completely fine too.',
+  },
+  {
+    icon: Recycle,
+    num: '6',
+    title: 'Bike Collected & Recycled',
+    short: 'Responsibly scrapped',
+    desc: 'The bike is collected and sent for proper scrapping. Metals are recovered and recycled responsibly.',
+  },
+]
+
+export default function HowItWorksPage() {
+  return (
+    <>
+      <Navbar />
+      <main className="pb-mobile">
+        <section
+          className="pt-[calc(var(--nav-height)+4rem)] pb-16"
+          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+        >
+          <div className="container-wide max-w-3xl text-center">
+            <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-xs text-gray-500 mb-6">
+              <Link href="/" className="hover:text-gray-700">Home</Link>
+              <span>/</span>
+              <span className="text-gray-700">How It Works</span>
+            </nav>
+            <div className="section-label mx-auto mb-4">Simple & Transparent</div>
+            <h1 className="font-display font-800 text-4xl md:text-5xl text-gray-900 leading-tight mb-5">
+              How Bike Scrapping Works
+            </h1>
+            <p className="text-gray-700 text-lg leading-relaxed">
+              Six simple steps. Understand the entire bike scrapping journey in under a minute.
+            </p>
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="steps-heading">
+          <div className="container-wide max-w-4xl">
+            <h2 id="steps-heading" className="sr-only">Steps</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {STEPS.map((step) => (
+                <div key={step.num} className="card-surface p-6 group hover:border-green-800/30 transition-colors">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-green-600/10 border border-green-600/20 flex items-center justify-center group-hover:border-green-600/40 transition-colors">
+                      <step.icon className="w-5 h-5 text-green-400" />
+                    </div>
+                    <span className="font-display font-800 text-3xl text-graphite-700">{step.num}</span>
+                  </div>
+                  <h3 className="font-display font-700 text-gray-900 mb-1.5">{step.title}</h3>
+                  <p className="text-xs text-green-400/80 mb-2">{step.short}</p>
+                  <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12 text-center">
+              <p className="text-gray-600 mb-6 max-w-lg mx-auto">
+                The whole process from inquiry to pickup typically takes a few days, depending on your location and scheduling.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link href="/bike-scrap-value#calculator" id="how-it-works-cta" className="btn btn-primary btn-lg">
+                  Get Started — Free Estimate
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+                <Link href="/bike-scrap-process" className="btn btn-secondary btn-lg">
+                  Detailed Process Guide
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <MobileStickyBar />
+    </>
+  )
+}
