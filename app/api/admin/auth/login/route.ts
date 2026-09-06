@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 })
     }
 
-    const isValid = await bcrypt.compare(password, user.passwordHash)
+    const isValid = await bcrypt.compare(password, user.password)
     if (!isValid) {
       return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 })
     }
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
     // Update last login
     await prisma.adminUser.update({
       where: { id: user.id },
-      data: { lastLoginAt: new Date() },
+      data: { lastLogin: new Date() },
     })
 
     // Issue JWT

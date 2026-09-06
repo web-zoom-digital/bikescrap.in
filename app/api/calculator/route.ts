@@ -6,7 +6,7 @@ import prisma from '@/lib/prisma'
 
 const calculatorSchema = z.object({
   vehicleType: z.enum(['motorcycle', 'scooter'], {
-    errorMap: () => ({ message: 'Vehicle type must be motorcycle or scooter' }),
+    message: 'Vehicle type must be motorcycle or scooter',
   }),
   brand: z.string().min(1).max(100),
   model: z.string().min(1).max(100),

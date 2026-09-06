@@ -9,11 +9,4 @@ export default defineConfig({
   datasource: {
     url: `file:${dbPath}`,
   },
-  migrate: {
-    async adapter() {
-      return new PrismaBetterSqlite3({
-        url: `file:${dbPath}`,
-      })
-    },
-  },
 })

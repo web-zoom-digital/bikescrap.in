@@ -96,8 +96,8 @@ export async function calculateBikeScrapValue(input: PricingInput): Promise<Pric
         const locAdj = 1 + rule.locationAdjustment / 100
 
         baseValue = weight * rate * conditionMultiplier * cityAdj * locAdj + rule.additionalAdjustment
-        minValue = Math.max(rule.minimumValue, Math.round(baseValue * 0.88))
-        maxValue = Math.min(rule.maximumValue, Math.round(baseValue * 1.12))
+        minValue = Math.max(rule.minimumValue, Math.round(baseValue! * 0.88))
+        maxValue = Math.min(rule.maximumValue, Math.round(baseValue! * 1.12))
       }
     }
   } catch {

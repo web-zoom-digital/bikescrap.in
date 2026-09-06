@@ -185,13 +185,13 @@ export default function HomePage() {
           {/* Gradient overlays for text readability */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#07070a]/60 via-[#07070a]/20 to-transparent z-[2]" />
 
-          <div className="container-wide relative z-10 pt-[calc(var(--nav-height)+0.5rem)] pb-6 lg:pb-8">
+      <div className="container-wide relative z-10 pt-[calc(var(--nav-height)+0.5rem)] pb-6 lg:pb-8">
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               {/* Hero Content */}
               <div className="animate-fade-up md:col-span-1 max-w-xl">
-                <div className="text-[10px] sm:text-xs font-bold tracking-widest text-white uppercase mb-2 flex items-center gap-1.5">
+       <div className="text-[10px] sm:text-xs font-bold tracking-widest text-white uppercase mb-2 flex items-center gap-1.5">
                   <span className="text-gray-300">GOOD </span><span className="text-green-500">BIKES DESERVE A SECOND JOURNEY</span>
-                </div>
+       </div>
 
                 <h1 className="font-display font-900 text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-3 tracking-tight">
                   Turn Your<br />Old Bike Into<br /><span className="text-green-500">A Better Tomorrow.</span>
