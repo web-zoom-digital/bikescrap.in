@@ -193,8 +193,8 @@ export default async function CityPage({ params }: Props) {
                   <div className="bg-white border border-gray-200 rounded-xl p-3.5">
                     <Phone className="w-4 h-4 text-green-400 mb-1.5" />
                     <p className="text-xs text-gray-500 mb-0.5">Contact</p>
-                    <a href="tel:+91XXXXXXXXXX" className="text-sm text-gray-800 font-medium hover:text-green-400">
-                      +91-XXXXXXXXXX
+                    <a href="tel:+919319883351" className="text-sm text-gray-800 font-medium hover:text-green-400">
+                      +91-9319883351
                     </a>
                   </div>
                 </div>
@@ -285,7 +285,7 @@ export default async function CityPage({ params }: Props) {
               name: `BikeScrap ${data.city}`,
               description: data.description,
               url: `https://bikescrap.in/locations/${slug}`,
-              telephone: '+91-XXXXXXXXXX',
+              telephone: '+91-9319883351',
               openingHours: 'Mo-Sa 09:00-18:00',
               areaServed: { '@type': 'City', name: data.city },
               '@id': `https://bikescrap.in/locations/${slug}`,

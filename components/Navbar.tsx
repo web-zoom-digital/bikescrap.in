@@ -181,7 +181,7 @@ export default function Navbar() {
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <a
-              href="tel:+91XXXXXXXXXX"
+              href="tel:+919319883351"
               className="btn btn-sm text-white border-transparent"
               style={{ backgroundColor: '#0f172a' }}
               aria-label="Call BikeScrap"
@@ -292,7 +292,7 @@ export default function Navbar() {
             </Link>
             <div className="grid grid-cols-2 gap-2">
               <a
-                href="tel:+91XXXXXXXXXX"
+                href="tel:+919319883351"
                 id="mobile-menu-call"
                 className="btn text-sm text-white"
                 style={{ backgroundColor: '#0f172a', borderColor: '#0f172a' }}
@@ -301,7 +301,7 @@ export default function Navbar() {
                 Call Us
               </a>
               <a
-                href="https://wa.me/91XXXXXXXXXX"
+                href="https://wa.me/919319883351"
                 id="mobile-menu-whatsapp"
                 className="btn text-sm text-white"
                 style={{ backgroundColor: '#25D366', borderColor: '#25D366' }}

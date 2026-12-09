@@ -60,13 +60,13 @@ export default function Footer() {
             {/* Contact Info */}
             <div className="space-y-3">
               <a
-                href="tel:+91XXXXXXXXXX"
+                href="tel:+919319883351"
                 className="flex items-center gap-3 text-sm text-gray-400 hover:text-green-400 transition-colors group"
               >
                 <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
                   <Phone className="w-3.5 h-3.5 text-gray-400 group-hover:text-green-400" />
                 </div>
-                <span>+91-XXXXXXXXXX</span>
+                <span>+91-9319883351</span>
               </a>
               <a
                 href="mailto:contact@bikescrap.in"

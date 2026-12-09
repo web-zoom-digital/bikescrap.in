@@ -469,7 +469,7 @@ export default function BikeCalculator({ compact = false, className }: BikeCalcu
             <div className="space-y-2">
               {!leadSubmitted && (
                 <a
-                  href={`https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20have%20a%20${brand}%20${model}%20(${year})%20bike%20in%20${result.conditionLabel}%20condition.%20The%20estimated%20value%20is%20${formatCurrency(result.minValue)}%E2%80%93${formatCurrency(result.maxValue)}.%20Can%20you%20help%20me%20proceed?`}
+                  href={`https://wa.me/919319883351?text=Hi%2C%20I%20have%20a%20${brand}%20${model}%20(${year})%20bike%20in%20${result.conditionLabel}%20condition.%20The%20estimated%20value%20is%20${formatCurrency(result.minValue)}%E2%80%93${formatCurrency(result.maxValue)}.%20Can%20you%20help%20me%20proceed?`}
                   id="calc-result-whatsapp"
                   className="btn w-full text-white"
                   style={{ backgroundColor: '#25D366' }}

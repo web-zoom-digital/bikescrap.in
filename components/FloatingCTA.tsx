@@ -69,7 +69,7 @@ export default function FloatingCTA() {
           </span>
 
           <a
-            href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20want%20to%20scrap%20my%20bike.%20Please%20give%20me%20an%20estimate."
+            href="https://wa.me/919319883351?text=Hi%2C%20I%20want%20to%20scrap%20my%20bike.%20Please%20give%20me%20an%20estimate."
             id="floating-cta-whatsapp"
             target="_blank"
             rel="noopener noreferrer"
@@ -103,7 +103,7 @@ export default function FloatingCTA() {
           </span>
 
           <a
-            href="tel:+91XXXXXXXXXX"
+            href="tel:+919319883351"
             id="floating-cta-call"
             aria-label="Call BikeScrap"
             className="w-14 h-14 rounded-2xl flex items-center justify-center

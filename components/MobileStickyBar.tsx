@@ -11,7 +11,7 @@ export default function MobileStickyBar() {
       aria-label="Quick actions"
     >
       <a
-        href="tel:+91XXXXXXXXXX"
+        href="tel:+919319883351"
         id="sticky-bar-call"
         className="flex flex-col items-center justify-center flex-1 gap-1 text-gray-600 hover:text-gray-900 active:text-green-400 transition-colors py-2"
         aria-label="Call BikeScrap"
@@ -23,7 +23,7 @@ export default function MobileStickyBar() {
       <div className="w-px bg-black/[0.06] my-3" />
 
       <a
-        href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20want%20to%20scrap%20my%20bike.%20Please%20help%20me%20with%20the%20estimated%20scrap%20value."
+        href="https://wa.me/919319883351?text=Hi%2C%20I%20want%20to%20scrap%20my%20bike.%20Please%20help%20me%20with%20the%20estimated%20scrap%20value."
         id="sticky-bar-whatsapp"
         className="flex flex-col items-center justify-center flex-1 gap-1 text-gray-600 hover:text-[#25D366] active:text-[#25D366] transition-colors py-2"
         target="_blank"
