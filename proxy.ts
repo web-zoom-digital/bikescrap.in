@@ -5,14 +5,7 @@ import jwt from 'jsonwebtoken'
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback-dev-secret-change-in-production'
 
 export function proxy(request: NextRequest) {
-  const { pathname, search } = request.nextUrl
-  const host = (request.headers.get('host') || '').split(':')[0].toLowerCase()
-
-  // Enforce canonical non-www host via 301 redirect
-  if (host === 'www.bikescrap.com') {
-    const targetUrl = new URL(`https://bikescrap.com${pathname}${search}`)
-    return NextResponse.redirect(targetUrl, { status: 301 })
-  }
+  const { pathname } = request.nextUrl
 
   // Serve dynamic Bing IndexNow key verification file if configured
   const indexNowKey = process.env.INDEXNOW_KEY?.trim()
