@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import AdminDashboardClient from './AdminDashboardClient'
 
 export const metadata: Metadata = {
-  title: 'Admin Dashboard | BikeScrap',
+  title: 'Admin Dashboard',
   robots: 'noindex, nofollow',
 }
 

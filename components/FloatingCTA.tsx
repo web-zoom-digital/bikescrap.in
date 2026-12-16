@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { FaWhatsapp, FaPhone } from 'react-icons/fa'
+import { trackContactClick } from '@/lib/analytics'
 
 export default function FloatingCTA() {
   const [show, setShow]   = useState(false)
@@ -71,6 +72,7 @@ export default function FloatingCTA() {
           <a
             href="https://wa.me/919319883351?text=Hi%2C%20I%20want%20to%20scrap%20my%20bike.%20Please%20give%20me%20an%20estimate."
             id="floating-cta-whatsapp"
+            onClick={() => trackContactClick({ method: 'whatsapp', location: 'floating_cta' })}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
@@ -105,6 +107,7 @@ export default function FloatingCTA() {
           <a
             href="tel:+919319883351"
             id="floating-cta-call"
+            onClick={() => trackContactClick({ method: 'phone', location: 'floating_cta' })}
             aria-label="Call BikeScrap"
             className="w-14 h-14 rounded-2xl flex items-center justify-center
                        hover:scale-110 active:scale-95

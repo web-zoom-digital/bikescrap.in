@@ -3,14 +3,21 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import MobileStickyBar from '@/components/MobileStickyBar'
+import JsonLd from '@/components/JsonLd'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildWebPageGraph } from '@/lib/schema'
 import { FileText, AlertCircle, CheckCircle2, ArrowRight, ChevronDown } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Documents Required for Bike Scrapping | BikeScrap',
-  description:
-    'Learn what documents are typically needed when scrapping a motorcycle or scooter in India. RC, ID proof, insurance, NOC and more — explained clearly.',
-  alternates: { canonical: 'https://bikescrap.in/documents-required' },
-}
+const PAGE_TITLE = 'Documents Required for Bike Scrapping'
+const PAGE_DESCRIPTION =
+  'Learn what documents are typically needed when scrapping a motorcycle or scooter in India. RC, ID proof, insurance, NOC and more — explained clearly.'
+
+export const metadata: Metadata = createPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: '/documents-required',
+  keywords: ['documents required for bike scrapping', 'bike scrap rc rules', 'rto bike deregistration documents'],
+})
 
 export default function DocumentsPage() {
   return (
@@ -34,9 +41,15 @@ export default function DocumentsPage() {
             <h1 className="font-display font-800 text-4xl md:text-5xl text-gray-900 leading-tight mb-5">
               Documents Needed to Scrap a Bike
             </h1>
-            <p className="text-gray-700 text-lg leading-relaxed max-w-2xl">
+            <p className="text-gray-700 text-lg leading-relaxed max-w-2xl mb-5">
               Understanding what paperwork may be required before you begin the scrapping process helps avoid delays.
             </p>
+            <aside aria-label="Quick answer" className="bg-white border border-green-200 rounded-xl p-4 mb-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Quick Answer</p>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                You typically need two core documents to scrap a bike in India: the original Registration Certificate (RC) and a valid government photo ID (Aadhaar, PAN, or Driving Licence). Financed bikes also require a lender NOC.
+              </p>
+            </aside>
             <div className="mt-6 bg-white border border-yellow-700/20 rounded-xl p-4 flex items-start gap-3">
               <AlertCircle className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
               <p className="text-sm text-gray-700">
@@ -198,6 +211,18 @@ export default function DocumentsPage() {
             </div>
           </div>
         </section>
+
+        <JsonLd
+          data={buildWebPageGraph({
+            path: '/documents-required',
+            name: PAGE_TITLE,
+            description: PAGE_DESCRIPTION,
+            breadcrumbs: [
+              { name: 'Home', path: '/' },
+              { name: 'Documents Required', path: '/documents-required' },
+            ],
+          })}
+        />
       </main>
       <Footer />
       <MobileStickyBar />

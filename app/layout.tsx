@@ -1,7 +1,19 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter, Outfit } from 'next/font/google'
+import Script from 'next/script'
 import './globals.css'
 import FloatingCTA from '@/components/FloatingCTA'
+import AnalyticsScripts from '@/components/AnalyticsScripts'
+import JsonLd from '@/components/JsonLd'
+import { buildOrganizationAndWebsiteGraph } from '@/lib/schema'
+import {
+  DEFAULT_OG_ALT,
+  DEFAULT_OG_IMAGE,
+  SITE_LOCALE,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+} from '@/lib/site-config'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -15,8 +27,15 @@ const outfit = Outfit({
   display: 'swap',
 })
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#0f0f13',
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://bikescrap.in'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'BikeScrap — Scrap Your Old Bike. Get a Fair Estimate.',
     template: '%s | BikeScrap',
@@ -35,22 +54,32 @@ export const metadata: Metadata = {
     'damaged bike scrap',
     'non running bike scrap',
   ],
-  authors: [{ name: 'BikeScrap' }],
-  creator: 'BikeScrap',
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  alternates: {
+    canonical: SITE_URL,
+  },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+  },
+  manifest: '/manifest.webmanifest',
   openGraph: {
     type: 'website',
-    locale: 'en_IN',
-    url: 'https://bikescrap.in',
-    siteName: 'BikeScrap',
+    locale: SITE_LOCALE,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     title: 'BikeScrap — Scrap Your Old Bike. Get a Fair Estimate.',
     description:
       'Get an estimated scrap value for your old, damaged or non-running bike or scooter. Transparent process. Pickup support.',
     images: [
       {
-        url: '/og-image.jpg',
+        url: absoluteUrl(DEFAULT_OG_IMAGE),
         width: 1200,
         height: 630,
-        alt: 'BikeScrap — Premium Bike Scrapping Platform',
+        alt: DEFAULT_OG_ALT,
       },
     ],
   },
@@ -59,7 +88,7 @@ export const metadata: Metadata = {
     title: 'BikeScrap — Scrap Your Old Bike. Get a Fair Estimate.',
     description:
       'Get an estimated scrap value for your old, damaged or non-running bike or scooter.',
-    images: ['/og-image.jpg'],
+    images: [absoluteUrl(DEFAULT_OG_IMAGE)],
   },
   robots: {
     index: true,
@@ -73,7 +102,9 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION || '',
+    google:
+      process.env.GOOGLE_SITE_VERIFICATION ||
+      'wX2p3ZzYbILMRjswCzXnv2ejtJ5mkUC3deYDf2Uj5A0',
   },
 }
 
@@ -84,17 +115,22 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
-      <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#0f0f13" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-      </head>
       <body className={`${inter.className} antialiased`}>
+        <JsonLd data={buildOrganizationAndWebsiteGraph()} />
         {children}
         <FloatingCTA />
+        <AnalyticsScripts />
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-T4ZFSWNT"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   )

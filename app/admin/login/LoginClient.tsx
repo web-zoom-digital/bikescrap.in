@@ -62,7 +62,7 @@ export default function LoginClient() {
                   id="admin-email"
                   type="email"
                   className="form-input pl-9"
-                  placeholder="admin@bikescrap.in"
+                  placeholder="admin@bikescrap.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"

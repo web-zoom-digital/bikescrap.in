@@ -1,70 +1,121 @@
-import { Metadata } from 'next'
-import { getBaseUrl } from './utils'
+import type { Metadata } from 'next'
+import {
+  DEFAULT_OG_ALT,
+  DEFAULT_OG_IMAGE,
+  SITE_LOCALE,
+  SITE_NAME,
+  absoluteUrl,
+} from './site-config'
 
-const SITE_URL = getBaseUrl()
-const SITE_NAME = 'BikeScrap'
-const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`
-
-interface MetaOptions {
+export interface PageMetadataOptions {
   title: string
   description: string
+  path?: string
   canonical?: string
   ogImage?: string
-  robots?: string
+  ogImageAlt?: string
   keywords?: string[]
+  noIndex?: boolean
+  robots?: string
+  absoluteTitle?: boolean
+  type?: 'website' | 'article'
+  publishedTime?: string
+  modifiedTime?: string
 }
 
-export function generateMetadata({
+const DEFAULT_KEYWORDS = [
+  'bike scrap',
+  'bike scrapping',
+  'old bike scrap',
+  'motorcycle scrap',
+  'scooter scrap',
+  'two wheeler scrap',
+  'bike scrap value',
+  'scrap bike pickup',
+]
+
+export function createPageMetadata({
   title,
   description,
+  path = '/',
   canonical,
   ogImage,
-  robots = 'index, follow',
+  ogImageAlt,
   keywords = [],
-}: MetaOptions): Metadata {
-  const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`
-  const url = canonical || SITE_URL
+  noIndex = false,
+  robots,
+  absoluteTitle = false,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+}: PageMetadataOptions): Metadata {
+  const canonicalUrl = canonical ? absoluteUrl(canonical) : absoluteUrl(path)
+  const resolvedImage = ogImage
+    ? absoluteUrl(ogImage)
+    : absoluteUrl(DEFAULT_OG_IMAGE)
+  const resolvedAlt = ogImageAlt || (absoluteTitle ? title : `${title} | ${SITE_NAME}`)
+  const socialTitle = absoluteTitle || title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`
+
+  const shouldNoIndex =
+    noIndex || (typeof robots === 'string' && robots.toLowerCase().includes('noindex'))
 
   return {
-    title: fullTitle,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
-    keywords: [
-      'bike scrap',
-      'bike scrapping',
-      'old bike scrap',
-      'motorcycle scrap',
-      'scooter scrap',
-      'two wheeler scrap',
-      'bike scrap value',
-      'scrap bike pickup',
-      ...keywords,
-    ],
-    robots,
+    keywords: Array.from(new Set([...DEFAULT_KEYWORDS, ...keywords])),
+    robots: shouldNoIndex
+      ? {
+          index: false,
+          follow: false,
+          googleBot: {
+            index: false,
+            follow: false,
+          },
+        }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-video-preview': -1,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+          },
+        },
     alternates: {
-      canonical: url,
+      canonical: canonicalUrl,
     },
     openGraph: {
-      title: fullTitle,
-      description,
-      url,
+      type,
+      locale: SITE_LOCALE,
+      url: canonicalUrl,
       siteName: SITE_NAME,
-      type: 'website',
+      title: socialTitle,
+      description,
+      ...(type === 'article' && publishedTime ? { publishedTime } : {}),
+      ...(type === 'article' && modifiedTime ? { modifiedTime } : {}),
       images: [
         {
-          url: ogImage || DEFAULT_OG_IMAGE,
+          url: resolvedImage,
           width: 1200,
           height: 630,
-          alt: fullTitle,
+          alt: resolvedAlt,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: fullTitle,
+      title: socialTitle,
       description,
-      images: [ogImage || DEFAULT_OG_IMAGE],
+      images: [resolvedImage],
     },
   }
+}
+
+// Backwards-compatible alias
+export function generateMetadata(options: PageMetadataOptions): Metadata {
+  return createPageMetadata(options)
 }
 
 export const defaultMeta = {
@@ -79,24 +130,24 @@ export const defaultMeta = {
       'Comprehensive bike scrapping service for old, damaged, non-running and accident-damaged motorcycles and scooters. Get your estimated scrap value today.',
   },
   bikeScrapValue: {
-    title: 'Bike Scrap Value — How Is Your Old Bike Worth for Scrap?',
+    title: 'Bike Scrap Value — How Much Is Your Old Bike Worth?',
     description:
-      'Understand how bike scrap value is calculated. Learn what factors affect your old motorcycle or scooter scrap price. Use our free calculator.',
+      'Understand how bike scrap value is calculated. Learn what factors affect your motorcycle or scooter scrap price and use our free calculator.',
   },
   bikeScrapProcess: {
     title: 'Bike Scrap Process — Step-by-Step Guide',
     description:
-      'Learn how the bike scrapping process works: submit details, get estimate, request pickup, inspection, payment, and documentation.',
+      'A clear step-by-step overview of how bike scrapping works: submit details, get an estimate, request pickup, inspection, and responsible recycling.',
   },
   howItWorks: {
-    title: 'How Bike Scrapping Works — Simple & Transparent',
+    title: 'How Bike Scrapping Works — Simple 6-Step Guide',
     description:
       'Understand how BikeScrap works in simple steps. From submitting your bike details to pickup and recycling.',
   },
-  documents: {
-    title: 'Documents Required for Bike Scrapping',
+  documentsRequired: {
+    title: 'Documents Required for Bike Scrapping in India',
     description:
-      'Learn what documents are commonly needed when scrapping a bike or motorcycle. Registration certificate, ID proof and more.',
+      'Find out what documents are typically needed when scrapping an old bike or scooter in India. RC, ID proof, NOC and more.',
   },
   locations: {
     title: 'Bike Scrap Service Locations — Cities We Serve',
@@ -106,12 +157,12 @@ export const defaultMeta = {
   faq: {
     title: 'Bike Scrap FAQs — Common Questions Answered',
     description:
-      'Frequently asked questions about bike scrapping, scrap value, pickup, documents, and the recycling process.',
+      'Frequently asked questions about bike scrapping, scrap value estimation, pickup, documents required, and recycling.',
   },
   blog: {
     title: 'Bike Scrap Blog — Guides, Tips & Resources',
     description:
-      'Read helpful articles about bike scrapping, scrap value calculation, RTO processes, and responsible two-wheeler recycling.',
+      'Read informative articles about bike scrapping, valuation, RTO processes, and responsible two-wheeler recycling.',
   },
   about: {
     title: 'About BikeScrap — Our Mission & Approach',

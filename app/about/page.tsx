@@ -4,14 +4,24 @@ import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import MobileStickyBar from '@/components/MobileStickyBar'
+import JsonLd from '@/components/JsonLd'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildWebPageGraph } from '@/lib/schema'
 import { Bike, ArrowRight, Target, Eye, CheckCircle2 } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'About BikeScrap — Our Mission & Approach',
-  description:
-    'BikeScrap is a focused digital platform helping motorcycle and scooter owners scrap their old or damaged two-wheelers responsibly. Learn about our approach.',
-  alternates: { canonical: 'https://bikescrap.in/about' },
-}
+const PAGE_TITLE = 'About BikeScrap — Our Mission & Approach'
+const PAGE_DESCRIPTION =
+  'BikeScrap is a focused digital platform helping motorcycle and scooter owners scrap their old or damaged two-wheelers responsibly. Learn about our approach.'
+
+export const metadata: Metadata = createPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: '/about',
+  absoluteTitle: true,
+  ogImage: '/images/bikescrap-about-team.jpg',
+  ogImageAlt: 'BikeScrap team members inspecting a motorcycle in their workshop',
+  keywords: ['about bikescrap', 'bike scrapping platform india'],
+})
 
 export default function AboutPage() {
   return (
@@ -47,6 +57,7 @@ export default function AboutPage() {
             src="/images/bikescrap-about-team.jpg"
             alt="BikeScrap team members inspecting a motorcycle in their workshop"
             fill
+            sizes="100vw"
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white/20" />
@@ -121,7 +132,7 @@ export default function AboutPage() {
 
             {/* Scope */}
             <div className="mt-10 bg-white border border-gray-200 rounded-2xl p-6">
-              <h3 className="font-display font-700 text-lg text-gray-900 mb-3">Our Scope</h3>
+              <h2 className="font-display font-700 text-lg text-gray-900 mb-3">Our Scope</h2>
               <p className="text-sm text-gray-600 leading-relaxed mb-4">
                 BikeScrap exclusively serves people looking to scrap motorcycles, scooters and electric two-wheelers. We do not provide services for cars, trucks, commercial vehicles or any other category.
               </p>
@@ -141,6 +152,18 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+        <JsonLd
+          data={buildWebPageGraph({
+            path: '/about',
+            name: PAGE_TITLE,
+            description: PAGE_DESCRIPTION,
+            type: 'AboutPage',
+            breadcrumbs: [
+              { name: 'Home', path: '/' },
+              { name: 'About', path: '/about' },
+            ],
+          })}
+        />
       </main>
       <Footer />
       <MobileStickyBar />

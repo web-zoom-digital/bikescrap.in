@@ -1,145 +1,49 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import MobileStickyBar from '@/components/MobileStickyBar'
-import { ArrowLeft, Clock, Calendar, ArrowRight } from 'lucide-react'
-
-// Blog content — in production, these come from the DB CMS
-const BLOG_ARTICLES: Record<string, {
-  title: string
-  excerpt: string
-  category: string
-  readTime: string
-  publishDate: string
-  content: string
-}> = {
-  'how-is-bike-scrap-value-calculated': {
-    title: 'How Is Bike Scrap Value Calculated?',
-    excerpt: 'Understanding what goes into calculating scrap value for motorcycles and scooters — from weight and metal rates to condition adjustments.',
-    category: 'Bike Scrap Value',
-    readTime: '4 min read',
-    publishDate: '15 August 2026',
-    content: `
-## The Short Answer
-
-Bike scrap value is primarily determined by **how much the bike weighs** and **the current rate for scrap metal**. Everything else — condition, age, location — adjusts the final number up or down.
-
-## The Core Formula
-
-The basic calculation looks something like this:
-
-**Estimated Scrap Value ≈ Bike Weight (kg) × Scrap Metal Rate (₹/kg) × Condition Factor × Location Adjustment**
-
-### Bike Weight
-A standard commuter motorcycle weighs roughly 100–140 kg. A scooter tends to weigh 90–120 kg. Heavier bikes — like Royal Enfield motorcycles — can weigh 180–200 kg or more.
-
-More weight = more scrap metal = higher base value.
-
-### Scrap Metal Rate
-Steel and aluminium are the primary materials in a two-wheeler. Scrap rates fluctuate based on commodity markets. As a general reference, steel scrap rates in India have typically been in the ₹20–₹30/kg range, while aluminium scrap can be significantly higher per kg.
-
-### Condition Factor
-A running bike is worth more than a non-running one. A slightly damaged bike more than a severely damaged one. Condition multipliers typically range from around 0.35 (severely damaged) to 1.0 (fully running).
-
-### Location Adjustment
-Scrap rates vary city to city. Larger metros with more active recycling markets may offer slightly better rates.
-
-## What This Means in Practice
-
-For a typical commuter motorcycle weighing around 130 kg in running condition:
-- Base: 130 kg × ₹24/kg = ₹3,120
-- Adjusted for other factors and recoverable parts: estimate might range ₹6,000–₹12,000
-
-This is why the **estimated range matters** — precise weight, exact condition, and specific market rates all vary.
-
-## The Important Caveat
-
-**Online estimates are not guaranteed final prices.** The actual scrap value is determined after:
-1. Physical inspection of the bike
-2. Verification of the actual weight and condition
-3. Confirmation of documentation
-4. Current market rates at the time
-
-Use estimates as a guide to understand the ballpark, not as a binding offer.
-
-## Related Questions
-
-- **Does bike age affect scrap value?** Not directly — age affects condition, which affects value.
-- **Does brand matter for scrap?** Brand matters less than weight and condition.
-- **Can I get more by selling parts?** Possibly, but it requires time and finding buyers for each part.
-    `,
-  },
-  'can-non-running-bike-be-scrapped': {
-    title: 'Can a Non-Running Bike Be Scrapped?',
-    excerpt: 'If your bike does not start or run, you still have options. Here\'s what you need to know about scrapping a non-functional motorcycle or scooter.',
-    category: 'Bike Scrapping',
-    readTime: '3 min read',
-    publishDate: '5 August 2026',
-    content: `
-## Yes — A Non-Running Bike Can Be Scrapped
-
-One of the most common questions we receive is whether a bike that doesn't start or run can be scrapped. The short answer is **yes**.
-
-A bike's ability to run does not determine whether it can be scrapped. Scrap value is based on the bike's **material content** — primarily the metals in its frame, engine, and body — not its functional status.
-
-## What "Non-Running" Includes
-
-Non-running bikes typically fall into these categories:
-
-- **Engine seized** — the engine has locked up and won't turn over
-- **Dead battery** — electrical system has failed
-- **Fuel system failure** — fuel pump or carburetor issues
-- **Broken transmission or gearbox**
-- **Accident damage** that rendered the bike inoperable
-- **Long-abandoned bikes** — sitting unused for years
-
-All of these can be scrapped.
-
-## How Does It Affect Scrap Value?
-
-Non-running bikes typically receive a lower scrap value estimate than a running bike of the same model and year. This is because:
-
-1. A running bike may have more parts in usable/sellable condition
-2. Certain functional components are more recoverable from a working engine
-3. The condition of internal components is harder to assess without the bike running
-
-In practice, the value reduction for a non-running bike is typically in the 20–35% range compared to an equivalent running bike — but this varies based on the specific situation.
-
-## Pickup for Non-Running Bikes
-
-If the bike cannot be started, moved or ridden, that's not a problem for pickup scheduling. We handle non-running bikes regularly. When booking a pickup, simply mention that the bike is non-running so the team comes prepared.
-
-## The Bottom Line
-
-Don't let a non-running bike sit gathering dust. Even a bike that hasn't started in years has scrap metal value. Get an estimated value, understand your options, and proceed when you're ready.
-    `,
-  },
-}
+import JsonLd from '@/components/JsonLd'
+import { BLOG_ARTICLES_LIST, BLOG_SLUGS, getBlogArticle } from '@/lib/blog'
+import { createPageMetadata } from '@/lib/metadata'
+import {
+  buildBlogPostingNode,
+  buildFaqNode,
+  buildWebPageGraph,
+} from '@/lib/schema'
+import { ArrowLeft, Clock, Calendar, ArrowRight, ChevronDown } from 'lucide-react'
 
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const article = BLOG_ARTICLES[slug]
-  if (!article) return { title: 'Article Not Found' }
-
-  return {
-    title: `${article.title} | BikeScrap Blog`,
-    description: article.excerpt,
-    alternates: { canonical: `https://bikescrap.in/blog/${slug}` },
-    openGraph: {
-      title: article.title,
-      description: article.excerpt,
-      type: 'article',
-      publishedTime: article.publishDate,
-    },
+  const article = getBlogArticle(slug)
+  if (!article) {
+    return createPageMetadata({
+      title: 'Article Not Found',
+      description: 'The requested article could not be found.',
+      path: `/blog/${slug}`,
+      noIndex: true,
+    })
   }
+
+  return createPageMetadata({
+    title: `${article.metaTitle}`,
+    description: article.excerpt,
+    path: `/blog/${slug}`,
+    ogImage: article.img,
+    ogImageAlt: article.imgAlt,
+    type: 'article',
+    publishedTime: article.publishDate,
+    modifiedTime: article.modifiedDate,
+    keywords: article.keywords,
+  })
 }
 
 export async function generateStaticParams() {
-  return Object.keys(BLOG_ARTICLES).map((slug) => ({ slug }))
+  return BLOG_SLUGS.map((slug) => ({ slug }))
 }
 
 function renderMarkdown(content: string) {
@@ -172,8 +76,12 @@ function renderMarkdown(content: string) {
         <ul key={`ul-${i}`} className="space-y-1.5 my-3">
           {items.map((item, j) => (
             <li key={j} className="flex items-start gap-2 text-sm text-gray-700">
-              <span className="text-green-400 mt-1">•</span>
-              <span dangerouslySetInnerHTML={{ __html: item.replace(/\*\*(.*?)\*\*/g, '<strong class="text-gray-900">$1</strong>') }} />
+              <span className="text-green-500 mt-1">•</span>
+              <span
+                dangerouslySetInnerHTML={{
+                  __html: item.replace(/\*\*(.*?)\*\*/g, '<strong class="text-gray-900">$1</strong>'),
+                }}
+              />
             </li>
           ))}
         </ul>
@@ -188,16 +96,26 @@ function renderMarkdown(content: string) {
       elements.push(
         <ol key={`ol-${i}`} className="space-y-1.5 my-3 list-decimal list-inside">
           {items.map((item, j) => (
-            <li key={j} className="text-sm text-gray-700"
-              dangerouslySetInnerHTML={{ __html: item.replace(/\*\*(.*?)\*\*/g, '<strong class="text-gray-900">$1</strong>') }} />
+            <li
+              key={j}
+              className="text-sm text-gray-700"
+              dangerouslySetInnerHTML={{
+                __html: item.replace(/\*\*(.*?)\*\*/g, '<strong class="text-gray-900">$1</strong>'),
+              }}
+            />
           ))}
         </ol>
       )
       continue
     } else if (line.trim() !== '') {
       elements.push(
-        <p key={i} className="text-sm text-gray-700 leading-relaxed my-3"
-          dangerouslySetInnerHTML={{ __html: line.replace(/\*\*(.*?)\*\*/g, '<strong class="text-gray-900">$1</strong>') }} />
+        <p
+          key={i}
+          className="text-sm text-gray-700 leading-relaxed my-3"
+          dangerouslySetInnerHTML={{
+            __html: line.replace(/\*\*(.*?)\*\*/g, '<strong class="text-gray-900">$1</strong>'),
+          }}
+        />
       )
     }
 
@@ -209,8 +127,32 @@ function renderMarkdown(content: string) {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
-  const article = BLOG_ARTICLES[slug]
+  const article = getBlogArticle(slug)
   if (!article) notFound()
+
+  const relatedArticles = article.relatedSlugs
+    .map((relSlug) => BLOG_ARTICLES_LIST.find((item) => item.slug === relSlug))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
+
+  const extraNodes: Array<Record<string, unknown>> = [
+    buildBlogPostingNode(article),
+  ]
+  if (article.faqs.length > 0) {
+    extraNodes.push(buildFaqNode(article.faqs, `/blog/${slug}`))
+  }
+
+  const schema = buildWebPageGraph({
+    path: `/blog/${slug}`,
+    name: article.title,
+    description: article.excerpt,
+    dateModified: article.modifiedDate,
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: article.title, path: `/blog/${slug}` },
+    ],
+    extraNodes,
+  })
 
   return (
     <>
@@ -226,7 +168,7 @@ export default async function BlogPostPage({ params }: Props) {
               <span>/</span>
               <Link href="/blog" className="hover:text-gray-700">Blog</Link>
               <span>/</span>
-              <span className="text-gray-700 truncate max-w-[200px]">{article.title}</span>
+              <span className="text-gray-700 truncate max-w-[220px]">{article.title}</span>
             </nav>
 
             <span className="badge badge-green text-xs mb-4 inline-flex">{article.category}</span>
@@ -237,26 +179,113 @@ export default async function BlogPostPage({ params }: Props) {
 
             <p className="text-gray-600 text-base leading-relaxed mb-5">{article.excerpt}</p>
 
-            <div className="flex items-center gap-4 text-xs text-gray-500">
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5" /> {article.publishDate}
-              </span>
+            <div className="flex flex-wrap items-center gap-4 text-xs text-gray-500">
+              <time dateTime={article.publishDate} className="flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5" /> Published {article.displayDate}
+              </time>
               <span className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" /> {article.readTime}
               </span>
-              <span>BikeScrap Team</span>
+              <span>BikeScrap Editorial Team</span>
             </div>
           </div>
         </section>
 
         <section className="py-10">
           <div className="container-wide max-w-3xl">
-            <article>
-              {renderMarkdown(article.content)}
-            </article>
+            <div className="relative aspect-[16/9] rounded-2xl overflow-hidden mb-8 border border-gray-200">
+              <Image
+                src={article.img}
+                alt={article.imgAlt}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 768px"
+                className="object-cover"
+              />
+            </div>
+
+            {/* Answer-First AEO Summary */}
+            <aside
+              aria-label="Quick answer"
+              className="mb-8 p-5 rounded-2xl bg-green-50/70 border border-green-200"
+            >
+              <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1.5">
+                Quick Answer
+              </p>
+              <p className="text-sm text-gray-800 leading-relaxed">{article.quickAnswer}</p>
+            </aside>
+
+            <article>{renderMarkdown(article.content)}</article>
+
+            {article.faqs.length > 0 && (
+              <div className="mt-10">
+                <h2 className="font-display font-700 text-xl text-gray-900 mb-4">
+                  Frequently Asked Questions
+                </h2>
+                <div className="space-y-2">
+                  {article.faqs.map((faq) => (
+                    <details
+                      key={faq.q}
+                      className="group bg-white border border-gray-200 rounded-xl overflow-hidden"
+                    >
+                      <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none">
+                        <h3 className="font-display font-600 text-sm text-gray-900 pr-4">{faq.q}</h3>
+                        <ChevronDown className="w-4 h-4 text-gray-600 group-open:rotate-180 transition-transform flex-shrink-0" />
+                      </summary>
+                      <div className="px-5 pb-4 border-t border-gray-200">
+                        <p className="text-sm text-gray-700 leading-relaxed pt-3">{faq.a}</p>
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Topic Cluster Links */}
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+              {relatedArticles.length > 0 && (
+                <div className="bg-gray-50 border border-gray-200 rounded-xl p-5">
+                  <h2 className="font-display font-700 text-sm text-gray-900 uppercase tracking-wider mb-3">
+                    Related Guides
+                  </h2>
+                  <ul className="space-y-2">
+                    {relatedArticles.map((rel) => (
+                      <li key={rel.slug}>
+                        <Link
+                          href={`/blog/${rel.slug}`}
+                          className="text-sm text-green-700 hover:text-green-800 font-medium flex items-center gap-1.5"
+                        >
+                          <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
+                          <span>{rel.title}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="bg-gray-50 border border-gray-200 rounded-xl p-5">
+                <h2 className="font-display font-700 text-sm text-gray-900 uppercase tracking-wider mb-3">
+                  Useful Tools & Pages
+                </h2>
+                <ul className="space-y-2">
+                  {article.relatedServiceLinks.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="text-sm text-green-700 hover:text-green-800 font-medium flex items-center gap-1.5"
+                      >
+                        <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
 
             {/* Disclaimer */}
-            <div className="mt-10 p-4 bg-white border border-gray-200 rounded-xl">
+            <div className="mt-8 p-4 bg-white border border-gray-200 rounded-xl">
               <p className="text-xs text-gray-500 leading-relaxed">
                 <strong className="text-gray-600">Disclaimer:</strong> This article is for informational purposes only. Scrap values, document requirements, and processes vary by location, situation, and applicable rules. Always verify specific information with appropriate authorities.
               </p>
@@ -264,7 +293,9 @@ export default async function BlogPostPage({ params }: Props) {
 
             {/* CTA */}
             <div className="mt-8 card-surface p-6">
-              <h3 className="font-display font-700 text-lg text-gray-900 mb-2">Ready to get your bike scrap value?</h3>
+              <h2 className="font-display font-700 text-lg text-gray-900 mb-2">
+                Ready to get your bike scrap value?
+              </h2>
               <p className="text-sm text-gray-600 mb-4">Use our free calculator for an estimated range.</p>
               <Link href="/bike-scrap-value#calculator" id={`blog-${slug}-cta`} className="btn btn-primary">
                 Get Scrap Value
@@ -282,22 +313,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </section>
 
-        {/* Article schema */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Article',
-              headline: article.title,
-              description: article.excerpt,
-              author: { '@type': 'Organization', name: 'BikeScrap' },
-              publisher: { '@type': 'Organization', name: 'BikeScrap', url: 'https://bikescrap.in' },
-              datePublished: article.publishDate,
-              url: `https://bikescrap.in/blog/${slug}`,
-            }),
-          }}
-        />
+        <JsonLd data={schema} />
       </main>
       <Footer />
       <MobileStickyBar />

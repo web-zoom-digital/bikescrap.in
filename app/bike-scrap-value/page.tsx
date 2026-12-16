@@ -4,14 +4,21 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import MobileStickyBar from '@/components/MobileStickyBar'
 import BikeCalculator from '@/components/BikeCalculator'
+import JsonLd from '@/components/JsonLd'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildFaqNode, buildWebPageGraph } from '@/lib/schema'
 import { ArrowRight, AlertCircle, ChevronDown, Scale, Weight, MapPin, Wrench, Calendar } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Bike Scrap Value — How Much Is Your Old Bike Worth?',
-  description:
-    'Understand how bike scrap value is calculated. Learn what factors affect your old motorcycle or scooter scrap price — weight, condition, age, city rates and more.',
-  alternates: { canonical: 'https://bikescrap.in/bike-scrap-value' },
-}
+const PAGE_TITLE = 'Bike Scrap Value — How Much Is Your Old Bike Worth?'
+const PAGE_DESCRIPTION =
+  'See how bike scrap value is calculated in India by weight, metal rates, condition, and city. Use our free online calculator for an instant estimate.'
+
+export const metadata: Metadata = createPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: '/bike-scrap-value',
+  keywords: ['bike scrap value', 'bike scrap calculator', 'old bike scrap price india'],
+})
 
 const VALUE_FACTORS = [
   {
@@ -125,9 +132,15 @@ export default function BikeScrapValuePage() {
                 <h1 className="font-display font-800 text-4xl md:text-5xl text-gray-900 leading-tight mb-5">
                   How Much Is Your Old Bike Worth for Scrap?
                 </h1>
-                <p className="text-gray-700 text-lg leading-relaxed mb-6">
+                <p className="text-gray-700 text-lg leading-relaxed mb-5">
                   Get an estimated scrap value range for your motorcycle or scooter. Understand exactly what factors affect your bike&apos;s scrap price before you decide.
                 </p>
+                <aside aria-label="Quick answer" className="bg-white border border-green-200 rounded-xl p-4 mb-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Quick Answer</p>
+                  <p className="text-sm text-gray-700 leading-relaxed">
+                    In India, typical two-wheeler scrap estimates range roughly from ₹3,000–₹8,500 for scooters, ₹4,500–₹16,000 for commuter/mid-range motorcycles, and ₹11,000–₹22,000 for heavy cruisers—depending on kerb weight, condition, and city scrap rates.
+                  </p>
+                </aside>
                 <div className="bg-white border border-gray-200 rounded-xl p-4 flex items-start gap-3">
                   <AlertCircle className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
                   <p className="text-sm text-gray-700">
@@ -227,7 +240,7 @@ export default function BikeScrapValuePage() {
               {FAQ_VALUE.map((faq) => (
                 <details key={faq.q} className="group bg-white border border-gray-200 rounded-xl overflow-hidden">
                   <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none">
-                    <span className="font-display font-600 text-sm text-gray-900 pr-4">{faq.q}</span>
+                    <h3 className="font-display font-600 text-sm text-gray-900 pr-4">{faq.q}</h3>
                     <ChevronDown className="w-4 h-4 text-gray-600 group-open:rotate-180 transition-transform flex-shrink-0" />
                   </summary>
                   <div className="px-5 pb-4 border-t border-gray-200">
@@ -252,6 +265,19 @@ export default function BikeScrapValuePage() {
             </Link>
           </div>
         </section>
+
+        <JsonLd
+          data={buildWebPageGraph({
+            path: '/bike-scrap-value',
+            name: PAGE_TITLE,
+            description: PAGE_DESCRIPTION,
+            breadcrumbs: [
+              { name: 'Home', path: '/' },
+              { name: 'Bike Scrap Value', path: '/bike-scrap-value' },
+            ],
+            extraNodes: [buildFaqNode(FAQ_VALUE, '/bike-scrap-value')],
+          })}
+        />
       </main>
       <Footer />
       <MobileStickyBar />

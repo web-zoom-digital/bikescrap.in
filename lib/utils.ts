@@ -51,5 +51,5 @@ export function truncate(str: string, length: number): string {
 export function getBaseUrl(): string {
   if (typeof window !== 'undefined') return ''
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
-  return 'http://localhost:3000'
+  return 'https://bikescrap.com'
 }

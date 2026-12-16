@@ -1,0 +1,60 @@
+# BikeScrap
+
+> Digital two-wheeler scrapping platform helping motorcycle and scooter owners across India estimate scrap value, book doorstep pickup, and recycle old, damaged, or non-running bikes responsibly.
+
+BikeScrap (`https://bikescrap.com`) focuses exclusively on two-wheelers — petrol motorcycles, gearless scooters, and electric scooters — in running, non-running, rusted, or accident-damaged condition. Online calculator outputs are indicative ranges; final offers are confirmed after physical inspection and ownership verification.
+
+## Core Pages
+
+- [Home](https://bikescrap.com): Overview, instant scrap value CTA, bike categories, cities served, and FAQs.
+- [Bike Scrapping Service](https://bikescrap.com/bike-scrap): Types of accepted motorcycles and scooters, 7-step scrapping overview, and calculator.
+- [Bike Scrap Value Calculator](https://bikescrap.com/bike-scrap-value): Free 2-minute scrap valuation calculator, valuation factors, and indicative price ranges.
+- [Bike Scrap Rate Today](https://bikescrap.com/scrap-rate): Indicative per-kg metal rates (steel, aluminium, copper, rubber) and city-level reference averages.
+- [Bike Scrap Process](https://bikescrap.com/bike-scrap-process): Detailed 7-step breakdown from inquiry to physical inspection, pickup, and RTO documentation.
+- [How It Works](https://bikescrap.com/how-it-works): Quick 6-step overview of the BikeScrap journey.
+- [Documents Required](https://bikescrap.com/documents-required): Checklist covering Registration Certificate (RC), government photo ID, lender NOC, and RTO de-registration notes.
+- [Service Locations](https://bikescrap.com/locations): Coverage across 18 Indian cities.
+- [Frequently Asked Questions](https://bikescrap.com/faq): Answers on scrap valuation, eligibility, pickup, paperwork, and recycling.
+- [About BikeScrap](https://bikescrap.com/about): Platform scope, principles, and transparency standards.
+- [Contact Us](https://bikescrap.com/contact): Inquiry form, phone, WhatsApp, and email support.
+
+## Service Locations (18 Cities)
+
+- [Bike Scrap in Delhi](https://bikescrap.com/locations/delhi)
+- [Bike Scrap in Mumbai](https://bikescrap.com/locations/mumbai)
+- [Bike Scrap in Bangalore](https://bikescrap.com/locations/bangalore)
+- [Bike Scrap in Pune](https://bikescrap.com/locations/pune)
+- [Bike Scrap in Hyderabad](https://bikescrap.com/locations/hyderabad)
+- [Bike Scrap in Chennai](https://bikescrap.com/locations/chennai)
+- [Bike Scrap in Haridwar](https://bikescrap.com/locations/haridwar)
+- [Bike Scrap in Dehradun](https://bikescrap.com/locations/dehradun)
+- [Bike Scrap in Noida](https://bikescrap.com/locations/noida)
+- [Bike Scrap in Gurgaon](https://bikescrap.com/locations/gurgaon)
+- [Bike Scrap in Ahmedabad](https://bikescrap.com/locations/ahmedabad)
+- [Bike Scrap in Jaipur](https://bikescrap.com/locations/jaipur)
+- [Bike Scrap in Lucknow](https://bikescrap.com/locations/lucknow)
+- [Bike Scrap in Kolkata](https://bikescrap.com/locations/kolkata)
+- [Bike Scrap in Surat](https://bikescrap.com/locations/surat)
+- [Bike Scrap in Rishikesh](https://bikescrap.com/locations/rishikesh)
+- [Bike Scrap in Roorkee](https://bikescrap.com/locations/roorkee)
+- [Bike Scrap in Chandigarh](https://bikescrap.com/locations/chandigarh)
+
+## Guides & Blog Articles
+
+- [How Is Bike Scrap Value Calculated?](https://bikescrap.com/blog/how-is-bike-scrap-value-calculated)
+- [What Documents Are Needed to Scrap an Old Bike?](https://bikescrap.com/blog/what-documents-needed-to-scrap-a-bike)
+- [Can a Non-Running Bike Be Scrapped?](https://bikescrap.com/blog/can-non-running-bike-be-scrapped)
+- [What Happens to a Bike After It Is Scrapped?](https://bikescrap.com/blog/what-happens-after-bike-is-scrapped)
+- [Old Bike vs Scrap Bike: What Is the Difference?](https://bikescrap.com/blog/old-bike-vs-scrap-bike-difference)
+- [What to Know About Scrapping an Electric Scooter](https://bikescrap.com/blog/electric-scooter-scrapping-in-india)
+
+## Policies & Organization Details
+
+- [Privacy Policy](https://bikescrap.com/privacy-policy)
+- [Terms of Service](https://bikescrap.com/terms)
+- [Disclaimer](https://bikescrap.com/disclaimer)
+- Website: https://bikescrap.com
+- Email: contact@bikescrap.com
+- Phone / WhatsApp: +91-9319883351
+- Hours: Monday–Saturday, 9:00 AM – 6:00 PM IST
+- Full Reference: https://bikescrap.com/llms-full.txt

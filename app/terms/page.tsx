@@ -2,13 +2,19 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import JsonLd from '@/components/JsonLd'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildWebPageGraph } from '@/lib/schema'
 
-export const metadata: Metadata = {
-  title: 'Terms of Service | BikeScrap',
-  description: 'Terms of service for using BikeScrap — India\'s focused bike scrapping platform.',
-  robots: 'index, follow',
-  alternates: { canonical: 'https://bikescrap.in/terms' },
-}
+const PAGE_TITLE = 'Terms of Service'
+const PAGE_DESCRIPTION =
+  "Terms of service for using BikeScrap — India's focused two-wheeler scrapping platform."
+
+export const metadata: Metadata = createPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: '/terms',
+})
 
 export default function TermsPage() {
   return (
@@ -71,7 +77,7 @@ export default function TermsPage() {
               },
               {
                 heading: '11. Contact',
-                content: 'For questions about these terms, contact us at contact@bikescrap.in.',
+                content: 'For questions about these terms, contact us at contact@bikescrap.com.',
               },
             ].map((s) => (
               <div key={s.heading} className="border-b border-gray-200 pb-5">
@@ -81,6 +87,17 @@ export default function TermsPage() {
             ))}
           </div>
         </section>
+        <JsonLd
+          data={buildWebPageGraph({
+            path: '/terms',
+            name: `${PAGE_TITLE} | BikeScrap`,
+            description: PAGE_DESCRIPTION,
+            breadcrumbs: [
+              { name: 'Home', path: '/' },
+              { name: 'Terms of Service', path: '/terms' },
+            ],
+          })}
+        />
       </main>
       <Footer />
     </>

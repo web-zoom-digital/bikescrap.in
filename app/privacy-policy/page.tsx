@@ -2,13 +2,19 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import JsonLd from '@/components/JsonLd'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildWebPageGraph } from '@/lib/schema'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | BikeScrap',
-  description: 'Read BikeScrap\'s privacy policy to understand how we collect, use and protect your personal information.',
-  robots: 'index, follow',
-  alternates: { canonical: 'https://bikescrap.in/privacy-policy' },
-}
+const PAGE_TITLE = 'Privacy Policy'
+const PAGE_DESCRIPTION =
+  "Read BikeScrap's privacy policy to understand how we collect, use and protect your personal information."
+
+export const metadata: Metadata = createPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: '/privacy-policy',
+})
 
 export default function PrivacyPolicyPage() {
   const lastUpdated = 'September 2026'
@@ -58,7 +64,7 @@ export default function PrivacyPolicyPage() {
                 },
                 {
                   heading: '7. Your Rights',
-                  content: 'You have the right to access the personal information we hold about you, request corrections, and request deletion of your data. To exercise these rights, contact us at contact@bikescrap.in.',
+                  content: 'You have the right to access the personal information we hold about you, request corrections, and request deletion of your data. To exercise these rights, contact us at contact@bikescrap.com.',
                 },
                 {
                   heading: '8. Changes to This Policy',
@@ -66,7 +72,7 @@ export default function PrivacyPolicyPage() {
                 },
                 {
                   heading: '9. Contact',
-                  content: 'If you have questions about this Privacy Policy, please contact us at contact@bikescrap.in.',
+                  content: 'If you have questions about this Privacy Policy, please contact us at contact@bikescrap.com.',
                 },
               ].map((section) => (
                 <div key={section.heading} className="border-b border-gray-200 pb-6">
@@ -77,6 +83,17 @@ export default function PrivacyPolicyPage() {
             </div>
           </div>
         </section>
+        <JsonLd
+          data={buildWebPageGraph({
+            path: '/privacy-policy',
+            name: `${PAGE_TITLE} | BikeScrap`,
+            description: PAGE_DESCRIPTION,
+            breadcrumbs: [
+              { name: 'Home', path: '/' },
+              { name: 'Privacy Policy', path: '/privacy-policy' },
+            ],
+          })}
+        />
       </main>
       <Footer />
     </>

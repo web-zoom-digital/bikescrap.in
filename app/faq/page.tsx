@@ -3,14 +3,21 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import MobileStickyBar from '@/components/MobileStickyBar'
+import JsonLd from '@/components/JsonLd'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildFaqNode, buildWebPageGraph } from '@/lib/schema'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Bike Scrap FAQs — Common Questions Answered | BikeScrap',
-  description:
-    'Frequently asked questions about bike scrapping, scrap value, pickup, documentation, and the recycling process. Clear answers, no jargon.',
-  alternates: { canonical: 'https://bikescrap.in/faq' },
-}
+const PAGE_TITLE = 'Bike Scrap FAQs — Common Questions Answered'
+const PAGE_DESCRIPTION =
+  'Frequently asked questions about bike scrapping, scrap value, pickup, documentation, and the recycling process. Clear answers, no jargon.'
+
+export const metadata: Metadata = createPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: '/faq',
+  keywords: ['bike scrap faq', 'two wheeler scrapping questions', 'bike scrap documents faq'],
+})
 
 const FAQ_CATEGORIES = [
   {
@@ -87,20 +94,18 @@ export default function FAQPage() {
           <div className="container-wide max-w-4xl">
             <h2 id="faq-main-heading" className="sr-only">All FAQ Categories</h2>
 
-            {/* FAQ Schema */}
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  '@context': 'https://schema.org',
-                  '@type': 'FAQPage',
-                  mainEntity: allFaqs.map((faq) => ({
-                    '@type': 'Question',
-                    name: faq.q,
-                    acceptedAnswer: { '@type': 'Answer', text: faq.a },
-                  })),
-                }),
-              }}
+            <JsonLd
+              data={buildWebPageGraph({
+                path: '/faq',
+                name: PAGE_TITLE,
+                description: PAGE_DESCRIPTION,
+                type: 'WebPage',
+                breadcrumbs: [
+                  { name: 'Home', path: '/' },
+                  { name: 'FAQ', path: '/faq' },
+                ],
+                extraNodes: [buildFaqNode(allFaqs, '/faq')],
+              })}
             />
 
             <div className="space-y-10">

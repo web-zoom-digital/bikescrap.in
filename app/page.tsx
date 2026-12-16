@@ -6,6 +6,10 @@ import Footer from '@/components/Footer'
 import MobileStickyBar from '@/components/MobileStickyBar'
 import BikeCalculator from '@/components/BikeCalculator'
 import HowItWorksSection from '@/components/HowItWorksSection'
+import JsonLd from '@/components/JsonLd'
+import { BLOG_ARTICLES_LIST } from '@/lib/blog'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildFaqNode, buildWebPageGraph } from '@/lib/schema'
 import { FaWhatsapp } from 'react-icons/fa'
 import {
   CheckCircle2, ArrowRight, Bike, Shield, Clock, MapPin,
@@ -14,12 +18,16 @@ import {
   AlertCircle, Wrench, Zap
 } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'BikeScrap — Scrap Your Old Bike. Get a Fair Estimate.',
-  description:
-    'Get an estimated scrap value for your old, damaged or non-running motorcycle or scooter. Transparent process. Pickup support. Responsible recycling.',
-  alternates: { canonical: 'https://bikescrap.in' },
-}
+const HOME_TITLE = 'BikeScrap — Scrap Your Old Bike. Get a Fair Estimate.'
+const HOME_DESCRIPTION =
+  'Get an estimated scrap value for your old, damaged or non-running motorcycle or scooter. Transparent process. Pickup support. Responsible recycling.'
+
+export const metadata: Metadata = createPageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: '/',
+  absoluteTitle: true,
+})
 
 const TRUST_POINTS = [
   { icon: CheckCircle2, label: '5,000+', desc: 'Bikes Scrapped' },
@@ -177,9 +185,9 @@ export default function HomePage() {
             alt="Old bike ready for scrapping"
             fill
             priority
+            sizes="100vw"
             className="object-cover object-[80%_center] md:object-[85%_center]"
-            quality={100}
-            unoptimized
+            quality={80}
           />
           
           {/* Gradient overlays for text readability */}
@@ -276,7 +284,7 @@ export default function HomePage() {
                     <point.icon className="w-6 h-6 text-[#25D366]" />
                   </div>
                   <div>
-                    <h3 className="font-display font-800 text-lg sm:text-xl text-gray-900">{point.label}</h3>
+                    <p className="font-display font-800 text-lg sm:text-xl text-gray-900">{point.label}</p>
                     <p className="text-xs sm:text-sm font-medium text-gray-500 mt-1">{point.desc}</p>
                   </div>
                 </div>
@@ -322,6 +330,7 @@ export default function HomePage() {
                       src={bt.img}
                       alt={bt.alt}
                       fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
@@ -351,6 +360,7 @@ export default function HomePage() {
                   src="/images/bikescrap-recycling-workshop.jpg"
                   alt="BikeScrap worker carefully separating motorcycle components in a recycling workshop"
                   fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors z-10" />
@@ -420,6 +430,7 @@ export default function HomePage() {
                   src="/images/bikescrap-pickup-service.jpg"
                   alt="BikeScrap worker loading an old scooter onto a flatbed pickup truck in a residential Indian colony"
                   fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -569,20 +580,24 @@ export default function HomePage() {
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               {[
-                { name: 'Delhi NCR', count: '1200+ Scrapped' },
-                { name: 'Mumbai', count: '950+ Scrapped' },
-                { name: 'Bangalore', count: '800+ Scrapped' },
-                { name: 'Pune', count: '650+ Scrapped' },
-                { name: 'Hyderabad', count: '500+ Scrapped' },
-                { name: 'Chennai', count: '450+ Scrapped' },
+                { name: 'Delhi NCR', slug: 'delhi', count: '1200+ Scrapped' },
+                { name: 'Mumbai', slug: 'mumbai', count: '950+ Scrapped' },
+                { name: 'Bangalore', slug: 'bangalore', count: '800+ Scrapped' },
+                { name: 'Pune', slug: 'pune', count: '650+ Scrapped' },
+                { name: 'Hyderabad', slug: 'hyderabad', count: '500+ Scrapped' },
+                { name: 'Chennai', slug: 'chennai', count: '450+ Scrapped' },
               ].map((city) => (
-                <div key={city.name} className="bg-white border border-gray-200 hover:border-green-600/30 rounded-2xl p-5 transition-colors group cursor-pointer text-center">
+                <Link
+                  key={city.slug}
+                  href={`/locations/${city.slug}`}
+                  className="bg-white border border-gray-200 hover:border-green-600/30 rounded-2xl p-5 transition-colors group text-center block"
+                >
                   <div className="w-12 h-12 rounded-full bg-green-50 mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <MapPin className="w-5 h-5 text-green-600" />
                   </div>
-                  <h3 className="font-display font-700 text-gray-900 mb-1">{city.name}</h3>
+                  <h3 className="font-display font-700 text-gray-900 mb-1 group-hover:text-green-700 transition-colors">{city.name}</h3>
                   <p className="text-xs text-gray-500">{city.count}</p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
@@ -617,7 +632,7 @@ export default function HomePage() {
                   <p className="text-gray-700 mb-6 flex-grow">{review.text}</p>
                   <div className="flex items-center justify-between mt-auto">
                     <div>
-                      <h4 className="font-bold text-gray-900">{review.name}</h4>
+                      <p className="font-bold text-gray-900">{review.name}</p>
                       <p className="text-xs text-gray-500">{review.city}</p>
                     </div>
                     <div className="flex text-yellow-400">
@@ -653,28 +668,25 @@ export default function HomePage() {
             </div>
 
             <div className="grid md:grid-cols-3 gap-6">
-              {[
-                { title: 'How Is Bike Scrap Value Calculated?', date: 'Aug 15, 2026', category: 'Scrap Value', slug: 'how-is-bike-scrap-value-calculated', img: '/images/bikescrap-blog-scrap-value.jpg', imgAlt: 'Technician inspecting motorcycle for scrap valuation' },
-                { title: 'What Happens to a Bike After It Is Scrapped?', date: 'Jul 28, 2026', category: 'Recycling', slug: 'what-happens-after-bike-is-scrapped', img: '/images/bikescrap-blog-recycling.jpg', imgAlt: 'Organized motorcycle parts sorted for recycling in a workshop' },
-                { title: 'Can a Non-Running Bike Be Scrapped?', date: 'Aug 5, 2026', category: 'Bike Scrapping', slug: 'can-non-running-bike-be-scrapped', img: '/images/bikescrap-blog-nonrunning.jpg', imgAlt: 'Old unused motorcycle abandoned in Indian residential compound' },
-              ].map((article, i) => (
-                <div key={i} className="bg-white border border-gray-200 hover:border-green-600/30 rounded-2xl overflow-hidden group cursor-pointer transition-colors flex flex-col">
-                  <div className="aspect-[16/9] relative overflow-hidden shrink-0">
+              {BLOG_ARTICLES_LIST.slice(0, 3).map((article) => (
+                <div key={article.slug} className="bg-white border border-gray-200 hover:border-green-600/30 rounded-2xl overflow-hidden group transition-colors flex flex-col">
+                  <Link href={`/blog/${article.slug}`} className="aspect-[16/9] relative overflow-hidden shrink-0 block">
                     <Image
                       src={article.img}
                       alt={article.imgAlt}
                       fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors z-10" />
-                  </div>
+                  </Link>
                   <div className="p-6 flex flex-col grow">
                     <div className="flex items-center gap-3 mb-3 shrink-0">
                       <span className="text-xs font-bold text-green-600 uppercase tracking-wider">{article.category}</span>
-                      <span className="text-xs text-gray-500">• {article.date}</span>
+                      <span className="text-xs text-gray-500">• {article.displayDate}</span>
                     </div>
                     <h3 className="font-display font-700 text-xl text-gray-900 mb-3 group-hover:text-green-700 transition-colors line-clamp-2 grow">
-                      {article.title}
+                      <Link href={`/blog/${article.slug}`}>{article.title}</Link>
                     </h3>
                     <Link href={`/blog/${article.slug}`} className="text-sm font-semibold text-gray-900 flex items-center group-hover:text-green-700 shrink-0">
                       Read Article
@@ -682,6 +694,40 @@ export default function HomePage() {
                     </Link>
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================
+            FAQ SECTION (AEO)
+            ================================================================ */}
+        <section className="section bg-white border-t border-gray-200" aria-labelledby="home-faq-heading">
+          <div className="container-wide max-w-4xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+              <div>
+                <h2 id="home-faq-heading" className="font-display font-800 text-3xl text-gray-900 mb-2">
+                  Bike Scrapping — Frequently Asked Questions
+                </h2>
+                <p className="text-gray-600">
+                  Direct answers on valuation, non-running bikes, pickup, and paperwork.
+                </p>
+              </div>
+              <Link href="/faq" className="text-sm font-semibold text-green-700 hover:text-green-800 flex items-center gap-1 shrink-0">
+                View All FAQs <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+            <div className="space-y-2.5">
+              {FAQ_HOME.map((faq) => (
+                <details key={faq.q} className="group bg-gray-50 border border-gray-200 rounded-xl overflow-hidden">
+                  <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none">
+                    <h3 className="font-display font-600 text-sm text-gray-900 pr-4">{faq.q}</h3>
+                    <ChevronDown className="w-4 h-4 text-gray-600 group-open:rotate-180 transition-transform flex-shrink-0" />
+                  </summary>
+                  <div className="px-5 pb-4 border-t border-gray-200 bg-white">
+                    <p className="text-sm text-gray-700 leading-relaxed pt-3">{faq.a}</p>
+                  </div>
+                </details>
               ))}
             </div>
           </div>
@@ -738,23 +784,14 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Schema.org */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'WebSite',
-              name: 'BikeScrap',
-              url: 'https://bikescrap.in',
-              description: 'BikeScrap — Scrap your old, damaged or non-running motorcycle or scooter. Get an estimated scrap value.',
-              potentialAction: {
-                '@type': 'SearchAction',
-                target: 'https://bikescrap.in/search?q={search_term_string}',
-                'query-input': 'required name=search_term_string',
-              },
-            }),
-          }}
+        <JsonLd
+          data={buildWebPageGraph({
+            path: '/',
+            name: HOME_TITLE,
+            description: HOME_DESCRIPTION,
+            breadcrumbs: [{ name: 'Home', path: '/' }],
+            extraNodes: [buildFaqNode(FAQ_HOME, '/')],
+          })}
         />
       </main>
 

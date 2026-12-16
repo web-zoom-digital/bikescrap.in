@@ -4,14 +4,21 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import MobileStickyBar from '@/components/MobileStickyBar'
 import BikeCalculator from '@/components/BikeCalculator'
+import JsonLd from '@/components/JsonLd'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildFaqNode, buildServiceNode, buildWebPageGraph } from '@/lib/schema'
 import { ArrowRight, CheckCircle2, Bike, FileText, Truck, Wrench, CreditCard, Recycle, ChevronDown, AlertCircle } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Bike Scrapping Service — Old & Damaged Bike Scrap | BikeScrap',
-  description:
-    'Comprehensive bike scrapping service for old, damaged, non-running and accident-damaged motorcycles and scooters. Understand the process, get your estimated scrap value, and request pickup.',
-  alternates: { canonical: 'https://bikescrap.in/bike-scrap' },
-}
+const PAGE_TITLE = 'Bike Scrapping Service — Old & Damaged Bike Scrap'
+const PAGE_DESCRIPTION =
+  'Bike scrapping service for old, damaged, non-running and accident motorcycles and scooters. Check scrap value, process, and request pickup.'
+
+export const metadata: Metadata = createPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: '/bike-scrap',
+  keywords: ['bike scrapping service', 'old motorcycle scrap', 'non running bike scrap'],
+})
 
 const ACCEPTED_BIKES = [
   { type: 'Old Motorcycles', desc: 'Any old motorcycle regardless of how long it has been unused' },
@@ -118,9 +125,15 @@ export default function BikeScrapPage() {
                 <h1 className="font-display font-800 text-4xl md:text-5xl text-gray-900 leading-tight mb-5">
                   Scrap Your Old or Damaged Bike
                 </h1>
-                <p className="text-gray-700 text-lg leading-relaxed mb-6">
+                <p className="text-gray-700 text-lg leading-relaxed mb-5">
                   Whether your bike is old, non-running, damaged or simply not worth repairing — we help you understand its estimated scrap value and take the next steps.
                 </p>
+                <aside aria-label="Quick answer" className="mb-6 p-4 rounded-xl bg-white border border-green-200">
+                  <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Quick Answer</p>
+                  <p className="text-sm text-gray-700 leading-relaxed">
+                    BikeScrap accepts old, non-running, accident-damaged, and electric two-wheelers across 18 Indian cities—providing instant online scrap estimates, on-site inspection, doorstep pickup, and responsible metal recycling.
+                  </p>
+                </aside>
                 <div className="flex flex-wrap gap-3">
                   <Link href="#calculator" id="bike-scrap-cta" className="btn btn-primary">
                     Get Estimated Value
@@ -231,7 +244,7 @@ export default function BikeScrapPage() {
               {FAQ_BIKE_SCRAP.map((faq) => (
                 <details key={faq.q} className="group bg-white border border-gray-200 rounded-xl overflow-hidden">
                   <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none">
-                    <span className="font-display font-600 text-sm text-gray-900 pr-4">{faq.q}</span>
+                    <h3 className="font-display font-600 text-sm text-gray-900 pr-4">{faq.q}</h3>
                     <ChevronDown className="w-4 h-4 text-gray-600 group-open:rotate-180 transition-transform flex-shrink-0" />
                   </summary>
                   <div className="px-5 pb-4 border-t border-gray-200">
@@ -264,20 +277,25 @@ export default function BikeScrapPage() {
           </div>
         </section>
 
-        {/* Schema */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Service',
-              name: 'Bike Scrapping Service',
-              provider: { '@type': 'Organization', name: 'BikeScrap', url: 'https://bikescrap.in' },
-              description: 'Bike scrapping and recycling service for old, damaged and non-running motorcycles and scooters.',
-              serviceType: 'Vehicle Scrapping',
-              areaServed: { '@type': 'Country', name: 'India' },
-            }),
-          }}
+        <JsonLd
+          data={buildWebPageGraph({
+            path: '/bike-scrap',
+            name: PAGE_TITLE,
+            description: PAGE_DESCRIPTION,
+            breadcrumbs: [
+              { name: 'Home', path: '/' },
+              { name: 'Bike Scrap', path: '/bike-scrap' },
+            ],
+            extraNodes: [
+              buildServiceNode({
+                name: 'Bike Scrapping Service',
+                description:
+                  'Bike scrapping and recycling service for old, damaged and non-running motorcycles and scooters.',
+                path: '/bike-scrap',
+              }),
+              buildFaqNode(FAQ_BIKE_SCRAP, '/bike-scrap'),
+            ],
+          })}
         />
       </main>
       <Footer />

@@ -3,14 +3,21 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import MobileStickyBar from '@/components/MobileStickyBar'
+import JsonLd from '@/components/JsonLd'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildHowToNode, buildWebPageGraph } from '@/lib/schema'
 import { ArrowRight, Search, CreditCard, Truck, Wrench, CheckSquare, Recycle } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'How Bike Scrapping Works — Simple 6-Step Guide | BikeScrap',
-  description:
-    'Understand how bike scrapping works in simple steps. Submit details, get an estimate, request pickup, inspection, and responsible recycling. Fast and transparent.',
-  alternates: { canonical: 'https://bikescrap.in/how-it-works' },
-}
+const PAGE_TITLE = 'How Bike Scrapping Works — Simple 6-Step Guide'
+const PAGE_DESCRIPTION =
+  'See how bike scrapping works in 6 simple steps: enter bike details, get an instant estimate, book pickup, inspect on-site, and recycle responsibly.'
+
+export const metadata: Metadata = createPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: '/how-it-works',
+  keywords: ['how bike scrapping works', 'scrap old bike steps', 'bike scrap pickup guide'],
+})
 
 const STEPS = [
   {
@@ -76,9 +83,15 @@ export default function HowItWorksPage() {
             <h1 className="font-display font-800 text-4xl md:text-5xl text-gray-900 leading-tight mb-5">
               How Bike Scrapping Works
             </h1>
-            <p className="text-gray-700 text-lg leading-relaxed">
+            <p className="text-gray-700 text-lg leading-relaxed mb-6">
               Six simple steps. Understand the entire bike scrapping journey in under a minute.
             </p>
+            <aside aria-label="Quick answer" className="bg-white border border-green-200 rounded-xl p-4 text-left">
+              <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Quick Answer</p>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Enter your bike’s brand, model, year, condition, and city in our calculator to view an instant scrap estimate, request doorstep pickup, verify condition on-site, accept or decline the final offer freely, and let the bike be recycled responsibly.
+              </p>
+            </aside>
           </div>
         </section>
 
@@ -117,6 +130,26 @@ export default function HowItWorksPage() {
             </div>
           </div>
         </section>
+
+        <JsonLd
+          data={buildWebPageGraph({
+            path: '/how-it-works',
+            name: PAGE_TITLE,
+            description: PAGE_DESCRIPTION,
+            breadcrumbs: [
+              { name: 'Home', path: '/' },
+              { name: 'How It Works', path: '/how-it-works' },
+            ],
+            extraNodes: [
+              buildHowToNode({
+                name: 'How Bike Scrapping Works in 6 Steps',
+                description: PAGE_DESCRIPTION,
+                path: '/how-it-works',
+                steps: STEPS.map((s) => ({ name: s.title, text: s.desc })),
+              }),
+            ],
+          })}
+        />
       </main>
       <Footer />
       <MobileStickyBar />

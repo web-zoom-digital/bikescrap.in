@@ -3,6 +3,11 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Calculator, ChevronRight, AlertCircle, CheckCircle2, Loader2, ArrowLeft } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import {
+  trackCalculatorEstimate,
+  trackContactClick,
+  trackLeadGenerated,
+} from '@/lib/analytics'
 import { z } from 'zod'
 
 const VEHICLE_TYPES = [
@@ -150,6 +155,10 @@ export default function BikeCalculator({ compact = false, className }: BikeCalcu
       setResult(data)
       setStep(3)
       setLeadSubmitted(!!phone)
+      trackCalculatorEstimate({ vehicleType, condition, city })
+      if (phone) {
+        trackLeadGenerated({ source: 'calculator', vehicleType, city })
+      }
     } catch {
       setError('Could not connect. Please check your connection and try again.')
     } finally {
@@ -471,6 +480,7 @@ export default function BikeCalculator({ compact = false, className }: BikeCalcu
                 <a
                   href={`https://wa.me/919319883351?text=Hi%2C%20I%20have%20a%20${brand}%20${model}%20(${year})%20bike%20in%20${result.conditionLabel}%20condition.%20The%20estimated%20value%20is%20${formatCurrency(result.minValue)}%E2%80%93${formatCurrency(result.maxValue)}.%20Can%20you%20help%20me%20proceed?`}
                   id="calc-result-whatsapp"
+                  onClick={() => trackContactClick({ method: 'whatsapp', location: 'calculator_result' })}
                   className="btn w-full text-white"
                   style={{ backgroundColor: '#25D366' }}
                   target="_blank"

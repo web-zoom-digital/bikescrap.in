@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X, ChevronDown, Bike, Phone, MessageCircle, Calculator } from 'lucide-react'
+import { trackContactClick } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 const navigation = [
@@ -182,6 +183,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <a
               href="tel:+919319883351"
+              onClick={() => trackContactClick({ method: 'phone', location: 'navbar_desktop' })}
               className="btn btn-sm text-white border-transparent"
               style={{ backgroundColor: '#0f172a' }}
               aria-label="Call BikeScrap"
@@ -294,6 +296,7 @@ export default function Navbar() {
               <a
                 href="tel:+919319883351"
                 id="mobile-menu-call"
+                onClick={() => trackContactClick({ method: 'phone', location: 'navbar_mobile' })}
                 className="btn text-sm text-white"
                 style={{ backgroundColor: '#0f172a', borderColor: '#0f172a' }}
               >
@@ -303,6 +306,7 @@ export default function Navbar() {
               <a
                 href="https://wa.me/919319883351"
                 id="mobile-menu-whatsapp"
+                onClick={() => trackContactClick({ method: 'whatsapp', location: 'navbar_mobile' })}
                 className="btn text-sm text-white"
                 style={{ backgroundColor: '#25D366', borderColor: '#25D366' }}
                 target="_blank"

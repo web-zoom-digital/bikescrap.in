@@ -4,80 +4,35 @@ import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import MobileStickyBar from '@/components/MobileStickyBar'
+import JsonLd from '@/components/JsonLd'
+import { BLOG_ARTICLES_LIST } from '@/lib/blog'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildWebPageGraph } from '@/lib/schema'
 import { ArrowRight, BookOpen, Clock } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Bike Scrap Blog — Guides, Tips & Resources | BikeScrap',
-  description:
-    'Read helpful articles about bike scrapping, scrap value calculation, RTO processes, and responsible two-wheeler recycling.',
-  alternates: { canonical: 'https://bikescrap.in/blog' },
-}
+const PAGE_TITLE = 'Bike Scrap Blog — Guides, Tips & Resources'
+const PAGE_DESCRIPTION =
+  'Read helpful articles about bike scrapping, scrap value calculation, RTO processes, electric scooter disposal, and responsible two-wheeler recycling in India.'
 
-// Static blog posts — in production these come from the DB
-const BLOG_POSTS = [
-  {
-    slug: 'how-is-bike-scrap-value-calculated',
-    title: 'How Is Bike Scrap Value Calculated?',
-    excerpt: 'Understanding what goes into calculating scrap value for motorcycles and scooters — from weight and metal rates to condition adjustments.',
-    category: 'Bike Scrap Value',
-    readTime: '4 min read',
-    publishDate: '2026-08-15',
-    img: '/images/bikescrap-blog-scrap-value.jpg',
-    imgAlt: 'Technician with clipboard inspecting a motorcycle for scrap valuation',
-  },
-  {
-    slug: 'what-documents-needed-to-scrap-a-bike',
-    title: 'What Documents Are Needed to Scrap an Old Bike?',
-    excerpt: 'A practical overview of the paperwork typically required when scrapping a motorcycle or scooter in India.',
-    category: 'RTO & Documentation',
-    readTime: '5 min read',
-    publishDate: '2026-08-10',
-    img: '/images/bikescrap-blog-documents.jpg',
-    imgAlt: 'Vehicle RC book and insurance documents on a wooden desk',
-  },
-  {
-    slug: 'can-non-running-bike-be-scrapped',
-    title: 'Can a Non-Running Bike Be Scrapped?',
-    excerpt: 'If your bike does not start or run, you still have options. Here\'s what you need to know about scrapping a non-functional motorcycle or scooter.',
-    category: 'Bike Scrapping',
-    readTime: '3 min read',
-    publishDate: '2026-08-05',
-    img: '/images/bikescrap-blog-nonrunning.jpg',
-    imgAlt: 'Old unused motorcycle parked in an Indian residential building stairwell',
-  },
-  {
-    slug: 'what-happens-after-bike-is-scrapped',
-    title: 'What Happens to a Bike After It Is Scrapped?',
-    excerpt: 'A look at the actual recycling process — from dismantling to metal recovery — and why responsible scrapping matters.',
-    category: 'Bike Recycling',
-    readTime: '4 min read',
-    publishDate: '2026-07-28',
-    img: '/images/bikescrap-blog-recycling.jpg',
-    imgAlt: 'Sorted motorcycle components laid out in an Indian industrial workshop',
-  },
-  {
-    slug: 'old-bike-vs-scrap-bike-difference',
-    title: 'Old Bike vs Scrap Bike: What Is the Difference?',
-    excerpt: 'Not every old bike is a scrap bike, and not every scrap bike is necessarily old. Understanding when scrapping makes more sense than selling.',
-    category: 'Old Bike Guide',
-    readTime: '3 min read',
-    publishDate: '2026-07-20',
-    img: '/images/bikescrap-blog-oldvsnew.jpg',
-    imgAlt: 'Old rusted motorcycle next to a newer clean motorcycle on an Indian street',
-  },
-  {
-    slug: 'electric-scooter-scrapping-in-india',
-    title: 'What to Know About Scrapping an Electric Scooter',
-    excerpt: 'Electric two-wheelers need special handling during scrapping — particularly for battery disposal. Here\'s what owners should know.',
-    category: 'Scooter Scrapping',
-    readTime: '5 min read',
-    publishDate: '2026-07-12',
-    img: '/images/bikescrap-blog-evscooter.jpg',
-    imgAlt: 'Technician inspecting battery compartment of an electric scooter',
-  },
-]
+export const metadata: Metadata = createPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: '/blog',
+  keywords: ['bike scrap blog', 'bike scrapping guides', 'two wheeler recycling tips'],
+})
 
 export default function BlogPage() {
+  const schema = buildWebPageGraph({
+    path: '/blog',
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    type: 'CollectionPage',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog' },
+    ],
+  })
+
   return (
     <>
       <Navbar />
@@ -108,7 +63,7 @@ export default function BlogPage() {
         <section className="section">
           <div className="container-wide max-w-4xl">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {BLOG_POSTS.map((post) => (
+              {BLOG_ARTICLES_LIST.map((post) => (
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
@@ -119,6 +74,7 @@ export default function BlogPage() {
                       src={post.img}
                       alt={post.imgAlt}
                       fill
+                      sizes="(max-width: 768px) 100vw, 440px"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
@@ -126,6 +82,7 @@ export default function BlogPage() {
                   <div className="p-5 flex flex-col flex-grow">
                     <div className="flex items-center gap-2 mb-3">
                       <span className="badge badge-green text-xs">{post.category}</span>
+                      <span className="text-xs text-gray-500">{post.displayDate}</span>
                     </div>
                     <h2 className="font-display font-700 text-gray-900 text-base mb-2 group-hover:text-green-700 transition-colors leading-snug flex-grow">
                       {post.title}
@@ -148,6 +105,8 @@ export default function BlogPage() {
             </div>
           </div>
         </section>
+
+        <JsonLd data={schema} />
       </main>
       <Footer />
       <MobileStickyBar />

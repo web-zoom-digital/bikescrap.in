@@ -1,5 +1,5 @@
 /**
- * Prisma Seed Script — BikeScrap.in
+ * Prisma Seed Script — BikeScrap.com
  * Run with: npx prisma db seed
  * OR: npx ts-node prisma/seed.ts
  */
@@ -146,10 +146,10 @@ async function main() {
   const hash = await bcrypt.hash(adminPassword, 12)
 
   await prisma.adminUser.upsert({
-    where: { email: 'admin@bikescrap.in' },
+    where: { email: 'admin@bikescrap.com' },
     update: {},
     create: {
-      email: 'admin@bikescrap.in',
+      email: 'admin@bikescrap.com',
       password: hash,
       name: 'BikeScrap Admin',
       role: 'SUPER_ADMIN',
@@ -157,7 +157,7 @@ async function main() {
     },
   })
   console.log('✅ Admin user created')
-  console.log('   Email: admin@bikescrap.in')
+  console.log('   Email: admin@bikescrap.com')
   console.log(`   Password: ${adminPassword}`)
   console.log('   ⚠️  Change the default password immediately after first login!')
 

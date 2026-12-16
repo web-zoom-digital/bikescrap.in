@@ -1,0 +1,99 @@
+# BikeScrap — Comprehensive Reference
+
+> BikeScrap (`https://bikescrap.com`) is a focused Indian digital platform for estimating two-wheeler scrap values and coordinating doorstep pickup and responsible recycling for old, damaged, non-running, and end-of-life motorcycles and scooters.
+
+## Scope & Platform Boundaries
+
+- **Included**: Petrol motorcycles (commuter, mid-range, heavy/cruiser), gearless scooters, electric two-wheelers (with dedicated battery handling), running, non-running, seized, rusted, and accident-damaged bikes.
+- **Excluded**: Cars, trucks, buses, commercial four-wheelers, and used-bike peer-to-peer marketplace listings.
+- **Nature of Platform**: Private digital platform; not a government RTO or statutory authority. Online estimates are indicative ranges; final offers are provided only after physical inspection and document verification.
+
+## How Bike Scrap Value Is Calculated
+
+Estimated scrap value is determined by four primary factors:
+1. **Vehicle Kerb Weight & Metal Composition**: Commuter motorcycles typically weigh 100–140 kg; scooters 90–120 kg; heavy cruisers 180–200+ kg.
+2. **Scrap Metal Commodity Rates** (indicative Indian reference ranges on https://bikescrap.com/scrap-rate):
+   - Steel / Iron (MS Scrap): ~₹28–₹34 / kg
+   - Aluminium Scrap: ~₹110–₹135 / kg
+   - Copper Scrap (wiring & coils): ~₹480–₹520 / kg
+   - Rubber / Tyres: ~₹4–₹8 / kg
+3. **Physical Condition**: Running condition retains higher recoverable component value than non-running, damaged, or severely damaged bikes (which are valued closer to raw material weight).
+4. **City / Local Logistics**: Scrap yard demand and transport logistics vary across cities.
+
+### Indicative Two-Wheeler Scrap Value Examples
+*(Illustrative ranges only; final offer depends on inspection)*
+- Scooter (90–120 kg): Running ~₹4,500–₹8,500; Non-Running ~₹3,000–₹6,000
+- Commuter Motorcycle 100–125cc (100–140 kg): Running ~₹6,000–₹12,000; Non-Running ~₹4,500–₹9,000
+- Mid-Range Motorcycle 150–200cc: Running ~₹8,000–₹16,000
+- Heavy / Cruiser Motorcycle 350cc+ (180–200+ kg): Running ~₹14,000–₹22,000; Non-Running ~₹11,000–₹17,000
+- Electric Scooter: Lower raw metal weight; battery pack requires separate compliant handling.
+
+URL: https://bikescrap.com/bike-scrap-value
+
+## 7-Step Scrapping Process
+
+1. **Submit Bike Details**: Enter vehicle type, brand, model, year, condition, and city online.
+2. **Receive Estimated Range**: Instant online indicative range with zero commitment.
+3. **Request Pickup (Optional)**: Share address and preferred pickup slot.
+4. **Physical Inspection (30–60 min)**: On-site check of frame, engine, missing parts, and documents.
+5. **Final Offer**: Transparent final quote shared; owner may accept or decline freely.
+6. **Pickup & Processing**: Fluids and batteries drained safely; metals (steel, aluminium, copper) sorted for recycling.
+7. **Documentation Completion**: Applicable RTO de-registration guidance depending on state rules.
+
+URL: https://bikescrap.com/bike-scrap-process
+
+## Documents Typically Required
+
+- **Registration Certificate (RC)**: Primary proof of ownership.
+- **Government Photo ID**: Aadhaar, PAN, Driving Licence, or Passport matching the owner.
+- **Lender NOC (if financed)**: Required when hypothecation/loan exists on the RC.
+- **Situational**: Duplicate RC / indemnity bond for lost RC; succession/transfer proof for inherited vehicles; insurance papers if applicable.
+
+URL: https://bikescrap.com/documents-required
+
+## Cities Served (18 Locations)
+
+- Delhi (https://bikescrap.com/locations/delhi)
+- Mumbai (https://bikescrap.com/locations/mumbai)
+- Bangalore (https://bikescrap.com/locations/bangalore)
+- Pune (https://bikescrap.com/locations/pune)
+- Hyderabad (https://bikescrap.com/locations/hyderabad)
+- Chennai (https://bikescrap.com/locations/chennai)
+- Haridwar (https://bikescrap.com/locations/haridwar)
+- Dehradun (https://bikescrap.com/locations/dehradun)
+- Noida (https://bikescrap.com/locations/noida)
+- Gurgaon (https://bikescrap.com/locations/gurgaon)
+- Ahmedabad (https://bikescrap.com/locations/ahmedabad)
+- Jaipur (https://bikescrap.com/locations/jaipur)
+- Lucknow (https://bikescrap.com/locations/lucknow)
+- Kolkata (https://bikescrap.com/locations/kolkata)
+- Surat (https://bikescrap.com/locations/surat)
+- Rishikesh (https://bikescrap.com/locations/rishikesh)
+- Roorkee (https://bikescrap.com/locations/roorkee)
+- Chandigarh (https://bikescrap.com/locations/chandigarh)
+
+## Frequently Asked Questions Summary
+
+- **Can non-running bikes be scrapped?** Yes — scrap value comes from metal weight and components; loading support is arranged for immobile bikes.
+- **Is the online estimate guaranteed?** No — it is an indicative range finalized only after physical inspection.
+- **Can electric scooters be scrapped?** Yes — batteries are isolated and routed separately for safe handling.
+- **What if the RC is lost?** Options depend on local state RTO rules (duplicate RC or alternative verification); verify with the local RTO.
+
+Full FAQ: https://bikescrap.com/faq
+
+## Editorial Guides
+
+- https://bikescrap.com/blog/how-is-bike-scrap-value-calculated
+- https://bikescrap.com/blog/what-documents-needed-to-scrap-a-bike
+- https://bikescrap.com/blog/can-non-running-bike-be-scrapped
+- https://bikescrap.com/blog/what-happens-after-bike-is-scrapped
+- https://bikescrap.com/blog/old-bike-vs-scrap-bike-difference
+- https://bikescrap.com/blog/electric-scooter-scrapping-in-india
+
+## Contact
+
+- Website: https://bikescrap.com
+- Contact Page: https://bikescrap.com/contact
+- Email: contact@bikescrap.com
+- Phone / WhatsApp: +91-9319883351
+- Hours: Monday–Saturday, 9:00 AM – 6:00 PM IST

@@ -2,13 +2,19 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import JsonLd from '@/components/JsonLd'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildWebPageGraph } from '@/lib/schema'
 
-export const metadata: Metadata = {
-  title: 'Disclaimer | BikeScrap',
-  description: 'Important disclaimer regarding estimated scrap values, information accuracy, and the non-advisory nature of BikeScrap\'s platform.',
-  robots: 'index, follow',
-  alternates: { canonical: 'https://bikescrap.in/disclaimer' },
-}
+const PAGE_TITLE = 'Disclaimer'
+const PAGE_DESCRIPTION =
+  "Important disclaimer regarding estimated scrap values, information accuracy, and the non-advisory nature of BikeScrap's platform."
+
+export const metadata: Metadata = createPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: '/disclaimer',
+})
 
 export default function DisclaimerPage() {
   return (
@@ -65,6 +71,17 @@ export default function DisclaimerPage() {
             ))}
           </div>
         </section>
+        <JsonLd
+          data={buildWebPageGraph({
+            path: '/disclaimer',
+            name: `${PAGE_TITLE} | BikeScrap`,
+            description: PAGE_DESCRIPTION,
+            breadcrumbs: [
+              { name: 'Home', path: '/' },
+              { name: 'Disclaimer', path: '/disclaimer' },
+            ],
+          })}
+        />
       </main>
       <Footer />
     </>

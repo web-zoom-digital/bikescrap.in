@@ -3,18 +3,25 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import MobileStickyBar from '@/components/MobileStickyBar'
+import JsonLd from '@/components/JsonLd'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildFaqNode, buildWebPageGraph } from '@/lib/schema'
 import {
   ArrowRight, TrendingUp, TrendingDown, Minus,
   RefreshCw, Info, MapPin, Bike, Recycle, ChevronDown,
   Calculator, AlertCircle, Zap
 } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Bike Scrap Rate Today — Two-Wheeler Scrap Metal Rates India | BikeScrap',
-  description:
-    "Check today's bike scrap rates in India. See estimated scrap metal rates for motorcycles and scooters — steel, aluminium and other metal components. Updated regularly.",
-  alternates: { canonical: 'https://bikescrap.in/scrap-rate' },
-}
+const PAGE_TITLE = 'Bike Scrap Rate Today — Two-Wheeler Scrap Metal Rates India'
+const PAGE_DESCRIPTION =
+  "Check today's bike scrap rates in India. See estimated scrap metal rates for motorcycles and scooters — steel, aluminium, copper and city-wise averages."
+
+export const metadata: Metadata = createPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: '/scrap-rate',
+  keywords: ['bike scrap rate today', 'bike scrap price per kg india', 'two wheeler scrap metal rate'],
+})
 
 const METAL_RATES = [
   {
@@ -68,14 +75,14 @@ const METAL_RATES = [
 ]
 
 const CITY_RATES = [
-  { city: 'Delhi NCR',   steelRate: '₹30–34 / kg', alumRate: '₹118–135 / kg', avgBikeValue: '₹2,800–₹6,500' },
-  { city: 'Mumbai',      steelRate: '₹29–33 / kg', alumRate: '₹115–130 / kg', avgBikeValue: '₹2,500–₹6,000' },
-  { city: 'Bangalore',   steelRate: '₹28–32 / kg', alumRate: '₹112–128 / kg', avgBikeValue: '₹2,400–₹5,800' },
-  { city: 'Pune',        steelRate: '₹28–32 / kg', alumRate: '₹110–126 / kg', avgBikeValue: '₹2,300–₹5,500' },
-  { city: 'Hyderabad',   steelRate: '₹28–31 / kg', alumRate: '₹110–125 / kg', avgBikeValue: '₹2,200–₹5,200' },
-  { city: 'Chennai',     steelRate: '₹27–31 / kg', alumRate: '₹110–124 / kg', avgBikeValue: '₹2,200–₹5,000' },
-  { city: 'Ahmedabad',   steelRate: '₹28–32 / kg', alumRate: '₹112–128 / kg', avgBikeValue: '₹2,300–₹5,400' },
-  { city: 'Jaipur',      steelRate: '₹27–31 / kg', alumRate: '₹108–122 / kg', avgBikeValue: '₹2,000–₹4,800' },
+  { city: 'Delhi NCR', slug: 'delhi',     steelRate: '₹30–34 / kg', alumRate: '₹118–135 / kg', avgBikeValue: '₹2,800–₹6,500' },
+  { city: 'Mumbai',    slug: 'mumbai',    steelRate: '₹29–33 / kg', alumRate: '₹115–130 / kg', avgBikeValue: '₹2,500–₹6,000' },
+  { city: 'Bangalore', slug: 'bangalore', steelRate: '₹28–32 / kg', alumRate: '₹112–128 / kg', avgBikeValue: '₹2,400–₹5,800' },
+  { city: 'Pune',      slug: 'pune',      steelRate: '₹28–32 / kg', alumRate: '₹110–126 / kg', avgBikeValue: '₹2,300–₹5,500' },
+  { city: 'Hyderabad', slug: 'hyderabad', steelRate: '₹28–31 / kg', alumRate: '₹110–125 / kg', avgBikeValue: '₹2,200–₹5,200' },
+  { city: 'Chennai',   slug: 'chennai',   steelRate: '₹27–31 / kg', alumRate: '₹110–124 / kg', avgBikeValue: '₹2,200–₹5,000' },
+  { city: 'Ahmedabad', slug: 'ahmedabad', steelRate: '₹28–32 / kg', alumRate: '₹112–128 / kg', avgBikeValue: '₹2,300–₹5,400' },
+  { city: 'Jaipur',    slug: 'jaipur',    steelRate: '₹27–31 / kg', alumRate: '₹108–122 / kg', avgBikeValue: '₹2,000–₹4,800' },
 ]
 
 const BIKE_WEIGHT_REFERENCE = [
@@ -165,9 +172,16 @@ export default function ScrapRatePage() {
               Bike Scrap Rate Today
             </h1>
 
-            <p className="text-gray-600 text-lg leading-relaxed max-w-2xl mb-6">
+            <p className="text-gray-600 text-lg leading-relaxed max-w-2xl mb-5">
               Indicative scrap metal rates for two-wheelers in India. Rates vary by city, condition, and the current commodity market. Use these as a reference — get a personalised estimate using our calculator.
             </p>
+
+            <aside aria-label="Quick answer" className="bg-white border border-green-200 rounded-xl p-4 mb-5 max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Quick Answer</p>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Indicative two-wheeler scrap metal rates in India are around ₹28–₹34/kg for steel, ₹110–₹135/kg for aluminium, and ₹480–₹520/kg for copper wiring. Raw scrap metal baseline payouts generally start around ₹2,000–₹8,000 by bike weight, with higher offers possible for running or recoverable bikes.
+              </p>
+            </aside>
 
             <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4 mb-8 max-w-2xl">
               <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
@@ -258,7 +272,12 @@ export default function ScrapRatePage() {
                           <div className="w-7 h-7 rounded-lg bg-green-50 flex items-center justify-center">
                             <MapPin className="w-3.5 h-3.5 text-green-600" />
                           </div>
-                          <span className="font-medium text-gray-900">{row.city}</span>
+                          <Link
+                            href={`/locations/${row.slug}`}
+                            className="font-medium text-gray-900 hover:text-green-700 transition-colors"
+                          >
+                            {row.city}
+                          </Link>
                         </div>
                       </td>
                       <td className="px-5 py-4 text-gray-700 font-medium">{row.steelRate}</td>
@@ -354,7 +373,7 @@ export default function ScrapRatePage() {
               {RATE_FAQ.map((faq) => (
                 <details key={faq.q} className="group bg-white border border-gray-200 rounded-xl overflow-hidden">
                   <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none">
-                    <span className="font-display font-600 text-sm text-gray-900 pr-4">{faq.q}</span>
+                    <h3 className="font-display font-600 text-sm text-gray-900 pr-4">{faq.q}</h3>
                     <ChevronDown className="w-4 h-4 text-gray-500 group-open:rotate-180 transition-transform flex-shrink-0" />
                   </summary>
                   <div className="px-5 pb-4 border-t border-gray-100">
@@ -406,19 +425,17 @@ export default function ScrapRatePage() {
           </div>
         </section>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'FAQPage',
-              mainEntity: RATE_FAQ.map((faq) => ({
-                '@type': 'Question',
-                name: faq.q,
-                acceptedAnswer: { '@type': 'Answer', text: faq.a },
-              })),
-            }),
-          }}
+        <JsonLd
+          data={buildWebPageGraph({
+            path: '/scrap-rate',
+            name: PAGE_TITLE,
+            description: PAGE_DESCRIPTION,
+            breadcrumbs: [
+              { name: 'Home', path: '/' },
+              { name: 'Scrap Rate', path: '/scrap-rate' },
+            ],
+            extraNodes: [buildFaqNode(RATE_FAQ, '/scrap-rate')],
+          })}
         />
       </main>
 

@@ -2,11 +2,13 @@
 
 import Link from 'next/link'
 import { Bike, Phone, Mail, MapPin, MessageCircle, ArrowRight } from 'lucide-react'
+import { trackContactClick } from '@/lib/analytics'
 
 const footerLinks = {
   services: [
     { label: 'Bike Scrap Service', href: '/bike-scrap' },
     { label: 'Bike Scrap Value', href: '/bike-scrap-value' },
+    { label: 'Bike Scrap Rate Today', href: '/scrap-rate' },
     { label: 'Bike Scrap Process', href: '/bike-scrap-process' },
     { label: 'How It Works', href: '/how-it-works' },
     { label: 'Documents Required', href: '/documents-required' },
@@ -49,7 +51,7 @@ export default function Footer() {
                 <Bike className="w-5 h-5 text-gray-900" />
               </div>
               <span className="font-display font-800 text-xl text-white">
-                Bike<span className="text-green-500">Scrap</span>.in
+                Bike<span className="text-green-500">Scrap</span>.com
               </span>
             </Link>
 
@@ -61,6 +63,7 @@ export default function Footer() {
             <div className="space-y-3">
               <a
                 href="tel:+919319883351"
+                onClick={() => trackContactClick({ method: 'phone', location: 'footer' })}
                 className="flex items-center gap-3 text-sm text-gray-400 hover:text-green-400 transition-colors group"
               >
                 <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
@@ -69,13 +72,14 @@ export default function Footer() {
                 <span>+91-9319883351</span>
               </a>
               <a
-                href="mailto:contact@bikescrap.in"
+                href="mailto:contact@bikescrap.com"
+                onClick={() => trackContactClick({ method: 'email', location: 'footer' })}
                 className="flex items-center gap-3 text-sm text-gray-400 hover:text-green-400 transition-colors group"
               >
                 <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
                   <Mail className="w-3.5 h-3.5 text-gray-400 group-hover:text-green-400" />
                 </div>
-                <span>contact@bikescrap.in</span>
+                <span>contact@bikescrap.com</span>
               </a>
             </div>
           </div>
@@ -156,7 +160,7 @@ export default function Footer() {
       <div className="border-t border-white/10 bg-black/20">
         <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-gray-500">
-            © {year} BikeScrap.in — All rights reserved.
+            © {year} BikeScrap.com — All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-6">
             {footerLinks.legal.map((link) => (

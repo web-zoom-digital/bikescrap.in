@@ -3,14 +3,21 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import MobileStickyBar from '@/components/MobileStickyBar'
+import JsonLd from '@/components/JsonLd'
+import { createPageMetadata } from '@/lib/metadata'
+import { buildHowToNode, buildWebPageGraph } from '@/lib/schema'
 import { ArrowRight, CheckCircle2, Bike, Search, Truck, Wrench, CreditCard, Recycle, FileText, ChevronDown } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Bike Scrap Process — Step-by-Step Guide | BikeScrap',
-  description:
-    'A complete step-by-step guide to the bike scrapping process: submit details, get estimate, request pickup, inspection, final offer, pickup and documentation.',
-  alternates: { canonical: 'https://bikescrap.in/bike-scrap-process' },
-}
+const PAGE_TITLE = 'Bike Scrap Process — Step-by-Step Guide'
+const PAGE_DESCRIPTION =
+  'A complete step-by-step guide to the bike scrapping process: submit details, get estimate, request pickup, inspection, final offer, pickup and documentation.'
+
+export const metadata: Metadata = createPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: '/bike-scrap-process',
+  keywords: ['bike scrap process', 'how to scrap a bike step by step', 'two wheeler scrapping procedure'],
+})
 
 const STEPS = [
   {
@@ -94,9 +101,15 @@ export default function BikeScrapProcessPage() {
             <h1 className="font-display font-800 text-4xl md:text-5xl text-gray-900 leading-tight mb-5">
               The Complete Bike Scrapping Process
             </h1>
-            <p className="text-gray-700 text-lg leading-relaxed max-w-2xl">
+            <p className="text-gray-700 text-lg leading-relaxed max-w-2xl mb-6">
               From submitting your bike details to responsible recycling — here&apos;s exactly how the process works, step by step. No surprises, no hidden steps.
             </p>
+            <aside aria-label="Quick answer" className="bg-white border border-green-200 rounded-xl p-4 max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Quick Answer</p>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                The BikeScrap process takes 7 clear steps: submit bike details online, receive an instant indicative estimate, request pickup, complete a 30–60 minute physical inspection, review the final offer with zero obligation, arrange pickup, and complete RTO de-registration paperwork.
+              </p>
+            </aside>
           </div>
         </section>
 
@@ -191,6 +204,26 @@ export default function BikeScrapProcessPage() {
             </div>
           </div>
         </section>
+
+        <JsonLd
+          data={buildWebPageGraph({
+            path: '/bike-scrap-process',
+            name: PAGE_TITLE,
+            description: PAGE_DESCRIPTION,
+            breadcrumbs: [
+              { name: 'Home', path: '/' },
+              { name: 'Bike Scrap Process', path: '/bike-scrap-process' },
+            ],
+            extraNodes: [
+              buildHowToNode({
+                name: 'Complete 7-Step Bike Scrapping Process',
+                description: PAGE_DESCRIPTION,
+                path: '/bike-scrap-process',
+                steps: STEPS.map((s) => ({ name: s.title, text: s.detail })),
+              }),
+            ],
+          })}
+        />
       </main>
       <Footer />
       <MobileStickyBar />
