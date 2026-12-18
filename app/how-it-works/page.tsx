@@ -71,7 +71,7 @@ export default function HowItWorksPage() {
       <main className="pb-mobile">
         <section
           className="pt-[calc(var(--nav-height)+4rem)] pb-16"
-          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eef2f6 65%, #fef2f2 100%)' }}
         >
           <div className="container-wide max-w-3xl text-center">
             <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-xs text-gray-500 mb-6">
@@ -86,8 +86,8 @@ export default function HowItWorksPage() {
             <p className="text-gray-700 text-lg leading-relaxed mb-6">
               Six simple steps. Understand the entire bike scrapping journey in under a minute.
             </p>
-            <aside aria-label="Quick answer" className="bg-white border border-green-200 rounded-xl p-4 text-left">
-              <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Quick Answer</p>
+            <aside aria-label="Quick answer" className="bg-white border border-slate-200 border-l-4 border-l-[#c62828] rounded-xl p-4 text-left">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#b91c1c] mb-1">Quick Answer</p>
               <p className="text-sm text-gray-700 leading-relaxed">
                 Enter your bike’s brand, model, year, condition, and city in our calculator to view an instant scrap estimate, request doorstep pickup, verify condition on-site, accept or decline the final offer freely, and let the bike be recycled responsibly.
               </p>
@@ -100,15 +100,15 @@ export default function HowItWorksPage() {
             <h2 id="steps-heading" className="sr-only">Steps</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {STEPS.map((step) => (
-                <div key={step.num} className="card-surface p-6 group hover:border-green-800/30 transition-colors">
+                <div key={step.num} className="card-surface p-6 group hover:border-[#c62828]/35 transition-colors">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-green-600/10 border border-green-600/20 flex items-center justify-center group-hover:border-green-600/40 transition-colors">
-                      <step.icon className="w-5 h-5 text-green-400" />
+                    <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center group-hover:border-[#c62828]/50 transition-colors">
+                      <step.icon className="w-5 h-5 text-[#c62828]" />
                     </div>
-                    <span className="font-display font-800 text-3xl text-graphite-700">{step.num}</span>
+                    <span className="font-display font-800 text-3xl text-[#0b1c2c]/30">{step.num}</span>
                   </div>
                   <h3 className="font-display font-700 text-gray-900 mb-1.5">{step.title}</h3>
-                  <p className="text-xs text-green-400/80 mb-2">{step.short}</p>
+                  <p className="text-xs text-[#c62828] font-medium mb-2">{step.short}</p>
                   <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
                 </div>
               ))}

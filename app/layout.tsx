@@ -31,7 +31,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#0f0f13',
+  themeColor: '#0b1c2c',
 }
 
 export const metadata: Metadata = {
@@ -114,8 +114,15 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
-      <body className={`${inter.className} antialiased`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${outfit.variable}`}
+      suppressHydrationWarning
+    >
+      <body
+        className={`${inter.className} antialiased`}
+        suppressHydrationWarning
+      >
         <JsonLd data={buildOrganizationAndWebsiteGraph()} />
         {children}
         <FloatingCTA />

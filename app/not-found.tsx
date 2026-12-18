@@ -10,7 +10,7 @@ export default function NotFound() {
       <Navbar />
       <main className="pb-mobile pt-[calc(var(--nav-height)+4rem)] pb-20 bg-gray-50 min-h-[75vh] flex items-center">
         <div className="container-wide max-w-3xl text-center">
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 mb-4">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-[#b91c1c] border border-red-200 mb-4">
             404 — Page Not Found
           </span>
           <h1 className="font-display font-800 text-4xl md:text-5xl text-gray-900 mb-4">
@@ -42,9 +42,9 @@ export default function NotFound() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="bg-white border border-gray-200 hover:border-green-600/40 rounded-xl p-4 flex items-center gap-2.5 text-sm font-medium text-gray-800 hover:text-green-700 transition-colors"
+                className="bg-white border border-gray-200 hover:border-[#c62828]/40 rounded-xl p-4 flex items-center gap-2.5 text-sm font-medium text-gray-800 hover:text-[#c62828] transition-colors"
               >
-                <item.icon className="w-4 h-4 text-green-600 flex-shrink-0" />
+                <item.icon className="w-4 h-4 text-[#c62828] flex-shrink-0" />
                 <span>{item.label}</span>
               </Link>
             ))}

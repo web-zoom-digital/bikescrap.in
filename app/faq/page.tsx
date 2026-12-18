@@ -73,7 +73,7 @@ export default function FAQPage() {
       <main className="pb-mobile">
         <section
           className="pt-[calc(var(--nav-height)+4rem)] pb-16"
-          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eef2f6 65%, #fef2f2 100%)' }}
         >
           <div className="container-wide max-w-4xl">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 mb-6">
@@ -112,7 +112,7 @@ export default function FAQPage() {
               {FAQ_CATEGORIES.map((cat) => (
                 <div key={cat.category}>
                   <h2 className="font-display font-700 text-lg text-gray-900 mb-4 flex items-center gap-2">
-                    <span className="w-1.5 h-5 bg-green-500 rounded-full" />
+                    <span className="w-1.5 h-5 bg-[#c62828] rounded-full" />
                     {cat.category}
                   </h2>
                   <div className="space-y-2">

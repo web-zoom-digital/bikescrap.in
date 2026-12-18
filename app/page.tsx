@@ -176,36 +176,30 @@ export default function HomePage() {
             HERO SECTION
             ================================================================ */}
         <section
-          className="relative flex items-center overflow-hidden"
+          className="relative overflow-hidden bg-gradient-to-br from-[#07131e] via-[#0b1c2c] to-[#132b42] pt-[calc(var(--nav-height)+2rem)] pb-12 lg:pt-[calc(var(--nav-height)+2.5rem)] lg:pb-16"
           aria-label="Hero section"
         >
-          {/* Next.js Image for better performance and LCP */}
-          <Image
-            src="/images/hero-bg-2.png"
-            alt="Old bike ready for scrapping"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[80%_center] md:object-[85%_center]"
-            quality={80}
+          {/* Subtle ambient radial glow */}
+          <div
+            className="pointer-events-none absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full opacity-25"
+            style={{
+              background: 'radial-gradient(circle, rgba(198, 40, 40, 0.35) 0%, transparent 70%)',
+            }}
           />
-          
-          {/* Gradient overlays for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07070a]/60 via-[#07070a]/20 to-transparent z-[2]" />
 
-      <div className="container-wide relative z-10 pt-[calc(var(--nav-height)+0.5rem)] pb-6 lg:pb-8">
-            <div className="grid lg:grid-cols-2 gap-8 items-center">
+          <div className="container-wide relative z-10">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Hero Content */}
-              <div className="animate-fade-up md:col-span-1 max-w-xl">
-       <div className="text-[10px] sm:text-xs font-bold tracking-widest text-white uppercase mb-2 flex items-center gap-1.5">
-                  <span className="text-gray-300">GOOD </span><span className="text-green-500">BIKES DESERVE A SECOND JOURNEY</span>
-       </div>
+              <div className="animate-fade-up lg:col-span-5">
+                <div className="text-[10px] sm:text-xs font-bold tracking-widest text-white uppercase mb-2 flex items-center gap-1.5">
+                  <span className="text-slate-200">GOOD </span><span className="text-[#ef4444]">BIKES DESERVE A SECOND JOURNEY</span>
+                </div>
 
-                <h1 className="font-display font-900 text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-3 tracking-tight">
-                  Turn Your<br />Old Bike Into<br /><span className="text-green-500">A Better Tomorrow.</span>
+                <h1 className="font-display font-900 text-4xl md:text-5xl text-white leading-tight mb-3 tracking-tight">
+                  Turn Your<br />Old Bike Into<br /><span className="text-[#ef4444]">A Better Tomorrow.</span>
                 </h1>
 
-                <p className="text-gray-200 text-sm md:text-base leading-relaxed mb-4 max-w-lg">
+                <p className="text-slate-200 text-sm md:text-base leading-relaxed mb-5 max-w-lg">
                   Get an estimated scrap value for your old, damaged or non-running bike. Simple process, doorstep pickup and environmentally responsible recycling.
                 </p>
 
@@ -213,7 +207,7 @@ export default function HomePage() {
                   <Link
                     href="/bike-scrap-value#calculator"
                     id="hero-cta-primary"
-                    className="btn bg-[#22c55e] hover:bg-[#16a34a] text-white btn-lg rounded-md font-semibold px-8 border-none"
+                    className="btn bg-[#c62828] hover:bg-[#a31b1b] text-white btn-lg rounded-md font-semibold px-7 border-none shadow-lg shadow-[#c62828]/30"
                   >
                     Get Scrap Value
                     <ArrowRight className="w-5 h-5 ml-1" />
@@ -221,7 +215,7 @@ export default function HomePage() {
                   <Link
                     href="/contact"
                     id="hero-cta-secondary"
-                    className="btn border border-gray-400/40 text-white hover:bg-white/10 btn-lg rounded-md font-semibold px-8"
+                    className="btn border border-white/25 text-white hover:bg-white/10 btn-lg rounded-md font-semibold px-7"
                   >
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-5 h-5 mr-2" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                     Book Pickup
@@ -229,7 +223,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Trust signals */}
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                   <div className="flex items-center gap-2 text-xs font-medium text-white">
                     <div className="w-5 h-5 rounded-full border border-white flex items-center justify-center">
                       <Zap className="w-3 h-3" />
@@ -250,38 +244,42 @@ export default function HomePage() {
                   </div>
                   <div className="flex items-center gap-2 text-xs font-medium text-white">
                     <div className="w-5 h-5 flex items-center justify-center">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-5 h-5 text-green-400" strokeWidth="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-5 h-5 text-[#f87171]" strokeWidth="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
                     </div>
                     Eco-Friendly Recycling
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Scroll indicator */}
-            <div className="hidden lg:flex justify-center mt-16">
-              <a
-                href="#trust-section"
-                className="flex flex-col items-center gap-2 text-gray-500 hover:text-gray-700 transition-colors"
-                aria-label="Scroll down"
-              >
-                <span className="text-xs tracking-widest uppercase">Explore</span>
-                <ChevronDown className="w-4 h-4 animate-bounce" />
-              </a>
+              {/* Hero Image — Full 3:2 uncropped frame */}
+              <div className="lg:col-span-7">
+                <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl shadow-black/50 bg-[#07131e]">
+                  <Image
+                    src="/images/hero-bikescrap.jpg"
+                    alt="BikeScrap pickup truck loaded with old motorcycles at BikeScrap recycling center"
+                    width={1360}
+                    height={907}
+                    priority
+                    quality={100}
+                    unoptimized
+                    className="w-full h-auto block"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ================================================================
-            TRUST SECTION (Glassmorphism Float)
+            TRUST SECTION
             ================================================================ */}
-        <section id="trust-section" className="relative z-20 container-wide max-w-6xl mx-auto -mt-10 sm:-mt-16 mb-12 sm:mb-20">
-          <div className="bg-white/70 backdrop-blur-xl border border-white/50 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] rounded-3xl py-12 lg:py-16 px-6 lg:px-10">
+        <section id="trust-section" className="relative z-20 container-wide max-w-6xl mx-auto mt-8 sm:mt-10 mb-12 sm:mb-20">
+          <div className="bg-white border border-slate-200 shadow-[0_20px_60px_-15px_rgba(11,28,44,0.1)] rounded-3xl py-10 lg:py-12 px-6 lg:px-10">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-8 lg:divide-x divide-gray-200/60">
               {TRUST_POINTS.map((point, index) => (
                 <div key={point.label} className={`flex items-center gap-4 ${index > 0 ? 'lg:pl-8' : ''}`}>
-                  <div className="w-14 h-14 rounded-2xl bg-[#25D366]/10 flex items-center justify-center flex-shrink-0">
-                    <point.icon className="w-6 h-6 text-[#25D366]" />
+                  <div className="w-14 h-14 rounded-2xl bg-red-50 border border-red-100 flex items-center justify-center flex-shrink-0">
+                    <point.icon className="w-6 h-6 text-[#c62828]" />
                   </div>
                   <div>
                     <p className="font-display font-800 text-lg sm:text-xl text-gray-900">{point.label}</p>
@@ -323,7 +321,7 @@ export default function HomePage() {
                 <Link
                   key={bt.title}
                   href={bt.href}
-                  className="bg-white border border-gray-200 hover:border-green-600/30 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col h-full group shadow-sm hover:shadow-md"
+                  className="bg-white border border-gray-200 hover:border-[#c62828]/40 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col h-full group shadow-sm hover:shadow-md"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
@@ -338,7 +336,7 @@ export default function HomePage() {
                   <div className="p-5 flex flex-col flex-grow">
                     <h3 className="font-display font-700 text-base text-gray-900 mb-1.5">{bt.title}</h3>
                     <p className="text-sm text-gray-600 flex-grow mb-4">{bt.desc}</p>
-                    <span className="text-sm font-semibold text-green-600 flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <span className="text-sm font-semibold text-[#c62828] flex items-center gap-1 group-hover:gap-2 transition-all">
                       Learn more <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -374,20 +372,20 @@ export default function HomePage() {
                     <p className="text-gray-200 text-base leading-relaxed">
                       Every bike we recycle helps reduce waste, conserve resources and build a greener, cleaner tomorrow.
                     </p>
-                    <Link href="/about" className="btn bg-green-600 hover:bg-green-700 text-white mt-6 rounded-full px-6">
+                    <Link href="/about" className="btn bg-[#c62828] hover:bg-[#a31b1b] text-white mt-6 rounded-full px-6">
                       Our Impact
                       <ArrowRight className="w-4 h-4 ml-1" />
                     </Link>
                   </div>
                   
                   {/* Floating badge */}
-                  <div className="self-end bg-[#0f172a]/90 backdrop-blur-md border border-white/10 rounded-2xl p-4 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center">
-                      <Recycle className="w-5 h-5 text-green-400" />
+                  <div className="self-end bg-[#0b1c2c]/95 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-[#c62828]/25 flex items-center justify-center">
+                      <Recycle className="w-5 h-5 text-[#f87171]" />
                     </div>
                     <div>
                       <p className="text-xs font-bold text-white uppercase tracking-wider mb-0.5">Less Waste</p>
-                      <p className="text-xs font-bold text-green-400 uppercase tracking-wider mb-0.5">Greener Cities</p>
+                      <p className="text-xs font-bold text-[#f87171] uppercase tracking-wider mb-0.5">Greener Cities</p>
                       <p className="text-xs font-bold text-white uppercase tracking-wider">Brighter Future</p>
                     </div>
                   </div>
@@ -403,8 +401,8 @@ export default function HomePage() {
                 <div className="grid sm:grid-cols-2 gap-x-6 gap-y-10">
                   {WHY_BIKESCRAP.map((item) => (
                     <div key={item.title} className="flex gap-4">
-                      <div className="w-12 h-12 rounded-2xl bg-green-50 border border-green-100 flex items-center justify-center flex-shrink-0">
-                        <item.icon className="w-6 h-6 text-green-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-red-50 border border-red-100 flex items-center justify-center flex-shrink-0">
+                        <item.icon className="w-6 h-6 text-[#c62828]" />
                       </div>
                       <div>
                         <h3 className="font-display font-700 text-gray-900 mb-1 text-base">{item.title}</h3>
@@ -437,8 +435,8 @@ export default function HomePage() {
               <div className="grid grid-cols-3 gap-3 hidden">
                 {SCRAP_PROCESS.map((step, i) => (
                   <div key={step.label} className="flex flex-col items-center gap-2 bg-white border border-gray-200 rounded-xl p-4 text-center">
-                    <div className="w-10 h-10 rounded-xl bg-green-600/10 flex items-center justify-center">
-                      <step.icon className="w-5 h-5 text-green-400" />
+                    <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center">
+                      <step.icon className="w-5 h-5 text-[#c62828]" />
                     </div>
                     <span className="text-xs text-gray-600 font-medium">{step.label}</span>
                     {i < SCRAP_PROCESS.length - 1 && (
@@ -467,7 +465,7 @@ export default function HomePage() {
                     'Clear communication at each step',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2 text-sm text-gray-700">
-                      <CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#c62828] flex-shrink-0 mt-0.5" />
                       {item}
                     </li>
                   ))}
@@ -511,7 +509,7 @@ export default function HomePage() {
                   ].map((d) => (
                     <div key={d.doc} className="bg-white border border-gray-200 rounded-xl p-3.5">
                       <div className="flex items-start gap-2.5">
-                        <FileText className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                        <FileText className="w-4 h-4 text-[#c62828] flex-shrink-0 mt-0.5" />
                         <div>
                           <p className="text-sm font-medium text-gray-800">{d.doc}</p>
                           <p className="text-xs text-gray-500 mt-0.5">{d.note}</p>
@@ -543,8 +541,8 @@ export default function HomePage() {
                     { icon: FileText, title: 'Documentation', desc: 'Applicable paperwork is handled to formally de-register the vehicle.' },
                   ].map((item) => (
                     <div key={item.title} className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4">
-                      <div className="w-9 h-9 rounded-lg bg-green-600/10 flex items-center justify-center flex-shrink-0">
-                        <item.icon className="w-4.5 h-4.5 text-green-400" />
+                      <div className="w-9 h-9 rounded-lg bg-red-50 flex items-center justify-center flex-shrink-0">
+                        <item.icon className="w-4.5 h-4.5 text-[#c62828]" />
                       </div>
                       <div>
                         <h4 className="text-sm font-medium text-gray-800 mb-0.5">{item.title}</h4>
@@ -590,12 +588,12 @@ export default function HomePage() {
                 <Link
                   key={city.slug}
                   href={`/locations/${city.slug}`}
-                  className="bg-white border border-gray-200 hover:border-green-600/30 rounded-2xl p-5 transition-colors group text-center block"
+                  className="bg-white border border-gray-200 hover:border-[#c62828]/40 rounded-2xl p-5 transition-colors group text-center block"
                 >
-                  <div className="w-12 h-12 rounded-full bg-green-50 mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <MapPin className="w-5 h-5 text-green-600" />
+                  <div className="w-12 h-12 rounded-full bg-red-50 mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <MapPin className="w-5 h-5 text-[#c62828]" />
                   </div>
-                  <h3 className="font-display font-700 text-gray-900 mb-1 group-hover:text-green-700 transition-colors">{city.name}</h3>
+                  <h3 className="font-display font-700 text-gray-900 mb-1 group-hover:text-[#c62828] transition-colors">{city.name}</h3>
                   <p className="text-xs text-gray-500">{city.count}</p>
                 </Link>
               ))}
@@ -624,7 +622,7 @@ export default function HomePage() {
                 { name: 'Suresh Menon', city: 'Bangalore', text: 'Got a fair price for my accident-damaged bike. The pickup was prompt and the payment was processed immediately after inspection.' },
               ].map((review, i) => (
                 <div key={i} className="bg-gray-50 border border-gray-200 rounded-2xl p-6 relative flex flex-col">
-                  <div className="text-green-500 mb-4">
+                  <div className="text-[#c62828] mb-4">
                     <svg width="32" height="24" viewBox="0 0 32 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                       <path d="M9.33333 0L0 13.3333V24H13.3333V13.3333H5.33333L10.6667 4L9.33333 0ZM28 0L18.6667 13.3333V24H32V13.3333H24L29.3333 4L28 0Z" />
                     </svg>
@@ -669,7 +667,7 @@ export default function HomePage() {
 
             <div className="grid md:grid-cols-3 gap-6">
               {BLOG_ARTICLES_LIST.slice(0, 3).map((article) => (
-                <div key={article.slug} className="bg-white border border-gray-200 hover:border-green-600/30 rounded-2xl overflow-hidden group transition-colors flex flex-col">
+                <div key={article.slug} className="bg-white border border-gray-200 hover:border-[#c62828]/40 rounded-2xl overflow-hidden group transition-colors flex flex-col">
                   <Link href={`/blog/${article.slug}`} className="aspect-[16/9] relative overflow-hidden shrink-0 block">
                     <Image
                       src={article.img}
@@ -682,13 +680,13 @@ export default function HomePage() {
                   </Link>
                   <div className="p-6 flex flex-col grow">
                     <div className="flex items-center gap-3 mb-3 shrink-0">
-                      <span className="text-xs font-bold text-green-600 uppercase tracking-wider">{article.category}</span>
+                      <span className="text-xs font-bold text-[#c62828] uppercase tracking-wider">{article.category}</span>
                       <span className="text-xs text-gray-500">• {article.displayDate}</span>
                     </div>
-                    <h3 className="font-display font-700 text-xl text-gray-900 mb-3 group-hover:text-green-700 transition-colors line-clamp-2 grow">
+                    <h3 className="font-display font-700 text-xl text-gray-900 mb-3 group-hover:text-[#c62828] transition-colors line-clamp-2 grow">
                       <Link href={`/blog/${article.slug}`}>{article.title}</Link>
                     </h3>
-                    <Link href={`/blog/${article.slug}`} className="text-sm font-semibold text-gray-900 flex items-center group-hover:text-green-700 shrink-0">
+                    <Link href={`/blog/${article.slug}`} className="text-sm font-semibold text-gray-900 flex items-center group-hover:text-[#c62828] shrink-0">
                       Read Article
                       <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                     </Link>
@@ -713,7 +711,7 @@ export default function HomePage() {
                   Direct answers on valuation, non-running bikes, pickup, and paperwork.
                 </p>
               </div>
-              <Link href="/faq" className="text-sm font-semibold text-green-700 hover:text-green-800 flex items-center gap-1 shrink-0">
+              <Link href="/faq" className="text-sm font-semibold text-[#c62828] hover:text-[#a31b1b] flex items-center gap-1 shrink-0">
                 View All FAQs <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -741,18 +739,18 @@ export default function HomePage() {
             <div
               className="relative text-center rounded-3xl overflow-hidden p-12 md:p-16"
               style={{
-                background: 'linear-gradient(135deg, #0a1f12 0%, #111f15 50%, #0a1912 100%)',
-                border: '1px solid rgba(22, 163, 74, 0.15)',
+                background: 'linear-gradient(135deg, #07131e 0%, #0b1c2c 55%, #1d141c 100%)',
+                border: '1px solid rgba(198, 40, 40, 0.30)',
               }}
             >
               <div
                 className="absolute inset-0 opacity-30"
                 style={{
-                  backgroundImage: 'radial-gradient(circle at 30% 50%, rgba(22, 163, 74, 0.15) 0%, transparent 60%)',
+                  backgroundImage: 'radial-gradient(circle at 30% 50%, rgba(198, 40, 40, 0.24) 0%, transparent 60%)',
                 }}
               />
               <div className="relative z-10">
-                <div className="section-label mx-auto mb-5 text-green-400 border border-green-400/20 bg-green-950/30">
+                <div className="section-label mx-auto mb-5 text-[#fca5a5] border border-[#ef4444]/30 bg-[#c62828]/20">
                   <Bike className="w-3.5 h-3.5" />
                   Get Started Today
                 </div>
@@ -763,7 +761,7 @@ export default function HomePage() {
                   Get a free estimated scrap value in under 2 minutes. No commitment required.
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center gap-4">
-                  <Link href="/bike-scrap-value#calculator" id="final-cta-primary" className="btn bg-green-600 hover:bg-green-700 text-white btn-lg">
+                  <Link href="/bike-scrap-value#calculator" id="final-cta-primary" className="btn bg-[#c62828] hover:bg-[#a31b1b] text-white btn-lg">
                     Get Bike Scrap Value
                     <ArrowRight className="w-5 h-5" />
                   </Link>

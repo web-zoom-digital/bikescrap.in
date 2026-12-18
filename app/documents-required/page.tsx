@@ -26,7 +26,7 @@ export default function DocumentsPage() {
       <main className="pb-mobile">
         <section
           className="pt-[calc(var(--nav-height)+4rem)] pb-16"
-          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eef2f6 65%, #fef2f2 100%)' }}
         >
           <div className="container-wide max-w-4xl">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 mb-6">
@@ -44,8 +44,8 @@ export default function DocumentsPage() {
             <p className="text-gray-700 text-lg leading-relaxed max-w-2xl mb-5">
               Understanding what paperwork may be required before you begin the scrapping process helps avoid delays.
             </p>
-            <aside aria-label="Quick answer" className="bg-white border border-green-200 rounded-xl p-4 mb-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Quick Answer</p>
+            <aside aria-label="Quick answer" className="bg-white border border-slate-200 border-l-4 border-l-[#c62828] rounded-xl p-4 mb-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#b91c1c] mb-1">Quick Answer</p>
               <p className="text-sm text-gray-700 leading-relaxed">
                 You typically need two core documents to scrap a bike in India: the original Registration Certificate (RC) and a valid government photo ID (Aadhaar, PAN, or Driving Licence). Financed bikes also require a lender NOC.
               </p>
@@ -90,8 +90,8 @@ export default function DocumentsPage() {
               ].map((d) => (
                 <div key={d.doc} className="card-surface p-5">
                   <div className="flex items-start gap-3">
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${d.required ? 'bg-green-600/10' : 'bg-gray-50'}`}>
-                      <FileText className={`w-4 h-4 ${d.required ? 'text-green-400' : 'text-gray-500'}`} />
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${d.required ? 'bg-red-50' : 'bg-gray-50'}`}>
+                      <FileText className={`w-4 h-4 ${d.required ? 'text-[#c62828]' : 'text-gray-500'}`} />
                     </div>
                     <div>
                       <div className="flex items-center gap-2 mb-1">
@@ -187,7 +187,7 @@ export default function DocumentsPage() {
                 },
               ].map((p) => (
                 <div key={p.point} className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4">
-                  <CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#c62828] flex-shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-display font-600 text-sm text-gray-900 mb-1">{p.point}</h3>
                     <p className="text-xs text-gray-600 leading-relaxed">{p.desc}</p>

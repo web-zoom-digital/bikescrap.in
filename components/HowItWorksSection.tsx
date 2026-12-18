@@ -52,14 +52,14 @@ export default function HowItWorksSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-12 md:py-16 bg-[#0f172a] border-y border-white/5"
+      className="py-12 md:py-16 bg-[#0b1c2c] border-y border-white/10"
       aria-labelledby="how-it-works-heading"
     >
       <div className="container-wide">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="section-label mb-4 text-green-400">A Simple Process</div>
+            <div className="section-label mb-4 text-[#fca5a5] bg-[#c62828]/15 border-[#ef4444]/30">A Simple Process</div>
             <h2
               id="how-it-works-heading"
               className="font-display font-800 text-3xl md:text-5xl text-white mb-2"
@@ -106,7 +106,7 @@ export default function HowItWorksSection() {
                     style={{
                       opacity: visible ? 1 : 0,
                       transition: `opacity 0.4s ease ${i * 0.08 + 0.6}s`,
-                      color: '#374151',
+                      color: '#475569',
                     }}
                   >
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-8 h-8" strokeWidth="1.5">
@@ -118,11 +118,11 @@ export default function HowItWorksSection() {
                 <div className="flex flex-col items-center text-center px-4">
                   {/* Icon box */}
                   <div className="relative mb-6">
-                    <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-green-500/50 transition-colors duration-300">
-                      <item.icon className="w-7 h-7 text-green-400" />
+                    <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#ef4444]/60 transition-colors duration-300">
+                      <item.icon className="w-7 h-7 text-[#f87171]" />
                     </div>
                     {/* Step badge */}
-                    <div className="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-green-500 text-white text-xs font-bold flex items-center justify-center shadow-lg shadow-green-500/20">
+                    <div className="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-[#c62828] text-white text-xs font-bold flex items-center justify-center shadow-lg shadow-[#c62828]/30">
                       {item.step}
                     </div>
                   </div>
@@ -144,7 +144,7 @@ export default function HowItWorksSection() {
               style={{
                 width:  visible ? (i === 2 ? '24px' : '8px') : '8px',
                 height: '8px',
-                backgroundColor: visible ? '#22c55e' : '#374151',
+                backgroundColor: visible ? '#c62828' : '#334155',
                 transitionDelay: `${i * 0.1 + 0.5}s`,
               }}
             />

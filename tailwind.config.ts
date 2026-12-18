@@ -9,45 +9,48 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Primary Palette — Deep Graphite
+        // Primary Palette — Midnight Navy
         graphite: {
-          950: '#07070a',
-          900: '#0f0f13',
-          800: '#18181d',
-          700: '#222228',
-          600: '#2e2e36',
-          500: '#3d3d48',
-          400: '#5a5a6a',
-          300: '#7e7e92',
-          200: '#a8a8bc',
-          100: '#d4d4e0',
-          50: '#f0f0f5',
+          950: '#07131e',
+          900: '#0b1c2c',
+          800: '#132b42',
+          700: '#1e3a56',
+          600: '#334155',
+          500: '#475569',
+          400: '#64748b',
+          300: '#94a3b8',
+          200: '#cbd5e1',
+          100: '#e2e8f0',
+          50: '#f4f6f8',
         },
-        // Accent — Forest Green
-        green: {
-          950: '#052014',
-          900: '#0a3d25',
-          800: '#145c38',
-          700: '#166534',
-          600: '#16a34a',
-          500: '#22c55e',
-          400: '#4ade80',
-          300: '#86efac',
-          200: '#bbf7d0',
-          100: '#dcfce7',
-          50: '#f0fdf4',
+        // Secondary Palette — Navy
+        navy: {
+          950: '#07131e',
+          900: '#0b1c2c',
+          800: '#132b42',
+          700: '#1e3a56',
+          600: '#334155',
+          50: '#f4f6f8',
         },
-        // Lime Accent (use sparingly)
-        lime: {
-          500: '#84cc16',
-          400: '#a3e635',
-          300: '#bef264',
+        // Primary Accent — BikeScrap Crimson Red
+        brand: {
+          950: '#450a0a',
+          900: '#7f1d1d',
+          800: '#991b1b',
+          700: '#a31b1b',
+          600: '#c62828',
+          500: '#dc2626',
+          400: '#ef4444',
+          300: '#f87171',
+          200: '#fecaca',
+          100: '#fee2e2',
+          50: '#fef2f2',
         },
-        // Off-white
+        // Off-white Signboard Surface
         cream: {
-          100: '#fafaf8',
-          200: '#f5f5f0',
-          300: '#ededea',
+          100: '#ffffff',
+          200: '#f4f6f8',
+          300: '#e9eef3',
         },
       },
       fontFamily: {
@@ -112,10 +115,10 @@ const config: Config = {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
         'hero-pattern': "url('/images/hero/hero-bg.jpg')",
-        'mesh-gradient': 'radial-gradient(at 40% 20%, hsla(141,60%,12%,1) 0px, transparent 50%), radial-gradient(at 80% 0%, hsla(220,15%,8%,1) 0px, transparent 50%)',
+        'mesh-gradient': 'radial-gradient(at 40% 20%, rgba(198, 40, 40, 0.22) 0px, transparent 50%), radial-gradient(at 80% 0%, rgba(11, 28, 44, 1) 0px, transparent 50%)',
       },
       boxShadow: {
-        'glow-green': '0 0 20px rgba(34, 197, 94, 0.15)',
+        'glow-brand': '0 0 20px rgba(198, 40, 40, 0.2)',
         'card': '0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.2)',
         'card-hover': '0 10px 25px rgba(0,0,0,0.4), 0 4px 10px rgba(0,0,0,0.2)',
         'premium': '0 25px 50px -12px rgba(0, 0, 0, 0.5)',

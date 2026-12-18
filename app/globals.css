@@ -3,56 +3,65 @@
    CSS CUSTOM PROPERTIES — BIKESCRAP DESIGN SYSTEM
    ============================================================ */
 :root {
-  /* Core Colors */
+  /* Core Colors — BikeScrap Midnight Navy & Crimson Red */
   --background: #ffffff;
-  --foreground: #111827; /* Near Black / Graphite */
-  
-  /* Primary Accents */
-  --primary: #16a34a; /* Premium Green */
-  --primary-hover: #15803d;
-  --primary-soft: rgba(22, 163, 74, 0.1);
-  
+  --foreground: #0b1c2c;
+
+  /* Primary Brand Accents */
+  --primary: #c62828;
+  --primary-hover: #a31b1b;
+  --primary-light: #ef4444;
+  --primary-soft: rgba(198, 40, 40, 0.09);
+
+  /* Brand Navy Scale */
+  --navy-950: #07131e;
+  --navy-900: #0b1c2c;
+  --navy-800: #132b42;
+  --navy-700: #1e3a56;
+
   /* Dark Mode & Special Surfaces */
-  --dark-surface: #0f172a; /* Deep Charcoal / Graphite */
-  --dark-surface-2: #1e293b;
-  --dark-border: rgba(255, 255, 255, 0.1);
-  
-  /* Light Surfaces */
+  --dark-surface: #0b1c2c;
+  --dark-surface-2: #132b42;
+  --dark-border: rgba(255, 255, 255, 0.12);
+
+  /* Light Signboard Surfaces */
   --surface-1: #ffffff;
-  --surface-2: #f9fafb;
-  --surface-3: #f3f4f6;
+  --surface-2: #f4f6f8;
+  --surface-3: #e9eef3;
 
   /* Text Colors */
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
-  
+  --text-primary: #0b1c2c;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
   /* Dark Text Colors (For dark sections) */
   --text-dark-primary: #ffffff;
-  --text-dark-secondary: #9ca3af;
+  --text-dark-secondary: #cbd5e1;
 
   /* UI Borders */
-  --border-subtle: rgba(0, 0, 0, 0.06);
-  --border-medium: rgba(0, 0, 0, 0.12);
-  --border-strong: rgba(0, 0, 0, 0.20);
+  --border-subtle: rgba(11, 28, 44, 0.08);
+  --border-medium: rgba(11, 28, 44, 0.14);
+  --border-strong: rgba(11, 28, 44, 0.24);
 
   /* Spacing */
   --nav-height: 80px;
   --mobile-bar-height: 64px;
 
-  /* Legacy aliases for existing components (to prevent breaking everything at once) */
-  --graphite-950: #0f172a;
-  --graphite-900: #1e293b;
-  --graphite-800: #334155;
-  --graphite-700: #475569;
+  /* Legacy aliases mapped to Navy & Crimson palette */
+  --graphite-950: #07131e;
+  --graphite-900: #0b1c2c;
+  --graphite-800: #132b42;
+  --graphite-700: #1e3a56;
+  --graphite-600: #334155;
+  --graphite-400: #64748b;
   --graphite-300: #94a3b8;
   --graphite-100: #e2e8f0;
   --cream-100: #ffffff;
-  --cream-200: #f8fafc;
-  --green-700: #15803d;
-  --green-600: #16a34a;
-  --green-500: #22c55e;
-  --green-400: #4ade80;
+  --cream-200: #f4f6f8;
+  --brand-red-700: #991b1b;
+  --brand-red-600: #c62828;
+  --brand-red-500: #dc2626;
+  --brand-red-400: #ef4444;
 }
 
 /* ============================================================
@@ -122,15 +131,15 @@ h4, h5, h6 {
    SELECTION
    ============================================================ */
 ::selection {
-  background-color: rgba(34, 197, 94, 0.25);
-  color: var(--cream-100);
+  background-color: rgba(198, 40, 40, 0.18);
+  color: #0b1c2c;
 }
 
 /* ============================================================
    FOCUS STATES (Accessibility)
    ============================================================ */
 :focus-visible {
-  outline: 2px solid var(--green-500);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -199,7 +208,7 @@ h4, h5, h6 {
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, var(--green-400), var(--lime-400));
+  background: linear-gradient(135deg, #c62828, #ef4444);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -236,20 +245,20 @@ h4, h5, h6 {
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--green-500);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
 .btn-primary {
-  background: var(--green-600);
+  background: var(--primary);
   color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  box-shadow: 0 2px 6px rgba(198, 40, 40, 0.25);
 }
 
 .btn-primary:hover {
-  background: var(--green-500);
+  background: var(--primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.3);
+  box-shadow: 0 6px 20px rgba(198, 40, 40, 0.30);
 }
 
 .btn-primary:active {
@@ -257,25 +266,25 @@ h4, h5, h6 {
 }
 
 .btn-secondary {
-  background: transparent;
-  color: var(--cream-200);
-  border: 1px solid var(--border-medium);
+  background: #ffffff;
+  color: #0b1c2c;
+  border: 1px solid #cbd5e1;
 }
 
 .btn-secondary:hover {
   background: var(--surface-2);
-  border-color: var(--border-strong);
+  border-color: #0b1c2c;
 }
 
 .btn-outline-green {
   background: transparent;
-  color: var(--green-400);
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #c62828;
+  border: 1px solid rgba(198, 40, 40, 0.35);
 }
 
 .btn-outline-green:hover {
-  background: rgba(34, 197, 94, 0.08);
-  border-color: var(--green-400);
+  background: rgba(198, 40, 40, 0.08);
+  border-color: #c62828;
 }
 
 .btn-lg {
@@ -313,8 +322,8 @@ h4, h5, h6 {
 
 .form-input:focus {
   outline: none;
-  border-color: var(--green-600);
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.14);
 }
 
 .form-input:invalid:not(:focus):not(:placeholder-shown) {
@@ -350,17 +359,17 @@ h4, h5, h6 {
 
 .form-select:focus {
   outline: none;
-  border-color: var(--green-600);
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.14);
 }
 
 .form-select option {
-  background-color: var(--graphite-800);
-  color: var(--text-primary);
+  background-color: #ffffff;
+  color: #0b1c2c;
 }
 
 .form-error {
-  color: #f87171;
+  color: #dc2626;
   font-size: 0.8125rem;
   margin-top: 0.375rem;
 }
@@ -372,9 +381,9 @@ h4, h5, h6 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(22, 163, 74, 0.1);
-  border: 1px solid rgba(22, 163, 74, 0.2);
-  color: var(--green-400);
+  background: rgba(198, 40, 40, 0.08);
+  border: 1px solid rgba(198, 40, 40, 0.22);
+  color: #b91c1c;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -463,13 +472,13 @@ h4, h5, h6 {
   background: var(--surface-1);
   border: 1px solid var(--border-medium);
   border-radius: 20px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 50px rgba(11, 28, 44, 0.14);
   overflow: hidden;
 }
 
 .calculator-result {
-  background: linear-gradient(135deg, rgba(22, 163, 74, 0.12), rgba(34, 197, 94, 0.06));
-  border: 1px solid rgba(34, 197, 94, 0.2);
+  background: linear-gradient(135deg, rgba(198, 40, 40, 0.08), rgba(11, 28, 44, 0.05));
+  border: 1px solid rgba(198, 40, 40, 0.22);
   border-radius: 12px;
   padding: 1.5rem;
 }
@@ -480,9 +489,9 @@ h4, h5, h6 {
 .hero-overlay {
   background: linear-gradient(
     135deg,
-    rgba(7, 7, 10, 0.85) 0%,
-    rgba(15, 15, 19, 0.70) 50%,
-    rgba(7, 7, 10, 0.90) 100%
+    rgba(7, 19, 30, 0.88) 0%,
+    rgba(11, 28, 44, 0.72) 50%,
+    rgba(7, 19, 30, 0.90) 100%
   );
 }
 
@@ -495,7 +504,7 @@ h4, h5, h6 {
   top: 3rem;
   bottom: 3rem;
   width: 1px;
-  background: linear-gradient(to bottom, var(--green-700), transparent);
+  background: linear-gradient(to bottom, #0b1c2c, transparent);
   transform: translateX(-50%);
 }
 
@@ -504,23 +513,23 @@ h4, h5, h6 {
   height: 3rem;
   border-radius: 50%;
   background: var(--surface-2);
-  border: 2px solid var(--green-700);
+  border: 2px solid #0b1c2c;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
   font-size: 0.875rem;
-  color: var(--green-400);
+  color: #c62828;
   flex-shrink: 0;
   transition: all 0.3s ease;
 }
 
 .process-step:hover .process-number {
-  background: var(--green-700);
-  border-color: var(--green-500);
+  background: #c62828;
+  border-color: #c62828;
   color: white;
-  box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+  box-shadow: 0 0 20px rgba(198, 40, 40, 0.3);
 }
 
 /* ============================================================
@@ -596,8 +605,8 @@ h4, h5, h6 {
 }
 
 .admin-nav-item.active {
-  color: var(--green-400);
-  background: rgba(22, 163, 74, 0.08);
+  color: #c62828;
+  background: rgba(198, 40, 40, 0.10);
 }
 
 /* ============================================================
@@ -637,9 +646,9 @@ h4, h5, h6 {
 }
 
 .location-card:hover {
-  border-color: rgba(22, 163, 74, 0.3);
+  border-color: rgba(198, 40, 40, 0.35);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 24px rgba(11, 28, 44, 0.10);
 }
 
 /* ============================================================
@@ -655,9 +664,9 @@ h4, h5, h6 {
 }
 
 .badge-green {
-  background: rgba(22, 163, 74, 0.12);
-  color: var(--green-400);
-  border: 1px solid rgba(22, 163, 74, 0.2);
+  background: rgba(198, 40, 40, 0.10);
+  color: #b91c1c;
+  border: 1px solid rgba(198, 40, 40, 0.22);
 }
 
 .badge-gray {
@@ -687,8 +696,8 @@ h4, h5, h6 {
   left: 0;
   right: 0;
   height: var(--mobile-bar-height);
-  background: var(--graphite-900);
-  border-top: 1px solid var(--border-medium);
+  background: #0b1c2c;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   z-index: 50;
   display: flex;
   align-items: stretch;

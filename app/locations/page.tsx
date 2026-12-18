@@ -51,7 +51,7 @@ export default function LocationsPage() {
       <main className="pb-mobile">
         <section
           className="pt-[calc(var(--nav-height)+4rem)] pb-16"
-          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eef2f6 65%, #fef2f2 100%)' }}
         >
           <div className="container-wide max-w-4xl">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 mb-6">
@@ -70,9 +70,9 @@ export default function LocationsPage() {
               BikeScrap currently operates in 18 cities across India. Select your city to check local bike scrap estimates, accepted two-wheelers, and pickup availability.
             </p>
             <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3 max-w-md">
-              <MapPin className="w-4 h-4 text-green-500 flex-shrink-0" />
+              <MapPin className="w-4 h-4 text-[#c62828] flex-shrink-0" />
               <p className="text-sm text-gray-700">
-                Don&apos;t see your city? <Link href="/contact" className="text-green-700 hover:text-green-800 font-medium">Contact us</Link> — we may still be able to help.
+                Don&apos;t see your city? <Link href="/contact" className="text-[#c62828] hover:text-[#a31b1b] font-medium">Contact us</Link> — we may still be able to help.
               </p>
             </div>
           </div>
@@ -92,10 +92,10 @@ export default function LocationsPage() {
                   className="location-card group"
                 >
                   <div className="flex items-start justify-between mb-1.5">
-                    <MapPin className="w-4 h-4 text-gray-400 group-hover:text-green-500 transition-colors" />
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <MapPin className="w-4 h-4 text-gray-400 group-hover:text-[#c62828] transition-colors" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#c62828]" />
                   </div>
-                  <h3 className="font-display font-600 text-gray-900 text-sm group-hover:text-green-600 transition-colors">
+                  <h3 className="font-display font-600 text-gray-900 text-sm group-hover:text-[#c62828] transition-colors">
                     {loc.city}
                   </h3>
                   <p className="text-xs text-gray-500 mt-0.5">{loc.state}</p>

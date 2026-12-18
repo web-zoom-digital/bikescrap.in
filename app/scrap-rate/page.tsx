@@ -118,14 +118,14 @@ const RATE_FAQ = [
 ]
 
 function TrendIcon({ trend }: { trend: 'up' | 'down' | 'stable' }) {
-  if (trend === 'up')     return <TrendingUp   className="w-3.5 h-3.5 text-green-500" />
-  if (trend === 'down')   return <TrendingDown className="w-3.5 h-3.5 text-red-400" />
+  if (trend === 'up')     return <TrendingUp   className="w-3.5 h-3.5 text-emerald-600" />
+  if (trend === 'down')   return <TrendingDown className="w-3.5 h-3.5 text-red-500" />
   return <Minus className="w-3.5 h-3.5 text-gray-400" />
 }
 
 function TrendBadge({ trend, note }: { trend: 'up' | 'down' | 'stable'; note: string }) {
   const color =
-    trend === 'up'   ? 'bg-green-50 text-green-700 border-green-200' :
+    trend === 'up'   ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
     trend === 'down' ? 'bg-red-50 text-red-600 border-red-200' :
                        'bg-gray-100 text-gray-500 border-gray-200'
   return (
@@ -154,7 +154,7 @@ export default function ScrapRatePage() {
         {/* HERO */}
         <section
           className="pt-[calc(var(--nav-height)+3rem)] pb-12"
-          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eef2f6 65%, #fef2f2 100%)' }}
         >
           <div className="container-wide max-w-5xl">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 mb-6">
@@ -176,8 +176,8 @@ export default function ScrapRatePage() {
               Indicative scrap metal rates for two-wheelers in India. Rates vary by city, condition, and the current commodity market. Use these as a reference — get a personalised estimate using our calculator.
             </p>
 
-            <aside aria-label="Quick answer" className="bg-white border border-green-200 rounded-xl p-4 mb-5 max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Quick Answer</p>
+            <aside aria-label="Quick answer" className="bg-white border border-slate-200 border-l-4 border-l-[#c62828] rounded-xl p-4 mb-5 max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#b91c1c] mb-1">Quick Answer</p>
               <p className="text-sm text-gray-700 leading-relaxed">
                 Indicative two-wheeler scrap metal rates in India are around ₹28–₹34/kg for steel, ₹110–₹135/kg for aluminium, and ₹480–₹520/kg for copper wiring. Raw scrap metal baseline payouts generally start around ₹2,000–₹8,000 by bike weight, with higher offers possible for running or recoverable bikes.
               </p>
@@ -212,7 +212,7 @@ export default function ScrapRatePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {METAL_RATES.map((rate) => (
-                <div key={rate.metal} className="bg-white border border-gray-200 rounded-2xl p-5 hover:border-green-500/40 hover:shadow-sm transition-all">
+                <div key={rate.metal} className="bg-white border border-gray-200 rounded-2xl p-5 hover:border-[#c62828]/40 hover:shadow-sm transition-all">
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <div className="flex items-center gap-2">
                       <span className="text-xl">{rate.icon}</span>
@@ -228,7 +228,7 @@ export default function ScrapRatePage() {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-green-50 border border-green-200 rounded-2xl p-5">
+            <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-red-50/70 border border-red-200 rounded-2xl p-5">
               <div className="flex-1">
                 <p className="font-display font-700 text-gray-900 mb-1">Want your bike&apos;s estimated total scrap value?</p>
                 <p className="text-sm text-gray-600">Enter your bike details and get a personalised estimate in under 2 minutes.</p>
@@ -269,12 +269,12 @@ export default function ScrapRatePage() {
                     <tr key={row.city} className="hover:bg-gray-50 transition-colors">
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-lg bg-green-50 flex items-center justify-center">
-                            <MapPin className="w-3.5 h-3.5 text-green-600" />
+                          <div className="w-7 h-7 rounded-lg bg-red-50 flex items-center justify-center">
+                            <MapPin className="w-3.5 h-3.5 text-[#c62828]" />
                           </div>
                           <Link
                             href={`/locations/${row.slug}`}
-                            className="font-medium text-gray-900 hover:text-green-700 transition-colors"
+                            className="font-medium text-gray-900 hover:text-[#c62828] transition-colors"
                           >
                             {row.city}
                           </Link>
@@ -283,7 +283,7 @@ export default function ScrapRatePage() {
                       <td className="px-5 py-4 text-gray-700 font-medium">{row.steelRate}</td>
                       <td className="px-5 py-4 text-gray-700 font-medium">{row.alumRate}</td>
                       <td className="px-5 py-4">
-                        <span className="inline-flex items-center text-green-700 font-display font-700 bg-green-50 px-2.5 py-1 rounded-full text-xs">
+                        <span className="inline-flex items-center text-[#b91c1c] font-display font-700 bg-red-50 px-2.5 py-1 rounded-full text-xs">
                           {row.avgBikeValue}
                         </span>
                       </td>
@@ -312,9 +312,9 @@ export default function ScrapRatePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {BIKE_WEIGHT_REFERENCE.map((bike) => (
-                <div key={bike.type} className="bg-white border border-gray-200 rounded-2xl p-5 hover:border-green-500/40 transition-all group">
-                  <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center mb-4 group-hover:bg-green-100 transition-colors">
-                    <Bike className="w-5 h-5 text-green-600" />
+                <div key={bike.type} className="bg-white border border-gray-200 rounded-2xl p-5 hover:border-[#c62828]/40 transition-all group">
+                  <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center mb-4 group-hover:bg-red-100 transition-colors">
+                    <Bike className="w-5 h-5 text-[#c62828]" />
                   </div>
                   <h3 className="font-display font-700 text-sm text-gray-900 mb-3 leading-snug">{bike.type}</h3>
                   <div className="flex flex-col gap-1.5 text-xs">
@@ -324,7 +324,7 @@ export default function ScrapRatePage() {
                     </div>
                     <div className="flex items-center justify-between border-t border-gray-100 pt-1.5">
                       <span className="text-gray-500">Est. Scrap Value</span>
-                      <span className="font-display font-700 text-green-700">{bike.scrapEstimate}</span>
+                      <span className="font-display font-700 text-[#c62828]">{bike.scrapEstimate}</span>
                     </div>
                   </div>
                 </div>
@@ -339,22 +339,22 @@ export default function ScrapRatePage() {
         </section>
 
         {/* FACTORS */}
-        <section className="section bg-[#0f172a]" aria-labelledby="factors-heading">
+        <section className="section bg-[#0b1c2c]" aria-labelledby="factors-heading">
           <div className="container-wide max-w-5xl">
             <div className="mb-10">
-              <div className="section-label mb-4 text-green-400">Key Factors</div>
+              <div className="section-label mb-4 text-[#fca5a5] bg-[#c62828]/15 border-[#ef4444]/30">Key Factors</div>
               <h2 id="factors-heading" className="font-display font-800 text-2xl md:text-3xl text-white mb-2">
                 What Affects the Scrap Value of Your Bike?
               </h2>
-              <p className="text-gray-400 text-base max-w-xl">
+              <p className="text-slate-300 text-base max-w-xl">
                 The final amount you receive is based on more than just the current metal rate.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {FACTORS.map((factor) => (
-                <div key={factor.num} className="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-green-500/30 transition-colors">
-                  <div className="text-green-400 font-display font-800 text-xs mb-3 tracking-widest">{factor.num}</div>
+                <div key={factor.num} className="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-[#ef4444]/40 transition-colors">
+                  <div className="text-[#f87171] font-display font-800 text-xs mb-3 tracking-widest">{factor.num}</div>
                   <h3 className="font-display font-700 text-white text-sm mb-2">{factor.title}</h3>
                   <p className="text-sm text-gray-400 leading-relaxed">{factor.desc}</p>
                 </div>
@@ -391,16 +391,16 @@ export default function ScrapRatePage() {
             <div
               className="relative text-center rounded-3xl overflow-hidden p-12 md:p-16"
               style={{
-                background: 'linear-gradient(135deg, #0a1f12 0%, #111f15 50%, #0a1912 100%)',
-                border: '1px solid rgba(22, 163, 74, 0.15)',
+                background: 'linear-gradient(135deg, #07131e 0%, #0b1c2c 55%, #1d141c 100%)',
+                border: '1px solid rgba(198, 40, 40, 0.30)',
               }}
             >
               <div
                 className="absolute inset-0 opacity-30"
-                style={{ backgroundImage: 'radial-gradient(circle at 30% 50%, rgba(22, 163, 74, 0.15) 0%, transparent 60%)' }}
+                style={{ backgroundImage: 'radial-gradient(circle at 30% 50%, rgba(198, 40, 40, 0.24) 0%, transparent 60%)' }}
               />
               <div className="relative z-10">
-                <div className="section-label mx-auto mb-5 text-green-400 border border-green-400/20 bg-green-950/30">
+                <div className="section-label mx-auto mb-5 text-[#fca5a5] border border-[#ef4444]/30 bg-[#c62828]/20">
                   <Recycle className="w-3.5 h-3.5" />
                   Get Your Estimate
                 </div>
@@ -411,7 +411,7 @@ export default function ScrapRatePage() {
                   Rates are just one part of the picture. Get a full personalised estimate for your specific bike based on its model, condition, and location.
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center gap-4">
-                  <Link href="/bike-scrap-value#calculator" id="scrap-rate-cta-primary" className="btn bg-green-600 hover:bg-green-700 text-white btn-lg">
+                  <Link href="/bike-scrap-value#calculator" id="scrap-rate-cta-primary" className="btn bg-[#c62828] hover:bg-[#a31b1b] text-white btn-lg">
                     <Calculator className="w-5 h-5" />
                     Get Bike Scrap Value
                     <ArrowRight className="w-5 h-5" />

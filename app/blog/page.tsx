@@ -39,7 +39,7 @@ export default function BlogPage() {
       <main className="pb-mobile">
         <section
           className="pt-[calc(var(--nav-height)+4rem)] pb-16"
-          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eef2f6 65%, #fef2f2 100%)' }}
         >
           <div className="container-wide max-w-4xl">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 mb-6">
@@ -67,7 +67,7 @@ export default function BlogPage() {
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="bg-white border border-gray-200 rounded-2xl overflow-hidden group hover:border-green-600/30 transition-all hover:shadow-md flex flex-col"
+                  className="bg-white border border-gray-200 rounded-2xl overflow-hidden group hover:border-[#c62828]/40 transition-all hover:shadow-md flex flex-col"
                 >
                   <div className="relative aspect-[16/9] overflow-hidden shrink-0">
                     <Image
@@ -84,7 +84,7 @@ export default function BlogPage() {
                       <span className="badge badge-green text-xs">{post.category}</span>
                       <span className="text-xs text-gray-500">{post.displayDate}</span>
                     </div>
-                    <h2 className="font-display font-700 text-gray-900 text-base mb-2 group-hover:text-green-700 transition-colors leading-snug flex-grow">
+                    <h2 className="font-display font-700 text-gray-900 text-base mb-2 group-hover:text-[#c62828] transition-colors leading-snug flex-grow">
                       {post.title}
                     </h2>
                     <p className="text-sm text-gray-600 leading-relaxed mb-4 line-clamp-2">
@@ -95,7 +95,7 @@ export default function BlogPage() {
                         <Clock className="w-3.5 h-3.5" />
                         {post.readTime}
                       </div>
-                      <span className="flex items-center gap-1 text-green-600 group-hover:gap-2 transition-all">
+                      <span className="flex items-center gap-1 text-[#c62828] group-hover:gap-2 transition-all">
                         Read article <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>

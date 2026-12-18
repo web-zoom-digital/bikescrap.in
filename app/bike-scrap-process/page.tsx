@@ -86,7 +86,7 @@ export default function BikeScrapProcessPage() {
         {/* Hero */}
         <section
           className="pt-[calc(var(--nav-height)+4rem)] pb-16"
-          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eef2f6 65%, #fef2f2 100%)' }}
         >
           <div className="container-wide max-w-4xl">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 mb-6">
@@ -104,8 +104,8 @@ export default function BikeScrapProcessPage() {
             <p className="text-gray-700 text-lg leading-relaxed max-w-2xl mb-6">
               From submitting your bike details to responsible recycling — here&apos;s exactly how the process works, step by step. No surprises, no hidden steps.
             </p>
-            <aside aria-label="Quick answer" className="bg-white border border-green-200 rounded-xl p-4 max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Quick Answer</p>
+            <aside aria-label="Quick answer" className="bg-white border border-slate-200 border-l-4 border-l-[#c62828] rounded-xl p-4 max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#b91c1c] mb-1">Quick Answer</p>
               <p className="text-sm text-gray-700 leading-relaxed">
                 The BikeScrap process takes 7 clear steps: submit bike details online, receive an instant indicative estimate, request pickup, complete a 30–60 minute physical inspection, review the final offer with zero obligation, arrange pickup, and complete RTO de-registration paperwork.
               </p>
@@ -123,19 +123,19 @@ export default function BikeScrapProcessPage() {
                   <div className="flex items-start gap-5">
                     {/* Step Number & Line */}
                     <div className="flex flex-col items-center flex-shrink-0">
-                      <div className="process-number group-hover:bg-green-700 group-hover:border-green-500 group-hover:text-gray-900 transition-all">
+                      <div className="process-number group-hover:bg-[#c62828] group-hover:border-[#c62828] group-hover:text-white transition-all">
                         {step.num}
                       </div>
                       {i < STEPS.length - 1 && (
-                        <div className="w-px flex-1 min-h-[3rem] bg-gradient-to-b from-green-800/60 to-transparent mt-2" />
+                        <div className="w-px flex-1 min-h-[3rem] bg-gradient-to-b from-[#0b1c2c]/60 to-transparent mt-2" />
                       )}
                     </div>
 
                     {/* Content */}
-                    <div className="card-surface p-6 flex-1 group-hover:border-green-800/30 transition-colors">
+                    <div className="card-surface p-6 flex-1 group-hover:border-[#c62828]/30 transition-colors">
                       <div className="flex items-center gap-3 mb-3">
-                        <div className="w-8 h-8 rounded-lg bg-green-600/10 flex items-center justify-center">
-                          <step.icon className="w-4 h-4 text-green-400" />
+                        <div className="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center">
+                          <step.icon className="w-4 h-4 text-[#c62828]" />
                         </div>
                         <h2 className="font-display font-700 text-gray-900">{step.title}</h2>
                         <span className="ml-auto text-xs text-gray-500 hidden sm:block">
@@ -146,7 +146,7 @@ export default function BikeScrapProcessPage() {
                       <p className="text-sm text-gray-700 leading-relaxed mb-3">{step.detail}</p>
 
                       <div className="flex items-start gap-2 bg-gray-50 rounded-lg p-3">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#c62828] flex-shrink-0 mt-0.5" />
                         <p className="text-xs text-gray-600">{step.note}</p>
                       </div>
 

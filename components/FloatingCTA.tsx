@@ -113,12 +113,12 @@ export default function FloatingCTA() {
                        hover:scale-110 active:scale-95
                        transition-transform duration-200"
             style={{
-              background:  'linear-gradient(145deg, #1e293b 0%, #0f172a 100%)',
-              boxShadow:   '0 8px 24px rgba(15,23,42,0.5)',
-              border:      '1.5px solid rgba(255,255,255,0.08)',
+              background:  'linear-gradient(145deg, #132b42 0%, #0b1c2c 100%)',
+              boxShadow:   '0 8px 24px rgba(11,28,44,0.45)',
+              border:      '1.5px solid rgba(239,68,68,0.35)',
             }}
           >
-            <FaPhone size={22} color="#4ade80" aria-hidden="true" />
+            <FaPhone size={22} color="#ef4444" aria-hidden="true" />
           </a>
         </div>
 

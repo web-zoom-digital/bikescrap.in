@@ -30,7 +30,7 @@ export default function AboutPage() {
       <main className="pb-mobile">
         <section
           className="pt-[calc(var(--nav-height)+4rem)] pb-16"
-          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eef2f6 65%, #fef2f2 100%)' }}
         >
           <div className="container-wide max-w-4xl">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 mb-6">
@@ -69,8 +69,8 @@ export default function AboutPage() {
               {/* What We Do */}
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-8 h-8 rounded-lg bg-green-600/10 flex items-center justify-center">
-                    <Target className="w-4 h-4 text-green-400" />
+                  <div className="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center">
+                    <Target className="w-4 h-4 text-[#c62828]" />
                   </div>
                   <h2 className="font-display font-700 text-xl text-gray-900">What We Do</h2>
                 </div>
@@ -84,8 +84,8 @@ export default function AboutPage() {
               {/* What We Are Not */}
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-8 h-8 rounded-lg bg-green-600/10 flex items-center justify-center">
-                    <Eye className="w-4 h-4 text-green-400" />
+                  <div className="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center">
+                    <Eye className="w-4 h-4 text-[#c62828]" />
                   </div>
                   <h2 className="font-display font-700 text-xl text-gray-900">What We Are Not</h2>
                 </div>
@@ -120,7 +120,7 @@ export default function AboutPage() {
                   { title: 'Privacy Respected', desc: 'Personal information collected is used only for service delivery, not shared unnecessarily.' },
                 ].map((p) => (
                   <div key={p.title} className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4">
-                    <CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#c62828] flex-shrink-0 mt-0.5" />
                     <div>
                       <h3 className="font-display font-600 text-sm text-gray-900 mb-1">{p.title}</h3>
                       <p className="text-xs text-gray-600 leading-relaxed">{p.desc}</p>

@@ -115,7 +115,7 @@ export default function BikeScrapValuePage() {
         {/* Hero */}
         <section
           className="pt-[calc(var(--nav-height)+4rem)] pb-16"
-          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eef2f6 65%, #fef2f2 100%)' }}
         >
           <div className="container-wide">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 mb-6">
@@ -135,8 +135,8 @@ export default function BikeScrapValuePage() {
                 <p className="text-gray-700 text-lg leading-relaxed mb-5">
                   Get an estimated scrap value range for your motorcycle or scooter. Understand exactly what factors affect your bike&apos;s scrap price before you decide.
                 </p>
-                <aside aria-label="Quick answer" className="bg-white border border-green-200 rounded-xl p-4 mb-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Quick Answer</p>
+                <aside aria-label="Quick answer" className="bg-white border border-slate-200 border-l-4 border-l-[#c62828] rounded-xl p-4 mb-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#b91c1c] mb-1">Quick Answer</p>
                   <p className="text-sm text-gray-700 leading-relaxed">
                     In India, typical two-wheeler scrap estimates range roughly from ₹3,000–₹8,500 for scooters, ₹4,500–₹16,000 for commuter/mid-range motorcycles, and ₹11,000–₹22,000 for heavy cruisers—depending on kerb weight, condition, and city scrap rates.
                   </p>
@@ -169,8 +169,8 @@ export default function BikeScrapValuePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {VALUE_FACTORS.map((f) => (
                 <div key={f.title} className="card-surface p-5">
-                  <div className="w-10 h-10 rounded-xl bg-green-600/10 border border-green-600/20 flex items-center justify-center mb-4">
-                    <f.icon className="w-5 h-5 text-green-400" />
+                  <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center mb-4">
+                    <f.icon className="w-5 h-5 text-[#c62828]" />
                   </div>
                   <h3 className="font-display font-600 text-gray-900 mb-2">{f.title}</h3>
                   <p className="text-sm text-gray-600 leading-relaxed">{f.desc}</p>
@@ -197,22 +197,22 @@ export default function BikeScrapValuePage() {
                   <tr className="border-b border-gray-200">
                     <th className="text-left py-3 px-4 text-xs font-600 text-gray-600 uppercase tracking-wider">Category</th>
                     <th className="text-left py-3 px-4 text-xs font-600 text-gray-600 uppercase tracking-wider">Examples</th>
-                    <th className="text-left py-3 px-4 text-xs font-600 text-green-400 uppercase tracking-wider">Running (Est.)</th>
-                    <th className="text-left py-3 px-4 text-xs font-600 text-orange-400 uppercase tracking-wider">Non-Running (Est.)</th>
+                    <th className="text-left py-3 px-4 text-xs font-600 text-[#0b1c2c] uppercase tracking-wider">Running (Est.)</th>
+                    <th className="text-left py-3 px-4 text-xs font-600 text-[#c62828] uppercase tracking-wider">Non-Running (Est.)</th>
                   </tr>
                 </thead>
                 <tbody>
                   {VALUE_EXAMPLES.map((row, i) => (
-                    <tr key={row.category} className={`border-b border-gray-200 ${i % 2 === 0 ? 'bg-black/50' : ''}`}>
+                    <tr key={row.category} className={`border-b border-gray-200 ${i % 2 === 0 ? 'bg-white' : 'bg-slate-50'}`}>
                       <td className="py-3.5 px-4">
-                        <span className="font-medium text-gray-800">{row.category}</span>
+                        <span className="font-medium text-gray-900">{row.category}</span>
                       </td>
                       <td className="py-3.5 px-4 text-gray-600">{row.examples}</td>
                       <td className="py-3.5 px-4">
-                        <span className="text-green-400 font-medium">{row.runningRange}</span>
+                        <span className="text-[#0b1c2c] font-semibold">{row.runningRange}</span>
                       </td>
                       <td className="py-3.5 px-4">
-                        <span className="text-orange-400 font-medium">{row.nonRunningRange}</span>
+                        <span className="text-[#c62828] font-medium">{row.nonRunningRange}</span>
                       </td>
                     </tr>
                   ))}

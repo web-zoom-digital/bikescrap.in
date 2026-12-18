@@ -43,10 +43,12 @@ export default function LoginClient() {
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-2xl bg-green-600 flex items-center justify-center mx-auto mb-3">
-            <Bike className="w-6 h-6 text-gray-900" />
+          <div className="w-12 h-12 rounded-2xl bg-[#0b1c2c] flex items-center justify-center mx-auto mb-3 shadow-md">
+            <Bike className="w-6 h-6 text-white" />
           </div>
-          <h1 className="font-display font-800 text-xl text-gray-900">BikeScrap Admin</h1>
+          <h1 className="font-display font-800 text-xl text-[#0b1c2c]">
+            Bike<span className="text-[#c62828]">Scrap</span> Admin
+          </h1>
           <p className="text-xs text-gray-500 mt-1">Secure access only</p>
         </div>
 

@@ -86,7 +86,7 @@ export default async function CityPage({ params }: Props) {
       <main className="pb-mobile">
         <section
           className="pt-[calc(var(--nav-height)+4rem)] pb-16"
-          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eef2f6 65%, #fef2f2 100%)' }}
         >
           <div className="container-wide">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 mb-6">
@@ -111,9 +111,9 @@ export default async function CityPage({ params }: Props) {
                 {/* Answer-First AEO Block */}
                 <aside
                   aria-label={`${data.city} service overview`}
-                  className="mb-6 p-4 rounded-xl bg-white border border-green-200"
+                  className="mb-6 p-4 rounded-xl bg-white border border-slate-200 border-l-4 border-l-[#c62828]"
                 >
-                  <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#b91c1c] mb-1">
                     {data.regionNote}
                   </p>
                   <p className="text-sm text-gray-700 leading-relaxed mb-2">{data.quickAnswer}</p>
@@ -125,14 +125,14 @@ export default async function CityPage({ params }: Props) {
                 {/* Service Info */}
                 <div className="grid grid-cols-2 gap-3 mb-6">
                   <div className="bg-white border border-gray-200 rounded-xl p-3.5">
-                    <Clock className="w-4 h-4 text-green-500 mb-1.5" />
+                    <Clock className="w-4 h-4 text-[#c62828] mb-1.5" />
                     <p className="text-xs text-gray-500 mb-0.5">Operating Hours</p>
                     <p className="text-sm text-gray-800 font-medium">{data.operatingHours}</p>
                   </div>
                   <div className="bg-white border border-gray-200 rounded-xl p-3.5">
-                    <Phone className="w-4 h-4 text-green-500 mb-1.5" />
+                    <Phone className="w-4 h-4 text-[#c62828] mb-1.5" />
                     <p className="text-xs text-gray-500 mb-0.5">Contact</p>
-                    <a href="tel:+919319883351" className="text-sm text-gray-800 font-medium hover:text-green-600">
+                    <a href="tel:+919319883351" className="text-sm text-gray-800 font-medium hover:text-[#c62828]">
                       +91-9319883351
                     </a>
                   </div>
@@ -146,7 +146,7 @@ export default async function CityPage({ params }: Props) {
                   <ul className="space-y-1.5">
                     {data.bikeTypes.map((type) => (
                       <li key={type} className="flex items-center gap-2 text-sm text-gray-700">
-                        <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#c62828] flex-shrink-0" />
                         {type}
                       </li>
                     ))}
@@ -203,7 +203,7 @@ export default async function CityPage({ params }: Props) {
                     <Link
                       key={nc.slug}
                       href={`/locations/${nc.slug}`}
-                      className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700 hover:text-green-700 hover:border-green-300 transition-all"
+                      className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700 hover:text-[#c62828] hover:border-[#c62828]/40 transition-all"
                     >
                       Bike Scrap in {nc.city}
                     </Link>
@@ -226,7 +226,7 @@ export default async function CityPage({ params }: Props) {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 hover:text-gray-900 hover:border-green-300 transition-all"
+                    className="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 hover:text-[#c62828] hover:border-[#c62828]/40 transition-all"
                   >
                     {link.label}
                   </Link>

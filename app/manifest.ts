@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       'Estimate scrap value and arrange doorstep pickup and responsible recycling for old, damaged, or non-running motorcycles and scooters in India.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0f0f13',
-    theme_color: '#16a34a',
+    background_color: '#0b1c2c',
+    theme_color: '#c62828',
     icons: [
       {
         src: '/icon.svg',

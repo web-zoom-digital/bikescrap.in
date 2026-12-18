@@ -40,23 +40,23 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-[#07070a] text-gray-300 border-t border-white/10" role="contentinfo">
+    <footer className="bg-[#07131e] text-slate-300 border-t border-white/10" role="contentinfo">
       {/* Main Footer */}
       <div className="container-wide py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5 mb-5" aria-label="BikeScrap">
-              <div className="w-9 h-9 rounded-xl bg-green-500 flex items-center justify-center">
-                <Bike className="w-5 h-5 text-gray-900" />
+              <div className="w-9 h-9 rounded-xl bg-[#c62828] flex items-center justify-center">
+                <Bike className="w-5 h-5 text-white" />
               </div>
               <span className="font-display font-800 text-xl text-white">
-                Bike<span className="text-green-500">Scrap</span>.com
+                Bike<span className="text-[#ef4444]">Scrap</span><span className="text-slate-300">.com</span>
               </span>
             </Link>
 
-            <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
-              A focused digital platform for people who want to scrap their old, damaged or non-running motorcycles and scooters. Transparent process. Clear communication.
+            <p className="text-slate-400 text-sm leading-relaxed mb-6 max-w-xs">
+              A focused digital platform for people who want to scrap their old, damaged or non-running motorcycles and scooters. Ride responsibly with a transparent process.
             </p>
 
             {/* Contact Info */}
@@ -64,20 +64,20 @@ export default function Footer() {
               <a
                 href="tel:+919319883351"
                 onClick={() => trackContactClick({ method: 'phone', location: 'footer' })}
-                className="flex items-center gap-3 text-sm text-gray-400 hover:text-green-400 transition-colors group"
+                className="flex items-center gap-3 text-sm text-slate-300 hover:text-[#f87171] transition-colors group"
               >
-                <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
-                  <Phone className="w-3.5 h-3.5 text-gray-400 group-hover:text-green-400" />
+                <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-[#c62828]/25 transition-colors">
+                  <Phone className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#f87171]" />
                 </div>
                 <span>+91-9319883351</span>
               </a>
               <a
                 href="mailto:contact@bikescrap.com"
                 onClick={() => trackContactClick({ method: 'email', location: 'footer' })}
-                className="flex items-center gap-3 text-sm text-gray-400 hover:text-green-400 transition-colors group"
+                className="flex items-center gap-3 text-sm text-slate-300 hover:text-[#f87171] transition-colors group"
               >
-                <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
-                  <Mail className="w-3.5 h-3.5 text-gray-400 group-hover:text-green-400" />
+                <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-[#c62828]/25 transition-colors">
+                  <Mail className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#f87171]" />
                 </div>
                 <span>contact@bikescrap.com</span>
               </a>
@@ -96,9 +96,9 @@ export default function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-gray-400 hover:text-green-400 transition-colors flex items-center gap-2 group"
+                      className="text-sm text-slate-400 hover:text-[#f87171] transition-colors flex items-center gap-2 group"
                     >
-                      <span className="w-1 h-1 rounded-full bg-gray-600 group-hover:bg-green-400 transition-colors"></span>
+                      <span className="w-1 h-1 rounded-full bg-slate-600 group-hover:bg-[#ef4444] transition-colors"></span>
                       {link.label}
                     </Link>
                   </li>
@@ -116,9 +116,9 @@ export default function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-gray-400 hover:text-green-400 transition-colors flex items-center gap-2 group"
+                      className="text-sm text-slate-400 hover:text-[#f87171] transition-colors flex items-center gap-2 group"
                     >
-                      <span className="w-1 h-1 rounded-full bg-gray-600 group-hover:bg-green-400 transition-colors"></span>
+                      <span className="w-1 h-1 rounded-full bg-slate-600 group-hover:bg-[#ef4444] transition-colors"></span>
                       {link.label}
                     </Link>
                   </li>
@@ -136,9 +136,9 @@ export default function Footer() {
                   <li key={city.href}>
                     <Link
                       href={city.href}
-                      className="text-sm text-gray-400 hover:text-green-400 transition-colors flex items-center gap-2 group"
+                      className="text-sm text-slate-400 hover:text-[#f87171] transition-colors flex items-center gap-2 group"
                     >
-                      <span className="w-1 h-1 rounded-full bg-gray-600 group-hover:bg-green-400 transition-colors"></span>
+                      <span className="w-1 h-1 rounded-full bg-slate-600 group-hover:bg-[#ef4444] transition-colors"></span>
                       {city.label}
                     </Link>
                   </li>

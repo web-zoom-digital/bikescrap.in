@@ -107,7 +107,7 @@ export default function BikeScrapPage() {
         {/* Hero */}
         <section
           className="relative pt-[calc(var(--nav-height)+4rem)] pb-16"
-          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eef2f6 65%, #fef2f2 100%)' }}
         >
           <div className="container-wide">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 mb-6">
@@ -128,8 +128,8 @@ export default function BikeScrapPage() {
                 <p className="text-gray-700 text-lg leading-relaxed mb-5">
                   Whether your bike is old, non-running, damaged or simply not worth repairing — we help you understand its estimated scrap value and take the next steps.
                 </p>
-                <aside aria-label="Quick answer" className="mb-6 p-4 rounded-xl bg-white border border-green-200">
-                  <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Quick Answer</p>
+                <aside aria-label="Quick answer" className="mb-6 p-4 rounded-xl bg-white border border-slate-200 border-l-4 border-l-[#c62828]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#b91c1c] mb-1">Quick Answer</p>
                   <p className="text-sm text-gray-700 leading-relaxed">
                     BikeScrap accepts old, non-running, accident-damaged, and electric two-wheelers across 18 Indian cities—providing instant online scrap estimates, on-site inspection, doorstep pickup, and responsible metal recycling.
                   </p>
@@ -165,7 +165,7 @@ export default function BikeScrapPage() {
                 Scrapping is typically the best option when a bike is too old to sell, too damaged to be road-worthy, costs more to repair than its market value, or has been non-running for a long time with little prospect of restoration.
               </p>
               <div className="bg-white border border-gray-200 rounded-xl p-4 flex items-start gap-3">
-                <AlertCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-[#c62828] flex-shrink-0 mt-0.5" />
                 <p className="text-sm text-gray-700">
                   <strong className="text-gray-900">Important:</strong> All estimated scrap values provided by BikeScrap are indicative ranges. The final price is determined after physical inspection of your bike.
                 </p>
@@ -189,7 +189,7 @@ export default function BikeScrapPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {ACCEPTED_BIKES.map((bike) => (
                 <div key={bike.type} className="card-surface p-4">
-                  <CheckCircle2 className="w-5 h-5 text-green-400 mb-2.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#c62828] mb-2.5" />
                   <h3 className="font-display font-600 text-sm text-gray-900 mb-1">{bike.type}</h3>
                   <p className="text-xs text-gray-600 leading-relaxed">{bike.desc}</p>
                 </div>
@@ -216,12 +216,12 @@ export default function BikeScrapPage() {
                   <div className="flex flex-col items-center">
                     <div className="process-number">{step.num}</div>
                     {i < PROCESS_STEPS.length - 1 && (
-                      <div className="w-px flex-1 min-h-[2rem] bg-gradient-to-b from-green-800 to-transparent mt-2" />
+                      <div className="w-px flex-1 min-h-[2rem] bg-gradient-to-b from-[#0b1c2c] to-transparent mt-2" />
                     )}
                   </div>
                   <div className="card-surface p-5 flex-1">
                     <div className="flex items-center gap-2.5 mb-2">
-                      <step.icon className="w-4 h-4 text-green-400" />
+                      <step.icon className="w-4 h-4 text-[#c62828]" />
                       <h3 className="font-display font-600 text-gray-900">{step.title}</h3>
                     </div>
                     <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>

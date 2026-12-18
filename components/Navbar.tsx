@@ -98,8 +98,8 @@ export default function Navbar() {
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
           scrolled
-            ? 'bg-gray-50/95 backdrop-blur-md border-b border-gray-200 shadow-lg shadow-black/20'
-            : 'bg-transparent'
+            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-lg shadow-[#0b1c2c]/10'
+            : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80'
         )}
         style={{ height: 'var(--nav-height)' }}
         role="navigation"
@@ -112,11 +112,11 @@ export default function Navbar() {
             className="flex items-center gap-2.5 group"
             aria-label="BikeScrap Home"
           >
-            <div className="w-9 h-9 rounded-xl bg-green-600 flex items-center justify-center group-hover:bg-green-500 transition-colors">
-              <Bike className="w-5 h-5 text-gray-900" aria-hidden="true" />
+            <div className="w-9 h-9 rounded-xl bg-[#0b1c2c] flex items-center justify-center group-hover:bg-[#c62828] transition-colors">
+              <Bike className="w-5 h-5 text-white" aria-hidden="true" />
             </div>
-            <span className="font-display font-800 text-xl text-gray-900">
-              Bike<span className="text-green-400">Scrap</span>
+            <span className="font-display font-800 text-xl text-[#0b1c2c]">
+              Bike<span className="text-[#c62828]">Scrap</span>
             </span>
           </Link>
 
@@ -130,8 +130,8 @@ export default function Navbar() {
                     className={cn(
                       'flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors',
                       isActive(item.href)
-                        ? 'text-green-400 bg-green-400/5'
-                        : 'text-gray-600 hover:text-gray-900 hover:bg-black/5'
+                        ? 'text-[#c62828] bg-red-50'
+                        : 'text-slate-700 hover:text-[#0b1c2c] hover:bg-slate-100/80'
                     )}
                     aria-expanded={activeDropdown === item.label}
                     aria-haspopup="true"
@@ -150,8 +150,8 @@ export default function Navbar() {
                     className={cn(
                       'flex items-center px-3.5 py-2 rounded-lg text-sm font-medium transition-colors',
                       isActive(item.href)
-                        ? 'text-green-400 bg-green-400/5'
-                        : 'text-gray-600 hover:text-gray-900 hover:bg-black/5'
+                        ? 'text-[#c62828] bg-red-50'
+                        : 'text-slate-700 hover:text-[#0b1c2c] hover:bg-slate-100/80'
                     )}
                   >
                     {item.label}
@@ -167,7 +167,7 @@ export default function Navbar() {
                         href={sub.href}
                         className="flex flex-col gap-0.5 px-4 py-3 hover:bg-black/[0.04] transition-colors group"
                       >
-                        <span className="text-sm font-medium text-gray-800 group-hover:text-green-400 transition-colors">
+                        <span className="text-sm font-medium text-[#0b1c2c] group-hover:text-[#c62828] transition-colors">
                           {sub.label}
                         </span>
                         <span className="text-xs text-gray-600">{sub.desc}</span>
@@ -184,8 +184,8 @@ export default function Navbar() {
             <a
               href="tel:+919319883351"
               onClick={() => trackContactClick({ method: 'phone', location: 'navbar_desktop' })}
-              className="btn btn-sm text-white border-transparent"
-              style={{ backgroundColor: '#0f172a' }}
+              className="btn btn-sm text-white border-transparent hover:opacity-95"
+              style={{ backgroundColor: '#0b1c2c' }}
               aria-label="Call BikeScrap"
             >
               <Phone className="w-4 h-4" />
@@ -234,7 +234,7 @@ export default function Navbar() {
         {/* Menu Panel */}
         <div
           className={cn(
-            'absolute top-0 right-0 h-full w-80 max-w-[85vw] bg-gray-50 border-l border-gray-200 flex flex-col transition-transform duration-300 ease-out',
+            'absolute top-0 right-0 h-full w-80 max-w-[85vw] bg-white border-l border-slate-200 flex flex-col transition-transform duration-300 ease-out',
             isOpen ? 'translate-x-0' : 'translate-x-full'
           )}
         >
@@ -259,8 +259,8 @@ export default function Navbar() {
                   className={cn(
                     'flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
                     isActive(item.href)
-                      ? 'bg-green-400/8 text-green-400'
-                      : 'text-gray-700 hover:bg-black/[0.04] hover:text-gray-900'
+                      ? 'bg-red-50 text-[#c62828]'
+                      : 'text-slate-700 hover:bg-slate-100 hover:text-[#0b1c2c]'
                   )}
                 >
                   {item.label}
@@ -298,7 +298,7 @@ export default function Navbar() {
                 id="mobile-menu-call"
                 onClick={() => trackContactClick({ method: 'phone', location: 'navbar_mobile' })}
                 className="btn text-sm text-white"
-                style={{ backgroundColor: '#0f172a', borderColor: '#0f172a' }}
+                style={{ backgroundColor: '#0b1c2c', borderColor: '#0b1c2c' }}
               >
                 <Phone className="w-4 h-4" />
                 Call Us

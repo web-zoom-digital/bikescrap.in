@@ -39,7 +39,7 @@ const STATUS_COLORS: Record<string, string> = {
   CONTACTED: 'badge-blue',
   PICKUP_SCHEDULED: 'badge-purple',
   INSPECTION_DONE: 'badge-yellow',
-  CONVERTED: 'badge-green',
+  CONVERTED: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
   REJECTED: 'badge-red',
   LOST: 'badge-gray',
 }
@@ -130,11 +130,11 @@ export default function AdminDashboard() {
         {/* Logo */}
         <div className="px-5 py-4 border-b border-gray-200">
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-green-600 flex items-center justify-center">
-              <Bike className="w-4 h-4 text-gray-900" />
+            <div className="w-7 h-7 rounded-lg bg-[#0b1c2c] flex items-center justify-center">
+              <Bike className="w-4 h-4 text-white" />
             </div>
-            <span className="font-display font-700 text-sm text-gray-900">
-              Bike<span className="text-green-400">Scrap</span>
+            <span className="font-display font-700 text-sm text-[#0b1c2c]">
+              Bike<span className="text-[#c62828]">Scrap</span>
             </span>
           </Link>
           <p className="text-xs text-gray-500 mt-1">Admin Panel</p>
@@ -153,14 +153,14 @@ export default function AdminDashboard() {
               className={cn(
                 'w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-colors',
                 activeTab === item.id
-                  ? 'bg-green-600/10 text-green-400'
+                  ? 'bg-red-50 text-[#c62828] font-medium'
                   : 'text-gray-600 hover:bg-black/[0.04] hover:text-gray-900'
               )}
             >
               <item.icon className="w-4 h-4" />
               {item.label}
               {item.id === 'leads' && stats && (
-                <span className="ml-auto text-xs bg-green-600 text-gray-900 rounded-full w-5 h-5 flex items-center justify-center">
+                <span className="ml-auto text-xs bg-[#c62828] text-white rounded-full w-5 h-5 flex items-center justify-center">
                   {stats.newLeads}
                 </span>
               )}
@@ -219,9 +219,9 @@ export default function AdminDashboard() {
               {/* Stats Cards */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
-                  { label: 'Total Leads', value: stats.totalLeads, icon: Users, color: 'text-blue-400' },
-                  { label: 'New Leads', value: stats.newLeads, icon: TrendingUp, color: 'text-green-400' },
-                  { label: 'Converted', value: stats.convertedLeads, icon: CheckCircle, color: 'text-green-500' },
+                  { label: 'Total Leads', value: stats.totalLeads, icon: Users, color: 'text-[#0b1c2c]' },
+                  { label: 'New Leads', value: stats.newLeads, icon: TrendingUp, color: 'text-[#c62828]' },
+                  { label: 'Converted', value: stats.convertedLeads, icon: CheckCircle, color: 'text-emerald-600' },
                   { label: 'Messages', value: stats.totalMessages, icon: MessageSquare, color: 'text-purple-400' },
                 ].map((stat) => (
                   <div key={stat.label} className="bg-white border border-gray-200 rounded-2xl p-5">
@@ -240,7 +240,7 @@ export default function AdminDashboard() {
                   <h2 className="font-display font-600 text-sm text-gray-600">Recent Leads</h2>
                   <button
                     onClick={() => setActiveTab('leads')}
-                    className="text-xs text-green-400 hover:text-green-300"
+                    className="text-xs text-[#c62828] hover:text-[#a31b1b] font-medium"
                   >
                     View all →
                   </button>
@@ -260,7 +260,7 @@ export default function AdminDashboard() {
                           <tr key={lead.id} className="border-b border-gray-200 hover:bg-white/[0.02]">
                             <td className="px-4 py-3 text-gray-800 font-medium">{lead.name}</td>
                             <td className="px-4 py-3">
-                              <a href={`tel:${lead.phone}`} className="text-green-400 hover:text-green-300">{lead.phone}</a>
+                              <a href={`tel:${lead.phone}`} className="text-[#c62828] hover:text-[#a31b1b]">{lead.phone}</a>
                             </td>
                             <td className="px-4 py-3 text-gray-600">{lead.brand} {lead.model}</td>
                             <td className="px-4 py-3 text-gray-600">{lead.city}</td>
@@ -326,7 +326,7 @@ export default function AdminDashboard() {
                         <tr key={lead.id} className="border-b border-gray-200 hover:bg-white/[0.02]">
                           <td className="px-4 py-3">
                             <div className="font-medium text-gray-800">{lead.name}</div>
-                            <a href={`tel:${lead.phone}`} className="text-xs text-green-400">{lead.phone}</a>
+                            <a href={`tel:${lead.phone}`} className="text-xs text-[#c62828]">{lead.phone}</a>
                             {lead.email && <div className="text-xs text-gray-500">{lead.email}</div>}
                           </td>
                           <td className="px-4 py-3">

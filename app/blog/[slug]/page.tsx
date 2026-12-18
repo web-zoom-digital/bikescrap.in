@@ -76,7 +76,7 @@ function renderMarkdown(content: string) {
         <ul key={`ul-${i}`} className="space-y-1.5 my-3">
           {items.map((item, j) => (
             <li key={j} className="flex items-start gap-2 text-sm text-gray-700">
-              <span className="text-green-500 mt-1">•</span>
+              <span className="text-[#c62828] mt-1">•</span>
               <span
                 dangerouslySetInnerHTML={{
                   __html: item.replace(/\*\*(.*?)\*\*/g, '<strong class="text-gray-900">$1</strong>'),
@@ -160,7 +160,7 @@ export default async function BlogPostPage({ params }: Props) {
       <main className="pb-mobile">
         <section
           className="pt-[calc(var(--nav-height)+3rem)] pb-10"
-          style={{ background: 'linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eef2f6 65%, #fef2f2 100%)' }}
         >
           <div className="container-wide max-w-3xl">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 mb-6">
@@ -207,9 +207,9 @@ export default async function BlogPostPage({ params }: Props) {
             {/* Answer-First AEO Summary */}
             <aside
               aria-label="Quick answer"
-              className="mb-8 p-5 rounded-2xl bg-green-50/70 border border-green-200"
+              className="mb-8 p-5 rounded-2xl bg-white border border-slate-200 border-l-4 border-l-[#c62828] shadow-sm"
             >
-              <p className="text-xs font-bold uppercase tracking-wider text-green-800 mb-1.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#b91c1c] mb-1.5">
                 Quick Answer
               </p>
               <p className="text-sm text-gray-800 leading-relaxed">{article.quickAnswer}</p>
@@ -253,7 +253,7 @@ export default async function BlogPostPage({ params }: Props) {
                       <li key={rel.slug}>
                         <Link
                           href={`/blog/${rel.slug}`}
-                          className="text-sm text-green-700 hover:text-green-800 font-medium flex items-center gap-1.5"
+                          className="text-sm text-[#c62828] hover:text-[#a31b1b] font-medium flex items-center gap-1.5"
                         >
                           <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
                           <span>{rel.title}</span>
@@ -273,7 +273,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="text-sm text-green-700 hover:text-green-800 font-medium flex items-center gap-1.5"
+                        className="text-sm text-[#c62828] hover:text-[#a31b1b] font-medium flex items-center gap-1.5"
                       >
                         <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
                         <span>{item.label}</span>

@@ -16,7 +16,7 @@ const VEHICLE_TYPES = [
 ]
 
 const CONDITIONS = [
-  { value: 'running', label: 'Running', desc: 'Starts and runs', color: 'text-green-400' },
+  { value: 'running', label: 'Running', desc: 'Starts and runs', color: 'text-emerald-600' },
   { value: 'non-running', label: 'Non-Running', desc: 'Does not start', color: 'text-yellow-400' },
   { value: 'damaged', label: 'Damaged', desc: 'Visible damage', color: 'text-orange-400' },
   { value: 'accident-damaged', label: 'Accident Damaged', desc: 'Post-accident', color: 'text-red-400' },
@@ -189,12 +189,12 @@ export default function BikeCalculator({ compact = false, className }: BikeCalcu
       {/* Header */}
       <div className="px-5 pt-5 pb-4 border-b border-gray-200 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-green-600/20 border border-green-600/30 flex items-center justify-center">
-            <Calculator className="w-4 h-4 text-green-400" />
+          <div className="w-8 h-8 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center">
+            <Calculator className="w-4 h-4 text-[#c62828]" />
           </div>
           <div>
-            <h2 className="font-display font-700 text-sm text-gray-900">Bike Scrap Value</h2>
-            <p className="text-xs text-gray-600">Free estimated range</p>
+            <h2 className="font-display font-700 text-sm text-[#0b1c2c]">Bike Scrap Value</h2>
+            <p className="text-xs text-slate-600">Free estimated range</p>
           </div>
         </div>
         {/* Step indicator */}
@@ -204,7 +204,7 @@ export default function BikeCalculator({ compact = false, className }: BikeCalcu
               key={s}
               className={cn(
                 'w-1.5 h-1.5 rounded-full transition-all duration-300',
-                s < step ? 'bg-green-500' : s === step ? 'bg-green-400 w-4' : 'bg-graphite-600'
+                s < step ? 'bg-[#c62828]' : s === step ? 'bg-[#0b1c2c] w-4' : 'bg-slate-300'
               )}
             />
           ))}
@@ -227,8 +227,8 @@ export default function BikeCalculator({ compact = false, className }: BikeCalcu
                     className={cn(
                       'flex items-center gap-2.5 px-4 py-3 rounded-xl border text-sm font-medium transition-all',
                       vehicleType === vt.value
-                        ? 'border-green-600 bg-green-600/10 text-green-400'
-                        : 'border-gray-200 bg-gray-50 text-gray-700 hover:border-gray-300'
+                        ? 'border-[#c62828] bg-red-50 text-[#b91c1c]'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300'
                     )}
                     aria-pressed={vehicleType === vt.value}
                   >
@@ -347,13 +347,13 @@ export default function BikeCalculator({ compact = false, className }: BikeCalcu
                     className={cn(
                       'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-sm transition-all',
                       condition === c.value
-                        ? 'border-green-600 bg-green-600/10'
-                        : 'border-gray-200 bg-gray-50 hover:border-gray-300'
+                        ? 'border-[#c62828] bg-red-50'
+                        : 'border-slate-200 bg-slate-50 hover:border-slate-300'
                     )}
                     aria-pressed={condition === c.value}
                     id={`calc-condition-${c.value}`}
                   >
-                    <span className={cn('font-medium', condition === c.value ? 'text-green-400' : 'text-gray-700')}>
+                    <span className={cn('font-medium', condition === c.value ? 'text-[#b91c1c]' : 'text-slate-700')}>
                       {c.label}
                     </span>
                     <span className="text-xs text-gray-500">{c.desc}</span>
@@ -448,7 +448,7 @@ export default function BikeCalculator({ compact = false, className }: BikeCalcu
         {step === 3 && result && (
           <div className="space-y-4 animate-fade-in">
             {/* Success badge */}
-            <div className="flex items-center gap-2 text-green-400 text-sm">
+            <div className="flex items-center gap-2 text-emerald-700 font-medium text-sm">
               <CheckCircle2 className="w-4 h-4" />
               <span>Estimated range calculated</span>
             </div>
@@ -491,7 +491,7 @@ export default function BikeCalculator({ compact = false, className }: BikeCalcu
               )}
               {leadSubmitted && (
                 <div className="text-center py-2">
-                  <p className="text-xs text-green-400 flex items-center justify-center gap-1.5">
+                  <p className="text-xs text-emerald-700 font-medium flex items-center justify-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Your request has been noted. We&apos;ll be in touch.
                   </p>
