@@ -3,7 +3,23 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, ChevronDown, Bike, Phone, MessageCircle, Calculator } from 'lucide-react'
+import {
+  Menu,
+  X,
+  ChevronDown,
+  ChevronRight,
+  Bike,
+  Phone,
+  Calculator,
+  Home,
+  Wrench,
+  TrendingUp,
+  MapPin,
+  BookOpen,
+  Info,
+  Mail,
+} from 'lucide-react'
+import { FaWhatsapp } from 'react-icons/fa'
 import { trackContactClick } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
@@ -11,10 +27,12 @@ const navigation = [
   {
     label: 'Home',
     href: '/',
+    icon: Home,
   },
   {
     label: 'Bike Scrapping',
     href: '/bike-scrap',
+    icon: Wrench,
     dropdown: [
       { label: 'Bike Scrap Service', href: '/bike-scrap', desc: 'What we do & how it works' },
       { label: 'Bike Scrap Process', href: '/bike-scrap-process', desc: 'Step-by-step journey' },
@@ -25,18 +43,22 @@ const navigation = [
   {
     label: 'Scrap Value',
     href: '/bike-scrap-value',
+    icon: Calculator,
   },
   {
     label: 'Scrap Rate',
     href: '/scrap-rate',
+    icon: TrendingUp,
   },
   {
     label: 'Locations',
     href: '/locations',
+    icon: MapPin,
   },
   {
     label: 'Resources',
     href: '/faq',
+    icon: BookOpen,
     dropdown: [
       { label: 'FAQ', href: '/faq', desc: 'Common questions answered' },
       { label: 'Blog', href: '/blog', desc: 'Guides & articles' },
@@ -45,10 +67,12 @@ const navigation = [
   {
     label: 'About',
     href: '/about',
+    icon: Info,
   },
   {
     label: 'Contact',
     href: '/contact',
+    icon: Mail,
   },
 ]
 
@@ -56,6 +80,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>('Bike Scrapping')
   const pathname = usePathname()
   const dropdownRef = useRef<HTMLDivElement>(null)
 
@@ -80,17 +105,19 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden'
     } else {
       document.body.style.overflow = ''
     }
-    return () => { document.body.style.overflow = '' }
+    return () => {
+      document.body.style.overflow = ''
+    }
   }, [isOpen])
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/')
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/')
 
   return (
     <>
@@ -112,12 +139,17 @@ export default function Navbar() {
             className="flex items-center gap-2.5 group"
             aria-label="BikeScrap Home"
           >
-            <div className="w-9 h-9 rounded-xl bg-[#0b1c2c] flex items-center justify-center group-hover:bg-[#c62828] transition-colors">
+            <div className="w-9 h-9 rounded-xl bg-[#0b1c2c] flex items-center justify-center group-hover:bg-[#c62828] transition-colors shadow-sm">
               <Bike className="w-5 h-5 text-white" aria-hidden="true" />
             </div>
-            <span className="font-display font-800 text-xl text-[#0b1c2c]">
-              Bike<span className="text-[#c62828]">Scrap</span>
-            </span>
+            <div className="flex flex-col leading-none">
+              <span className="font-display font-800 text-xl text-[#0b1c2c]">
+                Bike<span className="text-[#c62828]">Scrap</span>
+              </span>
+              <span className="text-[9px] font-semibold tracking-[0.16em] text-slate-500 uppercase sm:hidden">
+                Ride Responsibly
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
@@ -126,7 +158,9 @@ export default function Navbar() {
               <div key={item.label} className="relative">
                 {item.dropdown ? (
                   <button
-                    onClick={() => setActiveDropdown(activeDropdown === item.label ? null : item.label)}
+                    onClick={() =>
+                      setActiveDropdown(activeDropdown === item.label ? null : item.label)
+                    }
                     className={cn(
                       'flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors',
                       isActive(item.href)
@@ -160,12 +194,12 @@ export default function Navbar() {
 
                 {/* Dropdown */}
                 {item.dropdown && activeDropdown === item.label && (
-                  <div className="absolute top-full left-0 mt-2 w-64 bg-white border border-gray-200 rounded-xl shadow-2xl shadow-black/40 overflow-hidden animate-fade-in">
+                  <div className="absolute top-full left-0 mt-2 w-64 bg-white border border-gray-200 rounded-xl shadow-2xl shadow-black/20 overflow-hidden animate-fade-in">
                     {item.dropdown.map((sub) => (
                       <Link
                         key={sub.href}
                         href={sub.href}
-                        className="flex flex-col gap-0.5 px-4 py-3 hover:bg-black/[0.04] transition-colors group"
+                        className="flex flex-col gap-0.5 px-4 py-3 hover:bg-slate-50 transition-colors group"
                       >
                         <span className="text-sm font-medium text-[#0b1c2c] group-hover:text-[#c62828] transition-colors">
                           {sub.label}
@@ -200,24 +234,37 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile menu button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-black/5 border border-gray-200 text-gray-600 hover:text-gray-900 transition-colors"
-            aria-label={isOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-          >
-            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          {/* Mobile Quick Actions + Hamburger */}
+          <div className="flex lg:hidden items-center gap-2">
+            <a
+              href="https://wa.me/919319883351?text=Hi%2C%20I%20want%20to%20scrap%20my%20bike.%20Please%20give%20me%20an%20estimate."
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackContactClick({ method: 'whatsapp', location: 'navbar_mobile_top' })}
+              aria-label="Chat on WhatsApp"
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-[#25D366] text-white shadow-sm shadow-[#25D366]/30 active:scale-95 transition-transform"
+            >
+              <FaWhatsapp className="w-5 h-5" aria-hidden="true" />
+            </a>
+
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-[#0b1c2c] text-white shadow-sm active:scale-95 transition-all"
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+            >
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer — sits above top bar & sticky bar (z-[60]) */}
       <div
         id="mobile-menu"
         className={cn(
-          'fixed inset-0 z-40 lg:hidden transition-all duration-300',
+          'fixed inset-0 z-[60] lg:hidden transition-all duration-300',
           isOpen ? 'pointer-events-auto' : 'pointer-events-none'
         )}
         aria-hidden={!isOpen}
@@ -225,25 +272,42 @@ export default function Navbar() {
         {/* Backdrop */}
         <div
           className={cn(
-            'absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300',
+            'absolute inset-0 bg-[#07131e]/70 backdrop-blur-sm transition-opacity duration-300',
             isOpen ? 'opacity-100' : 'opacity-0'
           )}
           onClick={() => setIsOpen(false)}
         />
 
-        {/* Menu Panel */}
+        {/* Drawer Panel */}
         <div
           className={cn(
-            'absolute top-0 right-0 h-full w-80 max-w-[85vw] bg-white border-l border-slate-200 flex flex-col transition-transform duration-300 ease-out',
+            'absolute top-0 right-0 h-[100dvh] w-[86vw] max-w-[340px] bg-white shadow-2xl shadow-black/40 flex flex-col transition-transform duration-300 ease-out',
             isOpen ? 'translate-x-0' : 'translate-x-full'
           )}
         >
-          {/* Mobile Header */}
-          <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200" style={{ marginTop: 'var(--nav-height)' }}>
-            <span className="font-display font-700 text-sm text-gray-600 uppercase tracking-widest">Menu</span>
+          {/* Premium Midnight Navy Drawer Header (single close button, no overlap) */}
+          <div className="bg-gradient-to-r from-[#07131e] via-[#0b1c2c] to-[#132b42] px-5 py-4 flex items-center justify-between border-b border-white/10">
+            <Link
+              href="/"
+              onClick={() => setIsOpen(false)}
+              className="flex items-center gap-2.5"
+            >
+              <div className="w-9 h-9 rounded-xl bg-[#c62828] flex items-center justify-center shadow-md shadow-[#c62828]/30">
+                <Bike className="w-5 h-5 text-white" aria-hidden="true" />
+              </div>
+              <div className="leading-tight">
+                <span className="font-display font-800 text-lg text-white block">
+                  Bike<span className="text-[#ef4444]">Scrap</span>
+                </span>
+                <span className="text-[10px] tracking-[0.14em] uppercase text-slate-300 block">
+                  Ride Responsibly
+                </span>
+              </div>
+            </Link>
+
             <button
               onClick={() => setIsOpen(false)}
-              className="w-8 h-8 flex items-center justify-center rounded-lg bg-black/5 text-gray-600"
+              className="w-9 h-9 flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors"
               aria-label="Close menu"
             >
               <X className="w-4 h-4" />
@@ -251,69 +315,137 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Nav Links */}
-          <nav className="flex-1 overflow-y-auto px-4 py-4 space-y-1">
-            {navigation.map((item) => (
-              <div key={item.label}>
+          <nav className="flex-1 overflow-y-auto px-3.5 py-4 space-y-1.5" aria-label="Mobile navigation">
+            {navigation.map((item) => {
+              const Icon = item.icon
+              const active = isActive(item.href)
+              const expanded = mobileExpanded === item.label
+
+              if (item.dropdown) {
+                return (
+                  <div key={item.label} className="rounded-xl overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setMobileExpanded(expanded ? null : item.label)}
+                      className={cn(
+                        'flex items-center justify-between w-full px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors',
+                        active
+                          ? 'bg-red-50 text-[#c62828]'
+                          : 'text-[#0b1c2c] hover:bg-slate-100'
+                      )}
+                      aria-expanded={expanded}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span
+                          className={cn(
+                            'w-8 h-8 rounded-lg flex items-center justify-center',
+                            active ? 'bg-[#c62828] text-white' : 'bg-slate-100 text-[#0b1c2c]'
+                          )}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </span>
+                        {item.label}
+                      </span>
+                      <ChevronDown
+                        className={cn(
+                          'w-4 h-4 text-slate-400 transition-transform duration-200',
+                          expanded ? 'rotate-180 text-[#c62828]' : ''
+                        )}
+                      />
+                    </button>
+
+                    {expanded && (
+                      <div className="ml-6 mt-1 mb-1 space-y-1 border-l-2 border-red-200 pl-3.5">
+                        {item.dropdown.map((sub) => {
+                          const subActive = pathname === sub.href
+                          return (
+                            <Link
+                              key={sub.href}
+                              href={sub.href}
+                              onClick={() => setIsOpen(false)}
+                              className={cn(
+                                'flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors',
+                                subActive
+                                  ? 'bg-red-50 text-[#c62828] font-semibold'
+                                  : 'text-slate-600 hover:bg-slate-50 hover:text-[#0b1c2c]'
+                              )}
+                            >
+                              <span>{sub.label}</span>
+                              <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+                            </Link>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )
+              }
+
+              return (
                 <Link
+                  key={item.label}
                   href={item.href}
+                  onClick={() => setIsOpen(false)}
                   className={cn(
-                    'flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
-                    isActive(item.href)
+                    'flex items-center justify-between w-full px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors',
+                    active
                       ? 'bg-red-50 text-[#c62828]'
-                      : 'text-slate-700 hover:bg-slate-100 hover:text-[#0b1c2c]'
+                      : 'text-[#0b1c2c] hover:bg-slate-100'
                   )}
                 >
-                  {item.label}
+                  <span className="flex items-center gap-3">
+                    <span
+                      className={cn(
+                        'w-8 h-8 rounded-lg flex items-center justify-center',
+                        active ? 'bg-[#c62828] text-white' : 'bg-slate-100 text-[#0b1c2c]'
+                      )}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    {item.label}
+                  </span>
+                  <ChevronRight
+                    className={cn(
+                      'w-4 h-4',
+                      active ? 'text-[#c62828]' : 'text-slate-400'
+                    )}
+                  />
                 </Link>
-                {item.dropdown && (
-                  <div className="ml-3 mt-0.5 space-y-0.5 border-l border-gray-200 pl-3">
-                    {item.dropdown.map((sub) => (
-                      <Link
-                        key={sub.href}
-                        href={sub.href}
-                        className="block px-2 py-1.5 text-xs text-gray-600 hover:text-gray-800 transition-colors"
-                      >
-                        {sub.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+              )
+            })}
           </nav>
 
-          {/* Mobile Bottom CTAs */}
-          <div className="p-4 border-t border-gray-200 space-y-2">
+          {/* Mobile Bottom CTAs (unobstructed, full-width premium cards) */}
+          <div className="p-4 bg-slate-50 border-t border-slate-200 space-y-2.5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
             <Link
               href="/bike-scrap-value#calculator"
               id="mobile-menu-cta"
-              className="btn btn-primary w-full"
+              onClick={() => setIsOpen(false)}
+              className="btn btn-primary w-full py-3 rounded-xl shadow-md shadow-[#c62828]/25"
             >
               <Calculator className="w-4 h-4" />
               Get Scrap Value
             </Link>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2.5">
               <a
                 href="tel:+919319883351"
                 id="mobile-menu-call"
                 onClick={() => trackContactClick({ method: 'phone', location: 'navbar_mobile' })}
-                className="btn text-sm text-white"
-                style={{ backgroundColor: '#0b1c2c', borderColor: '#0b1c2c' }}
+                className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold text-white bg-[#0b1c2c] hover:bg-[#132b42] transition-colors"
               >
-                <Phone className="w-4 h-4" />
-                Call Us
+                <Phone className="w-4 h-4 text-[#f87171]" />
+                <span>Call Us</span>
               </a>
               <a
-                href="https://wa.me/919319883351"
+                href="https://wa.me/919319883351?text=Hi%2C%20I%20want%20to%20scrap%20my%20bike.%20Please%20give%20me%20an%20estimate."
                 id="mobile-menu-whatsapp"
                 onClick={() => trackContactClick({ method: 'whatsapp', location: 'navbar_mobile' })}
-                className="btn text-sm text-white"
-                style={{ backgroundColor: '#25D366', borderColor: '#25D366' }}
+                className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold text-white bg-[#25D366] hover:bg-[#1fb857] shadow-sm shadow-[#25D366]/25 transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle className="w-4 h-4" />
-                WhatsApp
+                <FaWhatsapp className="w-4 h-4" aria-hidden="true" />
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>
